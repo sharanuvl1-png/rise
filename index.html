@@ -107,6 +107,8 @@ input#topic{width:100%;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;pa
 .weekdots{display:flex;gap:6px;margin-top:12px}
 .weekdots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
 .weekdots span.on{background:var(--brick);border-color:var(--brick)}
+.inp{width:100%;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.fl{display:block;margin:12px 0 6px}
 @media(max-width:600px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.top b{font-size:18px}.nav a{padding:8px 10px;font-size:14px}.fig{height:165px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -204,9 +206,9 @@ function save(){
 }
 function setSave(m){saveMsg=m;const el=document.getElementById("save");if(el)el.textContent=m}
 
-function route(){const h=(location.hash||"#home").slice(1);return ["home","plan","initiatives","practice","ask","learn"].includes(h)?h:"home"}
+function route(){const h=(location.hash||"#home").slice(1);return ["home","plan","initiatives","practice","ask","intro","learn"].includes(h)?h:"home"}
 function nav(){
-  const r=route(),L=[["home","Today"],["plan","Roadmap"],["initiatives","Initiatives"],["ask","Ask"],["practice","Hot seat"],["learn","Learn"]];
+  const r=route(),L=[["home","Today"],["plan","Roadmap"],["initiatives","Initiatives"],["ask","Ask"],["intro","Intro"],["practice","Hot seat"],["learn","Learn"]];
   return `<nav aria-label="Rise sections" style="position:sticky;top:0;z-index:20;background:#111;padding:8px max(4vw,12px);display:flex;gap:6px;align-items:center"><span style="color:#e7e4df;font:800 16px/1 system-ui,sans-serif;margin-right:6px">Rise</span><a href="#home" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;background:#c8371e;color:#fff" aria-current="page">VP Path</a><a href="lead/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">Lead</a><a href="speak/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">Speak</a></nav><header class="top"><nav class="nav">${L.map(([k,v])=>`<a href="#${k}" class="${r===k?"on":""}">${v}</a>`).join("")}</nav><span class="save" id="save">${esc(saveMsg)}</span></header>`;
 }
 const chk=(on,act,id,label)=>`<button class="chk ${on?"on":""}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-label="${esc(label)}"></button>`;
@@ -323,6 +325,43 @@ function ask(){
   <p class="note">The question shape that works: one question, one topic, under 20 words, tied to customers or money.</p>`;
 }
 
+const EXECS=[
+["ceo","CEO","I want support to be a reason customers stay and grow with us.","What's the one thing you'd want support to be known for next year?"],
+["cfo","CFO","I'd like to show how support can lower cost to serve while protecting retention.","Which cost or efficiency numbers matter most to you this year?"],
+["cpo","Product leader","Support sees product pain points first, and I want to turn that into fewer issues for customers.","Which product areas worry you most right now?"],
+["cro","Sales or revenue leader","Support often spots renewal risk and expansion moments early, and I'd like to get those to your team faster.","Where do support issues show up most in your deals or renewals?"],
+["cto","Engineering leader","I want to cut the escalations that pull your engineers off roadmap work.","What would make escalations easier for your teams?"],
+["cco","Customer Success leader","Support signals can help your team act on at-risk accounts before renewal.","Which customer signals would help your CSMs most?"],
+["boss","New manager or skip-level","I want to line up my team's goals with yours from day one.","What does success look like for support, in your eyes, this year?"]];
+let ex="ceo",ileft=30,irun=false,itid=null;
+const IN=()=>Object.assign({name:"",role:"Director, Global Support Operations",own:"",result:""},S.intro||{});
+function introText(){
+  const i=IN(),e=EXECS.find(x=>x[0]===ex);
+  const name=i.name.trim()||"[your name]",own=i.own.trim()||"[what you own: team, regions, products]",res=i.result.trim()||"[one real result, with its number]";
+  return {full:`Hi, I'm ${name}, ${i.role.trim()||"[your role]"}. I lead ${own}. Recently, ${res}. ${e[2]} ${e[3]}`,short:`I'm ${name}. I lead ${own}. ${e[2]}`};
+}
+function intro(){
+  const i=IN(),t=introText(),w=t.full.split(/\s+/).length,secs=Math.round(w/2.4);
+  return `<h1>Introduce yourself in 30 seconds</h1><p class="lede">Four parts: who you are, what you own, one real result, and why you're meeting them, tied to their priority. End with a question, so they start talking.</p>
+  <div class="grid2"><section class="panel"><h2>1. Who are you meeting?</h2><div class="chips">${EXECS.map(x=>`<button data-act="exec" data-id="${x[0]}" class="${x[0]===ex?"on":""}">${esc(x[1])}</button>`).join("")}</div>
+  <h2 style="margin-top:14px">2. Your facts</h2>
+  <label class="note fl" for="in-name">Your name</label><input class="inp" id="in-name" value="${esc(i.name)}" placeholder="Your name">
+  <label class="note fl" for="in-role">Role</label><input class="inp" id="in-role" value="${esc(i.role)}">
+  <label class="note fl" for="in-own">What you own (I lead…)</label><input class="inp" id="in-own" value="${esc(i.own)}" placeholder="e.g. global technical support across our regions and products">
+  <label class="note fl" for="in-result">One real result (never guess a number)</label><input class="inp" id="in-result" value="${esc(i.result)}" placeholder="e.g. we cut repeat contacts on our top issue by [your number]">
+  <p class="note">Saved on this phone. Write the result in plain words: what changed, by how much, for whom.</p></section>
+  <section class="panel"><h2>3. Your intro</h2><p class="q" id="intro-full" style="font-size:21px;line-height:1.35">${esc(t.full)}</p>
+  <p class="note" id="intro-len">${w} words · about ${secs} seconds spoken</p>
+  <div class="row"><button class="btn ghost" data-act="copyintro" data-v="full">Copy</button></div>
+  <h3 style="margin-top:14px">10-second hallway version</h3><p id="intro-short" style="margin:4px 0 8px">${esc(t.short)}</p><button class="btn ghost" data-act="copyintro" data-v="short">Copy short</button>
+  <h2 style="margin-top:18px">4. Practise out loud</h2><div class="row" style="justify-content:space-between"><span class="timer ${ileft<=5?"low":""}" id="itimer">0:${String(ileft).padStart(2,"0")}</span><button class="btn" data-act="iclock">${irun?"Stop":"Start 30 seconds"}</button></div>
+  <div class="row" style="margin-top:10px"><button class="btn ghost" data-act="ipract">I said it out loud</button><span class="note" style="margin:0">${S.introN||0} practice runs so far</span></div></section></div>
+  <section class="panel" style="margin-top:16px"><h2>What makes it land</h2>
+  ${["Say your name and role slowly. Pause after your role.","Lead with their priority, not your team's history.","One result only, with a real number. Leave the details for later.","End on a question, then stop talking and listen.","Practise 3 times before the meeting: once alone, once timed, once to someone you trust."].map(x=>`<div class="task"><span>${esc(x)}</span></div>`).join("")}
+  <p class="note">For delivery drills, use the <a href="speak/">Speak</a> tab.</p></section>`;
+}
+function itick(){ileft--;const t=document.getElementById("itimer");if(t){t.textContent="0:"+String(Math.max(ileft,0)).padStart(2,"0");t.classList.toggle("low",ileft<=5)}if(ileft<=0){clearInterval(itid);irun=false;const b=document.querySelector('[data-act="iclock"]');if(b)b.textContent="Time's up"}}
+
 function learn(){
   return `<h1>Skills and learning</h1><p class="lede">Rate yourself 1 to 5 each month. Tick resources as you finish them. Links checked on 5 Dec 2026.</p>
   <div class="grid2"><section class="panel"><h2>Six VP skills</h2>${SKILLS.map(([id,n,ev])=>`<div class="skill"><div><b>${esc(n)}</b><br><small style="color:var(--soft)">${esc(ev)}</small></div><div class="dots" role="group" aria-label="${esc(n)} rating">${[1,2,3,4,5].map(v=>`<button data-act="skill" data-id="${id}" data-v="${v}" class="${(S.skills[id]||0)>=v?"on":""}" aria-label="${v}">${v}</button>`).join("")}</div></div>`).join("")}</section>
@@ -335,7 +374,7 @@ window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 function render(){
   const r=route();
-  app.innerHTML=nav()+`<main>${({home,plan,initiatives:inits,practice,ask,learn})[r]()}</main>`;
+  app.innerHTML=nav()+`<main>${({home,plan,initiatives:inits,practice,ask,intro,learn})[r]()}</main>`;
   drawRoute();
   if(r==="initiatives"&&openId){const c=document.getElementById("c-"+openId);if(c)c.scrollIntoView({block:"start"})}
 }
@@ -378,13 +417,17 @@ app.addEventListener("click",e=>{
   else if(act==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}
   else if(act==="backup"){const t=JSON.stringify(S);const el=document.getElementById("bk");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{el.textContent="Backup copied. Paste it into a note or email to yourself."},()=>{el.textContent=t})}
   else if(act==="req"){const t=(document.getElementById("req").value||"").trim();if(!t){document.getElementById("req").focus();return}const title="Rise: "+t.split(/\n/)[0].slice(0,70);const body=t+"\n\n---\nSent from the Rise app on "+new Date().toLocaleString("en-IN")+". Screen: "+route();location.href="https://github.com/sharanuvl1-png/rise/issues/new?labels=app-request&title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)}
+  else if(act==="exec"){ex=id;render()}
+  else if(act==="copyintro"){const t=introText()[v];const o=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select and copy"}).finally(()=>setTimeout(()=>{b.textContent=o},1500))}
+  else if(act==="iclock"){if(irun){clearInterval(itid);irun=false;b.textContent="Start 30 seconds"}else{if(ileft<=0)ileft=30;irun=true;b.textContent="Stop";itid=setInterval(itick,1000)}}
+  else if(act==="ipract"){S.introN=(S.introN||0)+1;save();render()}
   else if(act==="learn"){S.learn[id]=!S.learn[id];save();render()}
   else if(act==="skill"){S.skills[id]=S.skills[id]===+v?0:+v;save();render()}
   else if(act==="newq"){qi=(qi+1+Math.floor(Math.random()*(QS.length-1)))%QS.length;left=45;running=false;clearInterval(timerId);fbHtml="";render()}
   else if(act==="clock"){if(running){clearInterval(timerId);running=false;b.textContent="Start the clock"}else{if(left<=0)left=45;running=true;b.textContent="Stop";timerId=setInterval(tick,1000)}}
   else if(act==="fb"&&sample){feedback()}
 });
-app.addEventListener("input",e=>{if(e.target.id==="topic"){topic=e.target.value;const q=FRAMES[frame][1].replace("{t}",topic.trim()||"this");const el=document.getElementById("built");if(el)el.textContent=q;const bc=document.getElementById("builtcopy");if(bc)bc.dataset.q=q}});
+app.addEventListener("input",e=>{const f=e.target.id&&e.target.id.startsWith("in-")?e.target.id.slice(3):null;if(f){S.intro=Object.assign(IN(),{[f]:e.target.value});save();const t=introText(),w=t.full.split(/\s+/).length;document.getElementById("intro-full").textContent=t.full;document.getElementById("intro-short").textContent=t.short;document.getElementById("intro-len").textContent=w+" words · about "+Math.round(w/2.4)+" seconds spoken";return}if(e.target.id==="topic"){topic=e.target.value;const q=FRAMES[frame][1].replace("{t}",topic.trim()||"this");const el=document.getElementById("built");if(el)el.textContent=q;const bc=document.getElementById("builtcopy");if(bc)bc.dataset.q=q}});
 window.addEventListener("hashchange",()=>{if(route()!=="initiatives")openId=null;render();window.scrollTo(0,0)});
 const ro=new ResizeObserver(()=>drawRoute());ro.observe(app);
 render();
