@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Speak Up</title>
+<meta name="description" content="Practise speaking on the spot: timed hot-seat drills, opening frameworks, business framing, a calm-down routine, voice recording and progress.">
+<meta name="theme-color" content="#12324a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<style>
+:root{
+  --bg:#f4f6f8; --card:#ffffff; --ink:#14212b; --muted:#5b6b78; --line:#dde3e8;
+  --brand:#12324a; --accent:#e07a2e; --accent-ink:#fff; --good:#2f8f5b; --soft:#eaf1f6; --warn:#b5462b;
+  --seg:#d8e6f0;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0f1820; --card:#18242e; --ink:#e7eef3; --muted:#9db0bf; --line:#2a3a47;
+    --brand:#9fc8e6; --accent:#f0934a; --accent-ink:#1a1206; --good:#5cc48a; --soft:#1f2f3b; --warn:#f08a6c; --seg:#26404f; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:12px 16px calc(12px) ;padding-top:calc(12px + env(safe-area-inset-top))}
+@media (prefers-color-scheme: dark){ header{background:#12324a} }
+header h1{margin:0;font-size:19px;letter-spacing:.2px}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+main{max-width:640px;margin:0 auto;padding:14px 16px}
+section.view{display:none} section.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:12px 0 4px;font-size:15px}
+.muted{color:var(--muted);font-size:14px}
+.small{font-size:13px}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+button.primary{background:var(--accent);color:var(--accent-ink);font-weight:600}
+button.ghost{background:transparent;border:1px solid var(--line)}
+button.big{width:100%;font-size:18px;padding:16px}
+button:disabled{opacity:.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row > *{flex:1 1 auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;min-height:36px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+@media (prefers-color-scheme: dark){ .chip.on{color:#0f1820} }
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;background:none;border-radius:0;padding:8px 2px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav.tabs button span{font-size:20px;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--soft);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat small{color:var(--muted);font-size:12px}
+.prompt{font-size:20px;font-weight:600;line-height:1.35;margin:4px 0 8px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:4px}
+.timer{font-size:56px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer.prep{color:var(--muted)}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s linear}
+.segs{display:flex;gap:4px;margin:10px 0}
+.segs div{flex:1;background:var(--seg);border-radius:10px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.2;transition:all .2s}
+.segs div b{display:block;font-size:14px}
+.segs div.now{background:var(--accent);color:var(--accent-ink);transform:scale(1.04)}
+.cue{font-size:15px;background:var(--soft);border-radius:10px;padding:10px;margin-top:6px;min-height:44px}
+.fw{border-left:4px solid var(--accent);padding-left:10px;margin:10px 0}
+.fw ol{margin:4px 0;padding-left:20px}
+.fw li{margin:3px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;padding:4px 0;min-height:32px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:70px}
+.rate{display:flex;gap:6px}
+.rate button{flex:1;padding:8px 0;min-height:40px}
+.rate button.on{background:var(--brand);color:#fff}
+@media (prefers-color-scheme: dark){ .rate button.on{color:#0f1820} }
+.q{margin:8px 0 2px;font-size:14px}
+.breath{width:200px;height:200px;margin:14px auto;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;transform:scale(.55);transition:transform 4s ease-in-out}
+.breath span{background:var(--card);padding:6px 12px;border-radius:999px;font-size:16px}
+.step{display:flex;gap:10px;margin:8px 0}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+@media (prefers-color-scheme: dark){ .step .n{color:#0f1820} }
+.step.done .n{background:var(--good)}
+.list{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line);padding:10px 0}
+.list li:first-child{border-top:0}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-child{border-top:0}
+.chk input{width:22px;height:22px;margin-top:1px;flex:0 0 22px}
+.out{background:var(--soft);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px}
+.rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d33;margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+svg.spark{width:100%;height:70px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+#run-timer.prep{color:var(--muted)}
+.hide{display:none!important}
+audio{width:100%;margin-top:6px}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kpi div{background:var(--soft);border-radius:10px;padding:8px;font-size:13px}
+.kpi b{display:block;font-size:14px}
+
+/* ---------- v2 look ---------- */
+:root{ --grad1:#12324a; --grad2:#1f5f86; --grad3:#e07a2e; --gold:#f2b544; --violet:#6b5bd6; --teal:#1f9d8f; --rose:#d9546b; }
+html,body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--grad1),var(--grad2));box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header.hero-on{display:none}
+.card{border:0;box-shadow:0 1px 2px rgba(16,32,48,.06),0 6px 20px rgba(16,32,48,.06);border-radius:18px;padding:16px}
+@media (prefers-color-scheme: dark){ .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset} }
+.card h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.ico{flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;background:var(--soft)}
+.ico.o{background:rgba(224,122,46,.15)} .ico.b{background:rgba(31,95,134,.15)} .ico.v{background:rgba(107,91,214,.15)} .ico.t{background:rgba(31,157,143,.15)} .ico.g{background:rgba(242,181,68,.2)} .ico.r{background:rgba(217,84,107,.15)}
+button{transition:transform .08s ease, filter .15s}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,#f08a3e,#d9662a);box-shadow:0 4px 14px rgba(224,122,46,.35)}
+.chip.on{box-shadow:0 2px 8px rgba(18,50,74,.25)}
+
+/* hero */
+.hero{position:relative;margin:-14px -16px 14px;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(240,147,74,.55) 0%,transparent 55%),linear-gradient(160deg,#0f2a3e 0%,#1b4f72 70%,#256a8f 100%);
+  border-radius:0 0 28px 28px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .hi{font-size:14px;opacity:.85;margin:0}
+.hero h1{margin:2px 0 14px;font-size:24px;line-height:1.2;letter-spacing:-.2px}
+.lvl{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;backdrop-filter:blur(6px)}
+.ring{position:relative;flex:0 0 74px;width:74px;height:74px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .num b{font-size:24px} .ring .num small{font-size:10px;opacity:.8;letter-spacing:.6px;text-transform:uppercase}
+.lvl .name{font-weight:700;font-size:16px}
+.lvl .nx{font-size:13px;opacity:.85;margin-top:2px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hstats div{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 6px;text-align:center}
+.hstats b{display:block;font-size:20px} .hstats small{font-size:11px;opacity:.8}
+.hero .cta{margin-top:14px;width:100%;font-size:18px;padding:16px;border-radius:16px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(16,32,48,.06),0 6px 20px rgba(16,32,48,.06);min-height:96px}
+.tile b{font-size:15px} .tile small{color:var(--muted);font-size:12px;line-height:1.3}
+
+/* daily workout */
+.wk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk .d{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--muted)}
+.wk.done .d{background:var(--good);border-color:var(--good);color:#fff}
+.wk .tx{flex:1} .wk .tx b{display:block;font-size:15px} .wk .tx small{color:var(--muted);font-size:13px}
+.wk button{flex:0 0 auto;padding:8px 14px;min-height:38px;font-size:14px}
+.wk.done button{opacity:.55}
+.pbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--good));border-radius:99px;transition:width .5s}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bdg{text-align:center;padding:10px 4px;border-radius:14px;background:var(--soft);font-size:11px;line-height:1.25;color:var(--muted)}
+.bdg .e{font-size:26px;display:block;margin-bottom:4px;filter:grayscale(1);opacity:.35}
+.bdg.on{background:linear-gradient(160deg,rgba(242,181,68,.22),rgba(224,122,46,.14));color:var(--ink);font-weight:600}
+.bdg.on .e{filter:none;opacity:1}
+.levels{list-style:none;margin:8px 0 0;padding:0}
+.levels li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;color:var(--muted)}
+.levels li .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.levels li.on{color:var(--ink);font-weight:600} .levels li.on .n{background:var(--accent);color:#fff}
+.levels li.done .n{background:var(--good);color:#fff}
+
+/* drill ring timer */
+.tring{position:relative;width:190px;height:190px;margin:8px auto 4px}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring .timer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;font-size:52px}
+.tring .timer small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.nk-hero{background:linear-gradient(135deg,#1d2a35,#12324a);color:#fff;border-radius:18px;padding:16px;margin:0 0 12px}
+.nk-hero h2{margin:0 0 4px;font-size:18px;color:#fff} .nk-hero p{margin:0;opacity:.85;font-size:14px}
+.nk-week{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)} .nk-week:first-of-type{border-top:0}
+.nk-week .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+.nk-week.now .n{background:var(--accent);color:var(--accent-ink)} .nk-week.past .n{background:var(--good);color:#fff}
+.nk-week b{display:block} .nk-week small{color:var(--muted);font-size:13px}
+.vid{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.vid:first-child{border-top:0} .vid .pl{flex:0 0 40px;height:40px;border-radius:10px;background:#e0322b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.vid b{display:block;font-size:15px;line-height:1.3} .vid small{color:var(--muted);font-size:12px}
+.wl{display:inline-block;margin-top:4px;font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
+.cue.hit{color:var(--warn);font-weight:700;font-size:17px}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.quick span{font-size:13px;background:var(--soft);padding:5px 10px;border-radius:999px}
+details.set{border:0;padding:0}
+details.set > summary{color:var(--accent);font-weight:600;list-style:none}
+details.set > summary::-webkit-details-marker{display:none}
+
+/* reward */
+.reward{text-align:center;padding:16px;border-radius:18px;margin:0 0 12px;color:#fff;background:linear-gradient(135deg,#1b4f72,#6b5bd6);box-shadow:0 8px 24px rgba(107,91,214,.3)}
+.reward b{font-size:30px;display:block}
+.reward .nb{margin-top:8px;font-size:14px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<nav aria-label="Rise sections" style="position:sticky;top:0;z-index:20;background:#111;padding:8px max(4vw,12px);display:flex;gap:6px;align-items:center"><span style="color:#e7e4df;font:800 16px/1 system-ui,sans-serif;margin-right:6px">Rise</span><a href="../#home" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">VP Path</a><a href="../lead/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">Lead</a><a href="../speak/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;background:#c8371e;color:#fff" aria-current="page">Speak</a></nav>
+<header>
+  <h1 id="hdr">Speak Up</h1>
+  <p id="sub">Get past the first minute. Your confident self shows up sooner.</p>
+</header>
+<main>
+
+<!-- HOME -->
+<section class="view on" id="v-home">
+  <div class="hero">
+    <p class="hi" id="greet">Good morning</p>
+    <h1>Your confident self, in the first minute.</h1>
+    <div class="lvl" data-go="prog">
+      <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle id="lv-arc" cx="40" cy="40" r="34" fill="none" stroke="#f2b544" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset .8s"/></svg><div class="num"><small>Level</small><b id="lv-n">1</b></div></div>
+      <div><div class="name" id="lv-name">Finding your voice</div><div class="nx" id="lv-next">Do your first rep to start climbing.</div></div>
+    </div>
+    <div class="hstats">
+      <div><b id="s-streak">0</b><small>🔥 day streak</small></div>
+      <div><b id="s-week">0</b><small>reps this week</small></div>
+      <div><b id="s-min">0</b><small>minutes spoken</small></div>
+    </div>
+    <button class="primary cta" data-go="drill" id="home-drill">🎯 Put me on the spot</button>
+  </div>
+
+  <div class="card hide" id="inst-card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">📲</span>Install Speak Up on your phone</h2>
+    <p class="muted small" id="inst-msg">Get its own icon on your home screen. It opens full screen and works offline.</p>
+    <button class="primary big hide" id="inst-btn">Install app</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="ico t">✅</span>Today's 5-minute workout</h2>
+    <p class="muted small" id="wk-sub">Three small steps. Do them before your first meeting and the nerves have less to grab on to.</p>
+    <div class="pbar"><i id="wk-bar" style="width:0"></i></div>
+    <div id="workout"></div>
+  </div>
+
+  <div class="card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">🎙</span>Speak like Nikhil</h2>
+    <p class="muted small" id="nk-home">Calm, slow, short sentences, and steady under pressure. A 4-week plan, 10 minutes a day.</p>
+    <button class="primary big" data-go="style" style="margin-top:6px">Open today's drill</button>
+  </div>
+
+  <div class="tiles">
+    <button class="tile" data-go="learn" style="grid-column:1/-1"><span class="ico o">▶️</span><b>Video library</b><small>Leader voice, confidence, pressure, body language, articulating your thoughts</small></button>
+    <button class="tile" data-go="calm"><span class="ico t">🌬</span><b>Calm in 90 s</b><small>Breathing routine before you speak</small></button>
+    <button class="tile" data-go="warm"><span class="ico o">🚀</span><b>Meeting warm-up</b><small>Plan and rehearse your first 30 s</small></button>
+    <button class="tile" data-go="kit"><span class="ico v">🧭</span><b>Frameworks</b><small>PREP, headline first and more</small></button>
+    <button class="tile" id="tile-biz"><span class="ico b">💼</span><b>Business lens</b><small>Turn a people win into impact</small></button>
+  </div>
+
+  <p class="muted small" id="insight" style="margin:0 4px 12px">You said that after about five minutes you're confident. These drills train the first 60 seconds, so that five-minute version of you arrives on cue.</p>
+
+  <div class="card">
+    <h2><span class="ico o">🏁</span>This week's speak-up challenges</h2>
+    <p class="muted small">Small moves for real meetings, so you speak even when there isn't a big point to make. Tick them as you do them.</p>
+    <div id="challenges"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">💬</span>Today's opener to try</h2>
+    <div id="tip"></div>
+  </div>
+</section>
+
+<!-- DRILL -->
+<section class="view" id="v-drill">
+  <div id="drill-setup">
+    <div class="card">
+      <h2><span class="ico o">🎯</span>Hot seat</h2>
+      <p class="muted small">A question appears, you get a few seconds, then you talk. Like being called on in a meeting.</p>
+      <div class="quick" id="quick"></div>
+      <p class="q">How nervous do you feel right now?</p>
+      <div class="rate" id="nerv-before"></div>
+      <p class="muted small" style="margin-top:4px">1 = calm, 5 = very nervous</p>
+      <div style="height:10px"></div>
+      <button class="primary big" id="go-drill">Start</button>
+    </div>
+    <div class="card">
+    <details class="set" id="set-box"><summary>⚙️ Change question type, timing and recording</summary>
+      <label>Kind of question</label>
+      <div class="chips" id="cat-chips"></div>
+      <label>Framework to lean on</label>
+      <div class="chips" id="fw-chips"></div>
+      <label>Thinking time</label>
+      <div class="chips" id="prep-chips"></div>
+      <label>Talk for</label>
+      <div class="chips" id="dur-chips"></div>
+      <label>Record my voice</label>
+      <div class="chips" id="rec-chips"></div>
+      <label>Live transcript (counts filler words and pace; uses Chrome's speech service)</label>
+      <div class="chips" id="stt-chips"></div>
+    </details>
+    </div>
+  </div>
+
+  <div id="drill-run" class="hide">
+    <div class="card">
+      <span class="tag" id="run-cat"></span><span class="tag" id="run-fw"></span>
+      <div class="prompt" id="run-prompt"></div>
+      <div class="tring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="run-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9"/></svg><div class="timer" id="run-tw"><small id="run-ph">Think</small><span id="run-timer">0</span></div></div>
+      <div class="bar hide"><i id="run-bar"></i></div>
+      <div class="segs" id="run-segs"></div>
+      <div class="cue" id="run-cue"></div>
+      <p class="muted small" id="run-status" style="margin-top:8px"></p>
+      <div class="muted small hide" id="run-live" style="margin-top:6px"></div>
+    </div>
+    <div class="row">
+      <button id="run-new" class="ghost">↻ Different question</button>
+      <button id="run-stop" class="primary">I'm done</button>
+    </div>
+  </div>
+
+  <div id="drill-review" class="hide">
+    <div class="card" id="rev-card">
+      <h2>Nice. That's a rep.</h2>
+      <p class="muted small" id="rev-prompt"></p>
+      <div id="rev-audio"></div>
+      <div class="kpi hide" id="rev-kpi" style="margin-top:8px"></div>
+      <div id="rev-transcript"></div>
+    </div>
+    <div class="card">
+      <h2><span class="ico v">🪞</span>Quick self-review</h2>
+      <p class="muted small">Be kind and honest. 1 = not yet, 5 = nailed it.</p>
+      <div id="rev-rates"></div>
+      <p class="q">How nervous do you feel now?</p>
+      <div class="rate" id="nerv-after"></div>
+      <label>One thing to keep, one thing to try next time</label>
+      <textarea id="rev-note" placeholder="Keep: started with the headline. Try: add the cost impact."></textarea>
+    </div>
+    <div class="row">
+      <button id="rev-again" class="ghost">Retry same question</button>
+      <button id="rev-save" class="primary">Save and finish</button>
+    </div>
+  </div>
+</section>
+
+<!-- WARM UP -->
+<section class="view" id="v-warm">
+  <div class="card">
+    <h2><span class="ico o">🚀</span>Warm up for a meeting</h2>
+    <p class="muted small">Your nerves fade after a few minutes of talking. So do those minutes before the meeting: plan your first line and say it out loud three times.</p>
+    <label>What's the meeting or topic?</label>
+    <input type="text" id="w-topic" placeholder="Quarterly business review with the VP">
+    <label>Your headline (the one thing you want them to remember)</label>
+    <input type="text" id="w-head" placeholder="Support is protecting renewals, and here's the proof">
+    <label>Why it matters to the business (revenue, cost, customers or risk)</label>
+    <input type="text" id="w-why" placeholder="Accounts with fast resolution renew more often">
+    <label>Your ask or next step</label>
+    <input type="text" id="w-ask" placeholder="Approve the pilot for next quarter">
+    <label>One point you'll add even if nobody asks</label>
+    <input type="text" id="w-add" placeholder="A customer trend I'm seeing in escalations">
+    <div style="height:10px"></div>
+    <button class="primary big" id="w-build">Build my opening</button>
+  </div>
+  <div class="card hide" id="w-out-card">
+    <h2><span class="ico g">⏱</span>Your first 30 seconds</h2>
+    <div class="out" id="w-out"></div>
+    <p class="muted small">Say it out loud three times. Each time a little slower, with a pause after the headline.</p>
+    <div id="w-reps"></div>
+    <div class="row" style="margin-top:8px">
+      <button id="w-say" class="primary">🎙 Say it (rep <span id="w-n">1</span> of 3)</button>
+    </div>
+    <div id="w-audio"></div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section class="view" id="v-kit">
+  <div class="card">
+    <h2><span class="ico v">🧭</span>Opening frameworks</h2>
+    <p class="muted small">Pick one before you speak. A structure gives your nerves something to hold on to.</p>
+    <div id="fw-list"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">▶️</span>Watch</h2>
+    <div class="vids" data-sec="kit"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">💬</span>First-10-seconds lines</h2>
+    <p class="muted small">Starters you can say on autopilot while your brain catches up.</p>
+    <ul class="list" id="openers"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">⏳</span>Buying a few seconds, gracefully</h2>
+    <ul class="list" id="buytime"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">📚</span>Business words leaders use</h2>
+    <p class="muted small">Use these to say support results in the language of the business. Tap one to see what it means and a line to try. Put in your own numbers.</p>
+    <div id="biz-words"></div>
+  </div>
+  <div class="card">
+    <h2 id="biz-lens"><span class="ico b">💼</span>Business lens: say it like a business leader</h2>
+    <p class="muted small">Same work, framed in what leadership cares about: revenue, cost, customers, risk and strategy. Plug in your own numbers; this app never guesses them.</p>
+    <div id="lens"></div>
+  </div>
+  <div class="card">
+    <h2 id="biz-tr"><span class="ico o">🔁</span>Translate a people win into business impact</h2>
+    <label>What you or your team did</label>
+    <input type="text" id="t-did" placeholder="Cross-trained tier-1 on billing issues">
+    <label>Which metric moved (with your real number)</label>
+    <input type="text" id="t-metric" placeholder="Transfers down 18%">
+    <label>Business effect</label>
+    <select id="t-effect"></select>
+    <label>Your number for that effect (optional)</label>
+    <input type="text" id="t-num" placeholder="about 2,000 fewer contacts a month">
+    <label>What you'll do next</label>
+    <input type="text" id="t-next" placeholder="Roll it out to the APAC team">
+    <div style="height:10px"></div>
+    <button class="primary big" id="t-go">Translate</button>
+    <div class="out hide" id="t-out" style="margin-top:10px"></div>
+    <div class="row hide" id="t-actions" style="margin-top:8px"><button id="t-copy" class="ghost">Copy</button><button id="t-practice" class="primary">Practise saying it</button></div>
+  </div>
+</section>
+
+<!-- CALM -->
+<section class="view" id="v-calm">
+  <div class="card">
+    <h2><span class="ico t">🌬</span>Calm in 90 seconds</h2>
+    <p class="muted small">Use this right before a talk, a meeting where you might be called on, or after a drill that felt shaky.</p>
+    <div class="breath" id="breath"><span id="breath-t">Ready</span></div>
+    <p class="muted small" id="calm-hint" style="text-align:center;min-height:38px"></p>
+    <div class="row">
+      <button class="primary" id="calm-go">Start routine</button>
+      <button class="ghost" id="calm-box">Box breathing only</button>
+    </div>
+    <div id="calm-steps" style="margin-top:10px"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">⚡</span>When you're put on the spot</h2>
+    <ol id="spot" style="padding-left:20px;margin:6px 0"></ol>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">▶️</span>Watch</h2>
+    <div class="vids" data-sec="calm"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">💭</span>Reframes that help</h2>
+    <ul class="list" id="reframes"></ul>
+  </div>
+</section>
+
+<!-- SPEAK LIKE NIKHIL -->
+<section class="view" id="v-style">
+  <div class="nk-hero">
+    <h2>Calm voice, sharp thinking</h2>
+    <p>Speak slowly, pause without fear, say it in short plain sentences, and stay steady when you're put on the spot.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">📅</span>Your 4-week plan</h2>
+    <p class="muted small" id="nk-wk-sub"></p>
+    <div id="nk-plan"></div>
+    <button class="primary big" id="nk-today" style="margin-top:8px">Start today's drill</button>
+    <p class="muted small" id="nk-today-note" style="margin:6px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">▶️</span>Watch and learn</h2>
+    <p class="muted small">Short videos for each skill. Watch one, then do the drill.</p>
+    <div id="nk-vids"></div>
+    <button class="ghost" data-go="learn" style="margin-top:8px;width:100%">Open full video library (10 topics)</button>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎯</span>Drills</h2>
+    <div id="nk-drills"></div>
+  </div>
+  <div class="card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">✂️</span>Crisp answers</h2>
+    <p class="muted small">For when you talk a lot. Answer first, then stop.</p>
+    <ol id="crisp-rules" style="padding-left:20px;margin:6px 0"></ol>
+    <details><summary class="small">Padding phrases to drop</summary><p class="small muted" id="crisp-pad"></p></details>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">✍️</span>Trim it</h2>
+    <p class="muted small">Type or paste an answer you gave (or plan to give). See how long it is, what to cut, and your headline.</p>
+    <textarea id="trim-in" placeholder="So basically, what I wanted to say is that I think the team has been doing really well..."></textarea>
+    <div id="trim-out" class="hide" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🗣</span>2-minute voice warm-up</h2>
+    <p class="muted small">Do it before a big meeting, in the car or a quiet room. It wakes up your voice so the first sentence comes out clear.</p>
+    <div id="nk-voice"></div>
+    <details><summary class="small">Tongue twisters for crisp words</summary><ul class="list" id="nk-tt"></ul></details>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">⚡</span>Under pressure</h2>
+    <p class="muted small">When you're put on the spot, run this in your head.</p>
+    <ol id="nk-press" style="padding-left:20px;margin:6px 0"></ol>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🧘</span>The four habits</h2>
+    <ul class="list" id="nk-habits"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">💬</span>Calm, honest phrases</h2>
+    <p class="muted small">Firm but open. Use them instead of fillers.</p>
+    <ul class="list" id="nk-phrases"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">❓</span>Smart questions to ask in meetings</h2>
+    <p class="muted small">Curious, business-minded questions. Asking one early gets you speaking in the first five minutes.</p>
+    <ul class="list" id="nk-qs"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">📈</span>Your voice check</h2>
+    <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
+    <ul class="list" id="nk-hist"></ul>
+  </div>
+</section>
+
+<!-- VIDEO LIBRARY -->
+<section class="view" id="v-learn">
+  <div class="nk-hero">
+    <h2>Video library</h2>
+    <p id="lib-sub">Tap a video to open it on YouTube.</p>
+  </div>
+  <div id="lib"></div>
+  <p class="muted small" style="margin:0 4px 12px">Named videos were checked on 5 Dec 2026. "YouTube search" links open fresh results, so pick a short one.</p>
+</section>
+
+<!-- PROGRESS -->
+<section class="view" id="v-prog">
+  <div id="reward"></div>
+  <div class="card">
+    <h2><span class="ico g">🏆</span>Your level</h2>
+    <div class="row" style="align-items:center;flex-wrap:nowrap">
+      <div style="flex:1"><div style="font-weight:700;font-size:17px" id="pl-name"></div><div class="muted small" id="pl-next"></div></div>
+      <div style="flex:0 0 auto;font-weight:800;font-size:22px;color:var(--accent)" id="pl-xp"></div>
+    </div>
+    <div class="pbar"><i id="pl-bar" style="width:0;background:linear-gradient(90deg,var(--gold),var(--accent))"></i></div>
+    <details><summary class="small">How you earn XP and the six levels</summary>
+      <p class="muted small">Hot-seat rep 10 XP + 1 per 10 s spoken (+5 with no thinking time) · warm-up 15 · calm routine 5 · weekly challenge 5 · full daily workout bonus 20.</p>
+      <ul class="levels" id="pl-levels"></ul>
+    </details>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎖</span>Badges <span class="muted small" id="bd-count" style="margin-left:auto;font-weight:400"></span></h2>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">📈</span>Your progress</h2>
+    <div class="stats">
+      <div class="stat"><b id="p-total">0</b><small>reps</small></div>
+      <div class="stat"><b id="p-calm">–</b><small>nerves eased</small></div>
+      <div class="stat"><b id="p-biz">–</b><small>business lens</small></div>
+    </div>
+    <h3>Nervousness before a rep (last 20)</h3>
+    <svg class="spark" id="sp-nerv" viewBox="0 0 300 70" preserveAspectRatio="none"></svg>
+    <h3>Self-rating average (last 20)</h3>
+    <svg class="spark" id="sp-score" viewBox="0 0 300 70" preserveAspectRatio="none"></svg>
+    <p class="muted small" id="p-note"></p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">🎙</span>Your reps</h2>
+    <ul class="list" id="p-list"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🔒</span>Your data</h2>
+    <p class="muted small">Everything (ratings, notes and recordings) stays on this phone. Nothing is uploaded. Keep work details general if you like.</p>
+    <div class="row">
+      <button class="ghost" id="d-export">Export notes</button>
+      <button class="ghost" id="d-import">Import</button>
+      <button class="ghost" id="d-clear">Clear all</button>
+    </div>
+    <input type="file" id="d-file" accept="application/json" class="hide">
+  </div>
+</section>
+
+</main>
+
+<nav class="tabs" id="tabs">
+  <button data-go="home" class="on"><span>🏠</span>Home</button>
+  <button data-go="drill"><span>🎯</span>Drill</button>
+  <button data-go="kit"><span>🧰</span>Toolkit</button>
+  <button data-go="calm"><span>🌬</span>Calm</button>
+  <button data-go="prog"><span>📈</span>Progress</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = t => { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => e.classList.remove("on"), 2200); };
+
+/* ---------- content ---------- */
+const FW = {
+  prep: { name: "PREP", tag: "Point · Reason · Example · Point", segs: [
+    ["Point", "Say your answer in one sentence. \"My view is…\""],
+    ["Reason", "Why? \"Because…\" One or two reasons, not five."],
+    ["Example", "A real case, number or customer story. \"For example, last month…\""],
+    ["Point", "Land it again, plus the ask. \"So, my recommendation is…\""]],
+    when: "Opinions, \"what do you think?\", recommendations." },
+  wsn: { name: "What · So what · Now what", tag: "Fact · Meaning · Action", segs: [
+    ["What", "The fact or update. \"Here's what happened…\""],
+    ["So what", "Why it matters to customers, cost or revenue. \"This matters because…\""],
+    ["Now what", "What you're doing or asking. \"Next, we're going to…\""]],
+    when: "Status updates, incidents, metric changes." },
+  biz: { name: "Business lens", tag: "Customer · Cost · Revenue · Next", segs: [
+    ["Customer", "What customers feel. \"For customers, this means…\""],
+    ["Cost", "Effect on cost to serve, headcount or efficiency."],
+    ["Revenue", "Effect on retention, renewals, upsell or risk to revenue."],
+    ["Next", "Your decision or ask. \"So I'm proposing…\""]],
+    when: "Budget, headcount, investment and strategy questions." },
+  scr: { name: "Situation · Complication · Resolution", tag: "Context · Problem · Fix", segs: [
+    ["Situation", "Where things stand, briefly."],
+    ["Complication", "What changed or what's at risk."],
+    ["Resolution", "Your answer and the next step."]],
+    when: "Escalations, proposals, explaining a change." },
+  ppf: { name: "Past · Present · Future", tag: "Then · Now · Next", segs: [
+    ["Past", "Where we were."],
+    ["Present", "Where we are now, and what moved it."],
+    ["Future", "Where we're heading and what it takes."]],
+    when: "Introductions, team updates, \"tell us about your org\"." },
+  bluf: { name: "Headline first", tag: "Bottom line · Two supports · Ask", segs: [
+    ["Headline", "The bottom line in one sentence."],
+    ["Support 1", "First reason or proof."],
+    ["Support 2", "Second reason or proof."],
+    ["Ask", "What you need from them."]],
+    when: "Senior audiences who want the answer in 10 seconds." },
+  calm: { name: "Calm view", tag: "Pause · View · Reason · Example", segs: [
+    ["Pause", "Breathe out. Let the silence sit. Then one short sentence."],
+    ["View", "\"I think…\" Your answer, plainly, in under 12 words."],
+    ["Reason", "One reason. \"Because…\" Then stop."],
+    ["Example", "One real story or number. Land it with a calm, falling voice."]],
+    when: "Speaking calmly and simply, Nikhil-style. Any question." }
+};
+
+const CATS = {
+  biz: "Business leader",
+  exec: "Exec hot seat",
+  lead: "Leadership",
+  speak: "Speak up in meetings",
+  any: "Everyday impromptu",
+  style: "Calm & curious",
+  press: "Pressure round",
+  explain: "Explain it simply"
+};
+const PROMPTS = [
+  // business leader
+  ["biz","biz","The CFO asks: why does support need more headcount next year?"],
+  ["biz","biz","In 60 seconds, what is the business value of your support organisation?"],
+  ["biz","prep","How does customer support help the company make money?"],
+  ["biz","biz","Pitch one initiative that would lower the cost per contact."],
+  ["biz","prep","Should we move most tier-1 support to AI self-service? Give your view."],
+  ["biz","scr","Leadership wants to cut the support budget by 10%. What's your response?"],
+  ["biz","biz","Make the case for investing in better support tooling."],
+  ["biz","prep","Which support metric should the leadership team watch, and why?"],
+  ["biz","biz","How would you show that support reduces churn?"],
+  ["biz","scr","Support is seen as a cost centre. Change that view in one minute."],
+  ["biz","bluf","You get one slide in the board deck. What's on it?"],
+  ["biz","biz","What would you do with an extra budget for support next year?"],
+  ["biz","prep","Should support own any part of renewals or upsell? Take a position."],
+  ["biz","scr","A product launch will double contact volume. How do you plan for it?"],
+  // exec hot seat
+  ["exec","wsn","CSAT dropped several points last month. The VP asks what happened."],
+  ["exec","wsn","A major customer escalated to the CEO. Brief the leadership team."],
+  ["exec","bluf","The VP stops you mid-update: \"So what's the bottom line?\""],
+  ["exec","prep","Someone challenges your data in a meeting. Respond calmly."],
+  ["exec","wsn","Give an unplanned two-minute update on your team in the staff meeting."],
+  ["exec","bluf","\"What's the biggest risk in your area right now?\""],
+  ["exec","scr","Backlog is up and a big release is next week. What's the plan?"],
+  ["exec","prep","\"Why should we not just outsource all of support?\""],
+  ["exec","bluf","You're asked for your top three priorities next quarter."],
+  ["exec","wsn","An outage hit customers this morning. Give the leadership update."],
+  ["exec","prep","\"What's one thing the product team should fix for customers?\""],
+  ["exec","ppf","A new senior leader asks you to introduce yourself and your team."],
+  // leadership
+  ["lead","prep","How do you develop leaders in your organisation?"],
+  ["lead","ppf","Tell us about a team turnaround you led."],
+  ["lead","scr","Tell a story about a decision you got wrong and what you learned."],
+  ["lead","prep","How do you keep a global team aligned across time zones?"],
+  ["lead","prep","What does great support leadership look like in two years?"],
+  ["lead","bluf","Explain how your people work links to business results."],
+  // speak up
+  ["speak","prep","The discussion is about a new pricing change. Add your view from the customer side."],
+  ["speak","wsn","Summarise what you've heard in this meeting and suggest a next step."],
+  ["speak","prep","Ask a smart question about another team's plan, and say why you're asking."],
+  ["speak","biz","Connect what was just said to support's numbers."],
+  ["speak","prep","Agree with someone and build on their point."],
+  ["speak","prep","Politely disagree with a proposal in the room."],
+  // everyday
+  ["any","prep","What's a trend in customer experience you're excited about?"],
+  ["any","ppf","Describe your career so far in one minute."],
+  ["any","prep","What's the best piece of advice you've received?"],
+  ["any","scr","Tell a short story about a customer you'll never forget."],
+  ["any","prep","Is remote work better for support teams? Pick a side."],
+  ["any","bluf","Explain what your team does to someone outside the company."],
+  // calm & curious (reflective, podcast-style)
+  ["style","calm","What do you believe about work that most people disagree with?"],
+  ["style","calm","What's something you changed your mind about in the last year?"],
+  ["style","calm","If you were starting your career again, what would you do differently?"],
+  ["style","calm","What do you think most leaders get wrong about customers?"],
+  ["style","calm","What's a mistake you made that taught you the most?"],
+  ["style","calm","Why do some support teams become great and others don't?"],
+  ["style","calm","Where do you think customer support will be in five years?"],
+  ["style","calm","What does a good day at work look like for you?"],
+  ["style","calm","What's one thing you'd tell someone new to managing people?"],
+  ["style","calm","Is AI good or bad for support jobs? Take a side."],
+  // pressure round
+  ["press","bluf","\"You've got 30 seconds. Why should we keep funding your team?\""],
+  ["press","bluf","\"Your numbers look worse than last quarter. Explain.\""],
+  ["press","prep","\"I don't agree with you. Convince me.\""],
+  ["press","bluf","\"What's the one thing you'd cut tomorrow?\""],
+  ["press","wsn","\"A customer just posted about us on social media. What's happening?\""],
+  ["press","prep","\"Why hasn't this been fixed already?\""],
+  ["press","bluf","\"If you had to lose 20% of your team, how would you do it?\""],
+  ["press","prep","\"You're a great people leader, but are you a business leader?\""],
+  ["press","bluf","\"The CEO is here. Give us your area in one sentence.\""],
+  ["press","scr","\"We're behind plan. What's your part in that?\""]
+];
+[["Cost to serve"],["Churn"],["Net revenue retention"],["Customer lifetime value"],["Unit economics"],["Operating leverage"],["Return on investment"],["A leading indicator"],["Why customer support matters to revenue"],["How AI will change customer support"],["What your team does, to someone at a dinner party"],["Why a happy customer is cheaper than a new one"]].forEach(([t]) => PROMPTS.push(["explain","calm","Explain simply: " + t + "."]));
+const INTERRUPTS = [
+  "Interruption: \"Sorry, can you get to the point?\"",
+  "Interruption: \"What's the number?\"",
+  "Interruption: \"I'm not sure I buy that. Why?\"",
+  "Interruption: \"So what do you need from us?\"",
+  "Interruption: \"We're short on time. Bottom line?\"",
+  "Interruption: \"How does that help revenue?\""
+];
+const NK_HABITS = [
+  ["Slow and quiet", "Talk like you're explaining something to one friend. Lower volume, slower pace. Calm sounds confident."],
+  ["Pause first", "Breathe out and count two before you answer. A pause looks thoughtful, not nervous."],
+  ["Short, plain sentences", "One idea per sentence, under 12 words, no jargon. Let your voice drop at the end."],
+  ["Honest and curious", "Say \"I don't know\" when you don't. Ask \"Why do you think that is?\" Honesty earns trust fast."]
+];
+const NK_PHRASES = [
+  ["\"I think…\" / \"My sense is…\"", "Leads with a view, without sounding arrogant."],
+  ["\"I could be wrong, but…\"", "Open, and still takes a position."],
+  ["\"That's a good question. Let me think for a second.\"", "Buys time under pressure, calmly."],
+  ["\"I don't know. Here's how I'd find out.\"", "Honest, and still useful."],
+  ["\"Why do you think that is?\"", "Turns the question back to get to the real issue."],
+  ["\"The simple answer is…\"", "Forces a short, plain sentence."],
+  ["\"Fair point. Here's where I'd push back.\"", "Disagrees without heat."]
+];
+const NK_PRESS = [
+  "Feel the pressure, don't fight it. Breathe out slowly once.",
+  "Say a buy-time line: \"Good question. Let me think about that for a second.\"",
+  "Pause for two full seconds. Silence is fine.",
+  "Give one sentence: your view. \"I think…\"",
+  "One reason or one number. Then stop talking.",
+  "If interrupted, don't rush. \"Fair. The short answer is…\" and give the headline again."
+];
+// [key, title, how, opts]
+const NK_DRILLS = [
+  ["pause", "Pause first", "Breathe out, 3-second silent pause, then a calm 60-second answer.", { cat:"style", fw:"calm", prep:3, dur:60 }],
+  ["short", "Short sentences", "60 seconds. Every sentence under 12 words. Voice drops at the end.", { cat:"style", fw:"calm", prep:5, dur:60 }],
+  ["biz", "Business so-what", "90 seconds on a business question, in the calm-view frame.", { cat:"biz", fw:"calm", prep:5, dur:90 }],
+  ["spot", "Put on the spot", "No thinking time. A tough question, 45 seconds, straight in.", { cat:"press", prep:0, dur:45 }],
+  ["explain", "Explain it simply", "Explain a business idea in 45 seconds, as if to a smart 12-year-old. Builds clear thinking.", { cat:"explain", fw:"calm", prep:5, dur:45 }],
+  ["oneline", "One-sentence answer", "15 seconds, hard stop. One sentence with your answer, then silence.", { cat:"press", fw:"bluf", prep:3, dur:15, crisp:true }],
+  ["squeeze", "Squeeze it: 60, 30, 15", "Same question three times, each shorter. Keep only what matters.", { cat:"biz", fw:"bluf", prep:5, dur:60, squeeze:[60,30,15], crisp:true }],
+  ["intr", "Interrupted", "Tough question, and you get interrupted halfway. Stay calm, restate the headline.", { cat:"press", prep:0, dur:60, interrupt:true }]
+];
+// YouTube links checked 5 Dec 2026. yt() builds a YouTube search link.
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const VIDEOS = {
+  nikhil: ["Nikhil Kamath: the clip you liked", "NikhilCuts · YouTube Short", "https://www.youtube.com/shorts/Zc16R-oT1Xo"],
+  wtf: ["WTF is with Nikhil Kamath (full episodes)", "Listen to his pace and pauses for 10 minutes", yt("WTF is with Nikhil Kamath podcast full episode")],
+  treasure: ["How to speak so that people want to listen", "Julian Treasure · TED · voice, pace, silence", "https://www.youtube.com/watch?v=eIho2S0ZahI"],
+  abrahams: ["Think fast, talk smart", "Matt Abrahams · Stanford GSB · speaking on the spot", "https://www.youtube.com/watch?v=HAnw168huqA"],
+  sinek: ["Start with why", "Simon Sinek · TEDx · the business why first", "https://www.youtube.com/watch?v=u4ZoJKF_VuA"],
+  stress: ["How to make stress your friend", "Kelly McGonigal · TED · pressure as fuel", "https://www.youtube.com/watch?v=RcGyVTAoXEU"],
+  cuddy: ["Your body language may shape who you are", "Amy Cuddy · TED · calm, open posture", "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"],
+  sinek2: ["Why good leaders make you feel safe", "Simon Sinek · TED · how leaders earn trust", "https://www.youtube.com/watch?v=lmyZMtPVodo"],
+  winston: ["How to speak", "Patrick Winston · MIT · structure any talk (1 hr, worth it)", "https://www.youtube.com/watch?v=Unzc731iCUY"],
+  vicky: ["How I became articulate with my speaking", "Vicky Zhao · 5 practical habits", "https://www.youtube.com/watch?v=2keDURo-1o8"],
+  huang: ["How to articulate your thoughts more clearly", "Matt Huang · organise thoughts before you speak", "https://www.youtube.com/watch?v=JHmAS4q-GqY"],
+  koe: ["How to articulate your thoughts intelligently", "Dan Koe · thinking clearly out loud", "https://www.youtube.com/watch?v=DKT6m_8vCkA"],
+  ivan: ["The skill of self confidence", "Dr. Ivan Joseph · TEDx · confidence is trainable", "https://www.youtube.com/watch?v=w-HYZv6HzAs"],
+  brene: ["The power of vulnerability", "Brené Brown · TED · courage to be seen", "https://www.youtube.com/watch?v=iCvmsMzlF7o"],
+  headlee: ["10 ways to have a better conversation", "Celeste Headlee · TED · listening and clarity", "https://www.youtube.com/watch?v=R1vskiVDwl4"],
+  story: ["The magical science of storytelling", "David JP Phillips · TEDx · stories that land", "https://www.youtube.com/watch?v=Nj-hdQMa3uA"],
+  duarte: ["The secret structure of great talks", "Nancy Duarte · TEDx · how great presenters build a talk", "https://www.youtube.com/watch?v=1nYFpuc2Umk"],
+  anderson: ["TED's secret to great public speaking", "Chris Anderson · TED · one clear idea", "https://www.youtube.com/watch?v=-FOCpMAww28"],
+  pease: ["Body language, the power is in the palm of your hands", "Allan Pease · TEDx · hands and trust", "https://www.youtube.com/watch?v=ZZZ7k8cMA-4"],
+  sLeader: ["More: how to speak like a leader", "YouTube search", yt("how to speak like a leader communication")],
+  sVoice: ["More: improve your speaking voice", "YouTube search", yt("how to improve your speaking voice deeper clearer")],
+  sConf: ["More: build confidence speaking", "YouTube search", yt("build confidence speaking in meetings")],
+  sExec: ["More: executive presence and presentations", "YouTube search", yt("executive presence communication presentation")],
+  sChoke: ["Why we choke under pressure", "Sian Beilock · YouTube search", yt("Sian Beilock why we choke under pressure")],
+  sSigh: ["Calm down fast: the physiological sigh", "YouTube search", yt("physiological sigh calm down fast")],
+  sBody: ["More: confident body language", "YouTube search", yt("confident body language at work meetings")],
+  fillers: ["How to stop saying um and uh", "YouTube search · pick a short one", yt("how to stop saying um and uh filler words")],
+  concise: ["Speaking concisely", "YouTube search · short, clear sentences", yt("how to speak concisely and clearly")],
+  impromptu: ["Answering tough questions on the spot", "YouTube search · executive Q&A", yt("how to answer tough questions on the spot executive")]
+};
+const LIB = [
+  ["🧭", "Speak like a leader", ["sinek","sinek2","sLeader"]],
+  ["🧠", "Articulate your thoughts", ["winston","vicky","huang","koe","concise"]],
+  ["🎙", "Improve your voice", ["treasure","fillers","sVoice"]],
+  ["💪", "Build confidence", ["ivan","brene","sConf"]],
+  ["💬", "Communicate better", ["headlee","story"]],
+  ["📊", "Executive communication and presentations", ["duarte","anderson","sExec"]],
+  ["⚡", "Handle pressure, stay calm", ["stress","sChoke","sSigh"]],
+  ["🎯", "When you're put on the spot", ["abrahams","impromptu"]],
+  ["🧍", "Body language", ["cuddy","pease","sBody"]],
+  ["🎧", "Nikhil Kamath's style", ["nikhil","wtf"]]
+];
+const VSEC = { style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
+const vidHTML = k => { const v = VIDEOS[k]; const w = S.watched && S.watched[k]; return `<a class="vid" data-vk="${k}" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl" ${w?'style="background:var(--good)"':""}>${w?"✓":"▶"}</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
+function renderLib(){
+  const n = Object.keys(S.watched).length, tot = LIB.reduce((a,t) => a + t[2].length, 0);
+  $("#lib-sub").textContent = `${n} watched. Tap a video to open it on YouTube. Each one you watch earns 2 XP.`;
+  $("#lib").innerHTML = LIB.map(t => `<div class="card"><h2><span class="ico o">${t[0]}</span>${esc(t[1])}</h2>${t[2].map(vidHTML).join("")}</div>`).join("");
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
+setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+const NK_WEEK_VID = [["treasure","fillers"],["concise","abrahams"],["sinek"],["stress","impromptu"]];
+const NK_DRILL_VID = { oneline:"concise", squeeze:"vicky", explain:"huang", pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
+const CRISP = [
+  "Answer the question in your first sentence. \"Yes, because…\" or \"The short answer is…\"",
+  "One point, not three. If they want more, they'll ask.",
+  "Skip the warm-up. No \"So basically, what I wanted to say is…\"",
+  "Use a number instead of a paragraph.",
+  "Land it with a full stop, not \"so yeah…\" or \"…and things like that\".",
+  "Then stop. Count two seconds of silence. Let them respond.",
+  "Ask yourself after: did that answer the question asked?"
+];
+const PADDING = ["so basically","basically","what i wanted to say is","what i want to say is","i just wanted to","i think that","to be honest","honestly","at the end of the day","in order to","kind of","sort of","actually","really","very","just","you know","i mean","so yeah","and all that","and things like that","as i said","like i said","if that makes sense","does that make sense","the thing is","going forward","i would say that"];
+const VOICE = [
+  ["Breathe low", "Hand on your belly. Breathe in so your belly moves, not your shoulders. 5 slow breaths."],
+  ["Hum", "Lips closed, hum on a comfortable note for 10 seconds. Feel the buzz in your lips. 3 times."],
+  ["Lip trill", "Blow air through loose lips like a motorboat, sliding low to high. 3 times."],
+  ["Over-articulate", "Say \"red leather, yellow leather\" slowly, moving your mouth more than usual. 5 times."],
+  ["Read aloud", "Read one paragraph aloud at half speed, pausing at every full stop."]
+];
+const TWISTERS = ["Red leather, yellow leather.", "Unique New York, you know you need unique New York.", "The tip of the tongue, the teeth, the lips.", "She sells seashells by the seashore.", "Truly rural, truly rural.", "Six thick thistle sticks."];
+const SMARTQ = [
+  ["\"What problem are we really solving for the customer?\"", "Brings the room back to the customer, which is your home ground."],
+  ["\"How will we know this worked? What number moves?\"", "Business-leader question. Shows you think in outcomes."],
+  ["\"What does this cost us if we do nothing?\"", "Frames risk and cost, not just effort."],
+  ["\"Who else is affected downstream?\"", "Shows cross-functional thinking."],
+  ["\"What's the one thing that would make this fail?\"", "Calm, curious challenge without sounding negative."],
+  ["\"Why do you think that is?\"", "Nikhil's favourite. Gets to the real reason."],
+  ["\"If we had half the budget, what would we keep?\"", "Forces priorities. Executives love this."]
+];
+const BIZWORDS = [
+  ["Cost to serve", "Total cost of supporting a customer or a contact.", "\"This change lowers our cost to serve by about [your number] per contact.\""],
+  ["Churn / retention", "Customers who leave vs. stay. Support quality is a big driver.", "\"Accounts with slow resolution churn more. Fixing that protects retention.\""],
+  ["Net revenue retention (NRR)", "Revenue kept from existing customers, including upsell, minus churn.", "\"Support protects NRR by keeping our largest accounts happy.\""],
+  ["Customer lifetime value (LTV)", "Total revenue a customer brings over the relationship.", "\"A great support experience extends lifetime value.\""],
+  ["Unit economics", "Cost and value per unit, like per contact or per customer.", "\"Our unit economics improve as self-service grows.\""],
+  ["Operating leverage", "Growing output faster than cost.", "\"Automation gives us operating leverage: more volume, same team.\""],
+  ["Capacity planning", "Matching staff to forecast demand.", "\"Our capacity plan covers the launch without new hires.\""],
+  ["ROI / payback period", "Return on an investment and how fast it pays back.", "\"This tool pays back in about [months] through fewer contacts.\""],
+  ["Leading vs lagging indicator", "Early signal vs. after-the-fact result.", "\"Backlog age is a leading indicator of churn.\""],
+  ["Trade-off", "What you give up to get something.", "\"The trade-off is slightly longer handle time for much higher first-contact resolution.\""]
+];
+const NK_WEEKS = [
+  ["The pause", "Silence is your friend. Kill the fillers.", ["pause","pause","short"]],
+  ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","squeeze","oneline"]],
+  ["Business so-what", "Link every answer to customers, cost or revenue.", ["biz","explain","biz"]],
+  ["Pressure", "Surprise questions and interruptions.", ["spot","intr","spot"]]
+];
+
+const OPENERS = [
+  ["The short answer is…", "Then say it. The detail can follow."],
+  ["Here's how I see it, in three points.", "Even if you only get to two, it signals structure."],
+  ["Let me start with the bottom line.", "Great for senior audiences."],
+  ["From the customer's point of view…", "Your home turf. Starts you on strong ground."],
+  ["Two things matter here.", "Forces you to pick, and buys a breath."],
+  ["What I'm seeing in the data is…", "Leads with evidence, not opinion."],
+  ["I'd frame this as a cost and a revenue question.", "Instantly business-leader language."],
+  ["Building on what [name] said…", "The easiest way into a conversation already moving."]
+];
+const BUYTIME = [
+  ["Repeat or reframe the question.", "\"So the question is whether we can do this with less. Let me take that.\""],
+  ["Name the pause.", "\"Let me think about that for a second.\" A two-second pause looks thoughtful, not nervous."],
+  ["Ask one clarifying question.", "\"Are you asking about cost this quarter, or the longer term?\""],
+  ["Give the frame before the answer.", "\"I'll answer in two parts: what's happening, and what we're doing.\""],
+  ["Bridge to what you know.", "\"I don't have that exact figure with me. What I can tell you is…\" and follow up later."]
+];
+const LENS = [
+  ["CSAT / NPS", "Customer loyalty and renewal likelihood.", "\"Higher satisfaction in our top accounts protects renewals worth [your number].\""],
+  ["First contact resolution", "Fewer repeat contacts, lower cost to serve, happier customers.", "\"Solving it the first time removes [x] repeat contacts a month, about [cost] saved.\""],
+  ["Average handle time", "Capacity and cost per contact, but never at the expense of quality.", "\"We freed [x] hours a month, the same as [n] people, without hiring.\""],
+  ["Backlog / SLA", "Revenue risk and churn signals, especially for big accounts.", "\"Accounts waiting more than [x] days are the ones most likely to churn.\""],
+  ["Self-service / deflection", "Lower cost, faster answers, scale without headcount.", "\"Each deflected contact saves about [cost]; at [volume] that's [total] a year.\""],
+  ["Escalations", "Executive attention, brand risk, product quality signal.", "\"Escalations point to [product issue]; fixing it reduces [x] contacts and protects [account]."],
+  ["Headcount / attrition", "Operating cost and the hidden cost of rehiring and training.", "\"Each regretted exit costs us about [x] weeks of ramp time.\""],
+  ["Voice of the customer", "Product roadmap input, upsell and retention insight.", "\"Our contacts told us [insight] before any survey did. That's product strategy input.\""],
+  ["Automation / AI", "Cost curve, capacity for growth, quality consistency.", "\"Automation lets us absorb [x]% more volume next year with the same team.\""]
+];
+const EFFECTS = [
+  ["cost", "lowers our cost to serve"],
+  ["rev", "protects revenue and renewals"],
+  ["cx", "makes customers happier and more loyal"],
+  ["risk", "reduces risk to the business"],
+  ["scale", "lets us grow without adding headcount"],
+  ["strat", "gives the business insight for product and strategy"]
+];
+const CHALLENGES = [
+  ["early", "Speak in the first 5 minutes of a meeting, even just a question."],
+  ["summ", "Summarise a discussion out loud and propose the next step."],
+  ["biz", "Frame one support update in revenue, cost or customer terms."],
+  ["build", "Build on someone else's point: \"Adding to that…\""],
+  ["ask", "Ask a question in a meeting outside your own area."],
+  ["view", "Share a view when you're 70% sure, not only when you're 100% sure."],
+  ["num", "Use one real number to back up a point."]
+];
+const SPOT = [
+  "Breathe out slowly first. A long exhale calms your body faster than a deep inhale.",
+  "Repeat or reframe the question. It buys three seconds and shows you listened.",
+  "Pick a frame: PREP for opinions, What · So what · Now what for updates.",
+  "Say your headline in one sentence. Stop. Let it land.",
+  "Add one reason or example, ideally with a business number.",
+  "Close with a next step or an ask. Then stop talking; silence is fine."
+];
+const REFRAMES = [
+  ["\"I'm nervous\" → \"I'm excited.\"", "Same racing heart. Calling it excitement helps people perform better than trying to calm down."],
+  ["\"I have nothing big to say.\"", "Leaders also speak to connect, summarise and ask. A good question counts."],
+  ["\"They'll see I'm nervous.\"", "Others notice far less than you feel. A pause reads as thoughtful."],
+  ["\"I need to be perfect.\"", "Aim to be useful, not perfect. Clear beats clever."],
+  ["\"I'm a people leader, not a business leader.\"", "Your people results are business results. You just need to say the second half of the sentence."]
+];
+const CALM = [
+  ["Breathe out", "Two quick inhales through the nose, then one long, slow exhale. Three times.", 20],
+  ["Box breathe", "In 4, hold 4, out 4, hold 4. Follow the circle.", 32],
+  ["Ground", "Feet flat. Notice three things you can see and one thing you can hear.", 12],
+  ["Open up", "Shoulders back and down, chin level, unclench your jaw.", 8],
+  ["Say your first line", "Say your opening line out loud, slowly, with a pause after it.", 12],
+  ["Reframe", "Tell yourself: \"I'm excited, and I know this topic better than most people in the room.\"", 6]
+];
+const RATES = [
+  ["start", "Started within 10 seconds, without apologising"],
+  ["struct", "Followed the framework"],
+  ["biz", "Linked it to customers, cost or revenue"],
+  ["close", "Ended with a clear point or ask"],
+  ["calm", "Steady pace, used pauses"]
+];
+const FILLERS = ["um","umm","uh","uhh","er","like","basically","actually","you know","sort of","kind of","i mean","so yeah","right"];
+
+/* ---------- storage ---------- */
+const KEY = "speakup.v1";
+let S;
+function load(){
+  try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
+  S.sessions ||= []; S.ch ||= {}; S.prefs ||= { cat: "biz", fw: "auto", prep: 10, dur: 60, rec: true, stt: false }; S.warm ||= {};
+  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.nk ||= { start: null, days: {} }; S.watched ||= {}; S.nk.days ||= {}; S.warmN ||= 0; S.dailyDone ||= 0;
+  if (typeof S.xp !== "number") S.xp = S.sessions.reduce((a,r) => a + repXP(r), 0);
+}
+function repXP(r){ return (r.spoken >= 3 ? 10 + Math.floor((r.spoken||0)/10) : 0) + (r.prep === 0 && r.spoken >= 3 ? 5 : 0); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast("Couldn't save on this phone"); } }
+load();
+
+// Recordings live in IndexedDB, on this phone only.
+const DB = (() => {
+  let p;
+  const open = () => p ||= new Promise((res, rej) => {
+    try {
+      const r = indexedDB.open("speakup-audio", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("a");
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    } catch(e){ rej(e); }
+  });
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction("a", mode); const st = t.objectStore("a"); const q = fn(st);
+    t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error);
+  }));
+  return {
+    put: (k, v) => tx("readwrite", s => s.put(v, k)).catch(() => {}),
+    get: k => tx("readonly", s => s.get(k)).catch(() => null),
+    del: k => tx("readwrite", s => s.delete(k)).catch(() => {}),
+    clear: () => tx("readwrite", s => s.clear()).catch(() => {})
+  };
+})();
+
+/* ---------- helpers ---------- */
+const dayKey = d => { const x = new Date(d); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+function weekKey(d = new Date()){ const x = new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return dayKey(x); }
+function streak(){
+  const days = new Set(S.sessions.map(s => dayKey(s.t)));
+  let n = 0; const d = new Date();
+  if (!days.has(dayKey(d))) d.setDate(d.getDate()-1);
+  while (days.has(dayKey(d))) { n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+const avg = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function rateRow(el, val, on){
+  el.innerHTML = [1,2,3,4,5].map(n => `<button type="button" data-v="${n}" class="${val===n?"on":""}">${n}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; $$("#"+el.id+" button").forEach(x=>x.classList.remove("on")); b.classList.add("on"); on(+b.dataset.v); };
+}
+function chips(el, opts, val, on){
+  el.innerHTML = opts.map(([v,l]) => `<button type="button" class="chip ${String(v)===String(val)?"on":""}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if(!b) return; el.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); b.classList.add("on"); on(b.dataset.v); };
+}
+
+/* ---------- levels, XP and badges ---------- */
+const LEVELS = [[0,"Finding your voice"],[60,"Warming up"],[180,"Steady starter"],[400,"Spot-ready"],[750,"Business voice"],[1250,"Boardroom ready"]];
+function levelOf(xp){ let i = 0; LEVELS.forEach((l,k) => { if (xp >= l[0]) i = k; }); const nx = LEVELS[i+1]; return { n: i+1, name: LEVELS[i][1], lo: LEVELS[i][0], hi: nx ? nx[0] : null, next: nx ? nx[1] : null, pct: nx ? (xp - LEVELS[i][0]) / (nx[0] - LEVELS[i][0]) : 1 }; }
+function maxStreak(){
+  const days = [...new Set(S.sessions.map(s => dayKey(s.t)))].sort(); let best = 0, cur = 0, prev = null;
+  days.forEach(d => { const t = new Date(d+"T12:00"); cur = prev && (t - prev) < 36e5*30 ? cur+1 : 1; prev = t; best = Math.max(best, cur); });
+  return best;
+}
+const BADGES = [
+  ["first","🎤","First rep", () => S.sessions.length >= 1],
+  ["r10","🔟","10 reps", () => S.sessions.length >= 10],
+  ["r50","💯","50 reps", () => S.sessions.length >= 50],
+  ["st3","🔥","3-day streak", () => maxStreak() >= 3],
+  ["st7","🌟","7-day streak", () => maxStreak() >= 7],
+  ["hot","⚡","No-notice answer", () => S.sessions.some(r => r.prep === 0 && r.spoken >= 20)],
+  ["long","⏱","2-minute talker", () => S.sessions.some(r => r.spoken >= 115)],
+  ["clean","✨","Zero fillers", () => S.sessions.some(r => r.fill === 0 && r.wpm)],
+  ["biz","💼","Business framing 4+", () => S.sessions.some(r => (r.r?.biz||0) >= 4)],
+  ["tamed","🧘","Nerves eased", () => S.sessions.some(r => r.nb && r.na && r.na < r.nb)],
+  ["warm","🚀","Warmed up", () => S.warmN >= 1],
+  ["zen","🌬","5 calm routines", () => S.calmN >= 5],
+  ["sweep","🏁","Challenge sweep", () => Object.values(S.ch).some(w => CHALLENGES.every(c => w[c[0]]))],
+  ["daily","✅","Full workout", () => S.dailyDone >= 1],
+  ["fw","🧭","All six frameworks", () => new Set(S.sessions.map(r => r.fw).filter(f => f !== "calm")).size >= Object.keys(FW).length - 1],
+  ["lv4","🏆","Spot-ready level", () => levelOf(S.xp).n >= 4]
+];
+let pendingReward = null;
+function award(xp, why){
+  const before = levelOf(S.xp).n;
+  S.xp += xp;
+  const r = pendingReward ||= { xp: 0, why: [], badges: [], level: null };
+  r.xp += xp; if (why) r.why.push(why);
+  const after = levelOf(S.xp);
+  if (after.n > before) r.level = after;
+  BADGES.forEach(([id,e,name,test]) => { if (!S.badges[id] && test()){ S.badges[id] = Date.now(); r.badges.push(e+" "+name); } });
+  save();
+}
+function flashReward(){
+  const r = pendingReward; if (!r) return; pendingReward = null;
+  const msg = (r.level ? `Level ${r.level.n}: ${r.level.name}! ` : "") + (r.badges.length ? "New badge: " + r.badges.join(", ") : "");
+  toast(`+${r.xp} XP` + (msg ? " · " + msg : ""));
+  return r;
+}
+const TODAY = () => dayKey(Date.now());
+function dailyMark(k){
+  const d = S.daily[TODAY()] ||= {};
+  if (d[k]) return;
+  d[k] = true;
+  if (d.calm && d.drill && d.open && !d.bonus){ d.bonus = true; S.dailyDone++; award(20, "full daily workout"); }
+  save();
+}
+
+/* ---------- navigation ---------- */
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."] };
+function go(v){
+  if (v !== "drill" && run.active) stopRun(true);
+  $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn") && b.dataset.go==="home")));
+  $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
+  document.querySelector("header").classList.toggle("hero-on", v === "home");
+  if (v === "home") renderHome();
+  if (v === "prog") renderProg();
+  if (v === "drill" && !go.keepRun) showDrill("setup");
+  if (v === "style") renderStyle();
+  if (v === "learn") renderLib();
+  window.scrollTo(0,0);
+  try { history.replaceState(null, "", "#"+v); } catch {}
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+
+/* ---------- home ---------- */
+function renderHome(){
+  const wk = weekKey();
+  $("#s-streak").textContent = streak();
+  $("#s-week").textContent = S.sessions.filter(s => weekKey(s.t) === wk).length;
+  $("#s-min").textContent = Math.round(S.sessions.reduce((a,s)=>a+(s.spoken||0),0)/60);
+  const h = new Date().getHours();
+  $("#greet").textContent = (h<12?"Good morning":h<17?"Good afternoon":"Good evening") + (S.sessions.length ? ". Ready for today's rep?" : ". Let's start with one short rep.");
+  const L = levelOf(S.xp);
+  $("#lv-n").textContent = L.n; $("#lv-name").textContent = L.name;
+  $("#lv-next").textContent = L.hi ? `${S.xp} XP · ${L.hi - S.xp} more to “${L.next}”` : `${S.xp} XP · top level reached`;
+  $("#lv-arc").style.strokeDashoffset = 213.6 * (1 - Math.max(.02, L.pct));
+  renderWorkout();
+  const done = S.ch[wk] || {};
+  $("#challenges").innerHTML = CHALLENGES.map(([id,t]) => `<label class="chk"><input type="checkbox" data-c="${id}" ${done[id]?"checked":""}><span>${esc(t)}</span></label>`).join("")
+    + `<p class="muted small" style="margin:8px 0 0">${Object.values(done).filter(Boolean).length} of ${CHALLENGES.length} this week. They reset every Monday.</p>`;
+  $$("#challenges input").forEach(i => i.onchange = () => { S.ch[wk] ||= {}; S.ch[wk][i.dataset.c] = i.checked; save();
+    if (i.checked && !S.chx[wk+i.dataset.c]){ S.chx[wk+i.dataset.c] = 1; award(5, "challenge"); if (!flashReward()) toast("Nice one. That counts."); } renderHome(); });
+  const o = OPENERS[(new Date().getDate()) % OPENERS.length];
+  const w = nkWeek(); $("#nk-home").textContent = w.started ? `Week ${Math.min(w.n,4)}${w.n>4?"+":""}: ${NK_WEEKS[Math.min(w.n,4)-1][0]}. ${nkDoneToday() ? "Today's drill is done ✓" : "Today's drill is waiting."}` : "Calm, slow, short sentences, and steady under pressure. A 4-week plan, 10 minutes a day.";
+  $("#tip").innerHTML = `<div class="prompt" style="font-size:18px">"${esc(o[0])}"</div><p class="muted small">${esc(o[1])}</p>`;
+}
+
+function renderWorkout(){
+  const d = S.daily[TODAY()] || {};
+  const o = OPENERS[(new Date().getDate()) % OPENERS.length];
+  const steps = [
+    ["calm", "Settle your body", "90-second breathing routine", "Start", "calm"],
+    ["drill", "One hot-seat rep", "60 seconds, any question", "Go", "drill"],
+    ["open", "Say today's opener out loud", `“${o[0]}”`, "I said it", null]
+  ];
+  const n = steps.filter(s => d[s[0]]).length;
+  $("#wk-bar").style.width = (n/3*100) + "%";
+  $("#wk-sub").textContent = n === 3 ? "Done for today. You've already spoken more than most people will before their first meeting. 🎉" : `${n} of 3 done. Do them before your first meeting and the nerves have less to grab on to.`;
+  $("#workout").innerHTML = steps.map((s,i) => `<div class="wk ${d[s[0]]?"done":""}"><div class="d">${d[s[0]]?"✓":i+1}</div><div class="tx"><b>${esc(s[1])}</b><small>${esc(s[2])}</small></div><button class="${d[s[0]]?"ghost":"primary"}" ${s[4]?`data-go="${s[4]}"`:`data-wk="${s[0]}"`}>${d[s[0]]?"Again":esc(s[3])}</button></div>`).join("");
+}
+$("#workout").addEventListener("click", e => { const b = e.target.closest("[data-wk]"); if (!b) return; const had = (S.daily[TODAY()]||{}).open; dailyMark("open"); if (!had) award(3, "opener"); if (!flashReward()) toast("Nice. Say it once more, slower."); renderHome(); });
+$("#tile-biz").onclick = () => { go("kit"); setTimeout(() => $("#biz-lens").scrollIntoView({ behavior: "smooth" }), 50); };
+
+/* ---------- drill ---------- */
+let nervBefore = null, nervAfter = null, ratings = {};
+function showDrill(which){
+  ["setup","run","review"].forEach(w => $("#drill-"+w).classList.toggle("hide", w!==which));
+  if (which === "setup") setupDrill();
+}
+function setupDrill(){
+  const P = S.prefs;
+  chips($("#cat-chips"), [["mix","Mix"], ...Object.entries(CATS)], P.cat, v => { P.cat = v; save(); });
+  chips($("#fw-chips"), [["auto","Best fit"], ...Object.entries(FW).map(([k,f])=>[k,f.name])], P.fw, v => { P.fw = v; save(); });
+  chips($("#prep-chips"), [[0,"None (real hot seat)"],[5,"5 s"],[10,"10 s"],[30,"30 s"]], P.prep, v => { P.prep = +v; save(); });
+  chips($("#dur-chips"), [[30,"30 s"],[60,"60 s"],[90,"90 s"],[120,"2 min"],[300,"5 min"]], P.dur, v => { P.dur = +v; save(); });
+  chips($("#rec-chips"), [["1","Yes"],["0","No"]], P.rec?"1":"0", v => { P.rec = v==="1"; save(); });
+  chips($("#stt-chips"), [["1","On"],["0","Off"]], P.stt?"1":"0", v => { P.stt = v==="1"; save(); });
+  nervBefore = null;
+  rateRow($("#nerv-before"), null, v => nervBefore = v);
+  renderQuick();
+  $("#set-box").ontoggle = renderQuick; $("#set-box").onclick = () => setTimeout(renderQuick, 0);
+}
+function renderQuick(){
+  const P = S.prefs; const dl = d => d >= 60 ? (d/60)+" min" : d+" s";
+  $("#quick").innerHTML = [P.cat==="mix"?"Mixed questions":CATS[P.cat], P.fw==="auto"?"Best-fit framework":FW[P.fw].name, P.prep?`${P.prep} s to think`:"No thinking time", `Talk ${dl(P.dur)}`, P.rec?"🎙 Recording":"Not recording"].map(t => `<span>${esc(t)}</span>`).join("");
+}
+
+const run = { active:false };
+function choosePrompt(exclude, catIn){
+  const cat = catIn || S.prefs.cat;
+  let pool = PROMPTS.filter(p => cat==="mix" || p[0]===cat);
+  // Prefer questions not done recently.
+  const recent = new Set(S.sessions.slice(-15).map(s => s.prompt));
+  const fresh = pool.filter(p => !recent.has(p[2]) && p[2]!==exclude);
+  return pick(fresh.length ? fresh : pool.filter(p => p[2]!==exclude).length ? pool.filter(p => p[2]!==exclude) : pool);
+}
+function startRun(prompt, opts){
+  const P = S.prefs; const o = opts || {};
+  const p = prompt || choosePrompt(null, o.cat);
+  const fwKey = o.fw || (o.cat ? p[1] : (P.fw === "auto" ? p[1] : P.fw));
+  Object.assign(run, { active:true, opts:o, recOn:!!(o.cat ? true : P.rec), sttOn: o.cat ? true : P.stt, hit:false, prompt:p, fw:fwKey, dur:o.dur ?? P.dur, prep:o.prep ?? P.prep, phase:"prep", t0:0, chunks:[], blob:null, transcript:"", spoken:0, stream:null, rec:null, stt:null });
+  $("#run-cat").textContent = CATS[p[0]]; $("#run-fw").textContent = FW[fwKey].name;
+  $("#run-prompt").textContent = p[2];
+  $("#run-segs").innerHTML = FW[fwKey].segs.map(s => `<div><b>${esc(s[0])}</b></div>`).join("");
+  $("#run-live").classList.add("hide"); $("#run-live").textContent = "";
+  showDrill("run");
+  $("#run-stop").textContent = "I'm done";
+  $("#run-cue").classList.remove("hit");
+  if (run.recOn || run.sttOn) prepMic().then(tick0); else tick0();
+}
+async function prepMic(){
+  if (!run.recOn) return;
+  try {
+    run.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
+  } catch(e){ run.stream = null; $("#run-status").textContent = "Microphone not allowed, so this rep won't be recorded. You can still practise."; }
+}
+function tick0(){
+  run.t0 = performance.now();
+  if (run.prep > 0) { run.phase = "prep"; $("#run-cue").textContent = run.opts.cat ? "Breathe out slowly. Stay silent. Let the pause sit." : "Think: what's your headline? Which frame? " + FW[run.fw].tag; }
+  else beginSpeaking();
+  clearInterval(run.iv); run.iv = setInterval(tick, 200); tick();
+}
+function beginSpeaking(){
+  run.phase = "talk"; run.t0 = performance.now(); $("#run-stop").textContent = "I'm done";
+  if (navigator.vibrate) try { navigator.vibrate(80); } catch {}
+  if (run.stream && window.MediaRecorder){
+    try {
+      const mime = ["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg"].find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+      run.rec = new MediaRecorder(run.stream, mime ? { mimeType: mime } : undefined);
+      run.rec.ondataavailable = e => e.data && e.data.size && run.chunks.push(e.data);
+      run.rec.start(1000);
+      $("#run-status").innerHTML = `<span class="rec"></span>Recording on this phone only`;
+    } catch(e){ $("#run-status").textContent = "Recording isn't available here. Keep going anyway."; }
+  } else if (!run.recOn) $("#run-status").textContent = "Not recording. Speak out loud anyway, it's what builds the habit.";
+  if (run.sttOn) startSTT();
+}
+function startSTT(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ $("#run-live").classList.remove("hide"); $("#run-live").textContent = "Live transcript isn't supported in this browser."; return; }
+  try {
+    const r = new SR(); r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-IN";
+    let finalText = "";
+    r.onresult = e => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++){ const t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += t + " "; else interim += t; }
+      run.transcript = finalText;
+      $("#run-live").classList.remove("hide"); $("#run-live").textContent = "🗒 " + (finalText + interim).slice(-160);
+    };
+    r.onend = () => { if (run.active && run.phase === "talk") try { r.start(); } catch {} };
+    r.onerror = ev => { if (ev.error === "not-allowed" || ev.error === "service-not-allowed"){ run.sttOff = true; $("#run-live").classList.remove("hide"); $("#run-live").textContent = "Live transcript isn't allowed here."; } };
+    r.start(); run.stt = r;
+  } catch(e){}
+}
+function tick(){
+  const el = (performance.now() - run.t0)/1000;
+  if (run.phase === "prep"){
+    const left = Math.max(0, Math.ceil(run.prep - el));
+    const t = $("#run-timer"); t.textContent = left; t.classList.add("prep");
+    $("#run-bar").style.width = Math.min(100, el/run.prep*100) + "%";
+    $("#run-ph").textContent = "Think"; $("#run-arc").style.stroke = "var(--muted)"; $("#run-arc").style.strokeDashoffset = 552.9 * (1 - Math.min(1, el/run.prep));
+    $("#run-stop").textContent = "Start talking now";
+    if (el >= run.prep) beginSpeaking();
+    return;
+  }
+  const t = $("#run-timer"); t.classList.remove("prep");
+  const left = Math.max(0, run.dur - el);
+  t.textContent = left >= 60 ? Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0") : Math.ceil(left);
+  $("#run-bar").style.width = Math.min(100, el/run.dur*100) + "%";
+  $("#run-ph").textContent = "Speak"; $("#run-arc").style.stroke = left <= 5 ? "var(--warn)" : "var(--accent)"; $("#run-arc").style.strokeDashoffset = 552.9 * Math.min(1, el/run.dur);
+  const segs = FW[run.fw].segs; const i = Math.min(segs.length-1, Math.floor(el/run.dur*segs.length));
+  $$("#run-segs div").forEach((d,k) => d.classList.toggle("now", k===i));
+  if (run.opts.interrupt && el >= run.dur*0.45){
+    if (!run.hit){ run.hit = pick(INTERRUPTS); if (navigator.vibrate) try { navigator.vibrate([200,80,200]); } catch {} }
+    $("#run-cue").classList.add("hit"); $("#run-cue").textContent = run.hit + " Breathe. \"Fair. The short answer is…\"";
+  } else if (run.opts.crisp && run.dur - el <= 4) { $("#run-cue").textContent = "Land it. Full stop. Then silence."; }
+  else $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
+  run.spoken = el;
+  if (el >= run.dur) stopRun();
+}
+function stopRun(silent){
+  if (!run.active) return;
+  run.active = false; clearInterval(run.iv);
+  const spoken = run.phase === "talk" ? Math.min(run.dur, (performance.now()-run.t0)/1000) : 0;
+  run.spoken = spoken;
+  if (run.stt) try { run.stt.onend = null; run.stt.stop(); } catch {}
+  const finish = () => {
+    if (run.stream) run.stream.getTracks().forEach(t => t.stop());
+    if (!silent) review();
+  };
+  if (run.rec && run.rec.state !== "inactive"){
+    run.rec.onstop = () => { run.blob = run.chunks.length ? new Blob(run.chunks, { type: run.rec.mimeType || "audio/webm" }) : null; finish(); };
+    try { run.rec.stop(); } catch { finish(); }
+  } else finish();
+  if (navigator.vibrate) try { navigator.vibrate([60,60,60]); } catch {}
+}
+$("#go-drill").onclick = () => startRun();
+$("#run-stop").onclick = () => { if (run.phase === "prep") { beginSpeaking(); return; } stopRun(); };
+$("#run-new").onclick = () => { const old = run.prompt && run.prompt[2]; stopRun(true); startRun(choosePrompt(old, run.opts.cat), run.opts); };
+
+function analyse(text, secs){
+  const words = (text.toLowerCase().match(/[a-z']+/g) || []);
+  const joined = " " + words.join(" ") + " ";
+  let fill = 0; const hits = {};
+  FILLERS.forEach(f => { const m = joined.split(" "+f+" ").length - 1; if (m){ fill += m; hits[f] = m; } });
+  return { words: words.length, wpm: secs > 5 ? Math.round(words.length / (secs/60)) : null, fill, hits };
+}
+let lastAudioUrl;
+function review(){
+  showDrill("review");
+  ratings = {}; nervAfter = null;
+  $("#rev-prompt").textContent = run.prompt[2] + " · spoke for " + Math.round(run.spoken) + " s";
+  if (lastAudioUrl) URL.revokeObjectURL(lastAudioUrl);
+  if (run.blob){ lastAudioUrl = URL.createObjectURL(run.blob); $("#rev-audio").innerHTML = `<p class="q">Listen back once. Notice what went well first.</p><audio controls src="${lastAudioUrl}"></audio>`; }
+  else $("#rev-audio").innerHTML = "";
+  const kpi = $("#rev-kpi");
+  if (run.transcript.trim()){
+    const a = analyse(run.transcript, run.spoken); run.analysis = a;
+    const top = Object.entries(a.hits).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([w,n])=>`"${w}" ×${n}`).join(", ");
+    kpi.innerHTML = run.opts?.nk ? `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>155?"Faster than the calm zone. Slow down and pause.":a.wpm<110?"Very slow. Calm, but keep it flowing.":"In the calm zone (110 to 155). 👌") : ""}</div><div><b>${a.fill} filler words</b>${top ? top + ". Replace them with a pause." : "Clean. That's the style."}</div>` : `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>170?"A bit fast; try a pause after each point.":a.wpm<110?"Slow and steady. Fine for big points.":"Good conversational pace.") : ""}</div><div><b>${a.fill} filler words</b>${top || "Clean."}</div>`;
+    kpi.classList.remove("hide");
+    $("#rev-transcript").innerHTML = `<details><summary>What you said (rough transcript)</summary><p class="small">${esc(run.transcript)}</p></details>`;
+  } else { run.analysis = null; kpi.classList.add("hide"); $("#rev-transcript").innerHTML = ""; }
+  $("#rev-crisp")?.remove();
+  if (run.opts?.crisp){
+    const sq = run.opts.squeeze, i = sq ? sq.indexOf(run.dur) : -1, nx = sq && i > -1 ? sq[i+1] : null;
+    const w = run.analysis ? run.analysis.words : null, target = Math.round(run.dur * 2.3);
+    const used = Math.round(run.spoken), stopped = used < run.dur - 1;
+    $("#rev-card").insertAdjacentHTML("beforeend", `<div id="rev-crisp" style="margin-top:10px"><div class="kpi"><div><b>${used < 5 ? "Very short" : stopped ? "Stopped early ✓" : "Ran to the buzzer"}</b>${used < 5 ? "Make sure you gave a full answer: view plus one reason." : stopped ? `Finished in ${used} s. That's crisp.` : "Next time, land it and stop before time runs out."}</div><div><b>${w != null ? w + " words" : "Word count"}</b>${w != null ? (w <= target ? "Within the crisp limit." : `Aim for under ${target}.`) : "Turn on the live transcript to count."}</div></div><p class="small" style="margin:8px 0 0">Did your <b>first sentence</b> answer the question? If not, that's the one fix for next time.</p>${nx ? `<button class="primary big" id="rev-squeeze" style="margin-top:8px">Now say it in ${nx} s ▶</button>` : sq ? `<p class="small" style="margin:8px 0 0">🎉 Squeezed from ${sq[0]} s to ${sq[sq.length-1]} s. What you kept is your real answer.</p>` : ""}</div>`);
+    if (nx) $("#rev-squeeze").onclick = () => { const p = run.prompt; saveRep(false); startRun(p, { ...run.opts, dur: nx, prep: 3 }); };
+  }
+  $("#rev-rates").innerHTML = RATES.map(([k,l]) => `<p class="q">${esc(l)}</p><div class="rate" id="r-${k}"></div>`).join("");
+  RATES.forEach(([k]) => rateRow($("#r-"+k), null, v => ratings[k] = v));
+  rateRow($("#nerv-after"), null, v => nervAfter = v);
+  $("#rev-note").value = "";
+}
+$("#rev-again").onclick = () => { const p = run.prompt; saveRep(false); startRun(p, run.opts); };
+$("#rev-save").onclick = () => { saveRep(true); };
+function saveRep(toProgress){
+  const id = Date.now().toString(36);
+  const rep = { id, t: Date.now(), prompt: run.prompt[2], cat: run.prompt[0], fw: run.fw, dur: run.dur, spoken: Math.round(run.spoken),
+    nb: nervBefore, na: nervAfter, r: { ...ratings }, note: $("#rev-note").value.trim(), audio: !!run.blob,
+    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep, nk: run.opts?.nk || null };
+  if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
+  S.sessions.push(rep); save();
+  if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep");
+    if (rep.nk && !(S.nk.days[TODAY()])){ S.nk.days[TODAY()] = rep.nk; award(5, "Nikhil-style drill"); } }
+  if (run.blob) DB.put(id, run.blob);
+  run.blob = null;
+  if (toProgress){ const r = pendingReward; go("prog"); showReward(r); }
+  else flashReward();
+}
+
+/* ---------- warm up ---------- */
+let warmRep = 1;
+["topic","head","why","ask","add"].forEach(k => { const el = $("#w-"+k); el.value = S.warm[k] || ""; el.oninput = () => { S.warm[k] = el.value; save(); }; });
+$("#w-build").onclick = () => {
+  const w = S.warm; const t = s => (s||"").trim().replace(/[.!]+$/,"");
+  if (!t(w.head)){ toast("Add your headline first"); $("#w-head").focus(); return; }
+  let s = t(w.head).length > 110 ? `"${t(w.head)}.\n\n` : `"Here's the headline: ${t(w.head)}.\n\n`;
+  if (t(w.why)) s += `This matters because ${t(w.why).replace(/^because\s+/i,"")}.\n\n`;
+  if (t(w.ask)) s += `So what I'd like from this group is: ${t(w.ask)}."`;
+  else s = s.trimEnd() + `"`;
+  if (t(w.add)) s += `\n\nLater, add: "One more thing I'm seeing: ${t(w.add)}."`;
+  $("#w-out").textContent = s;
+  $("#w-out-card").classList.remove("hide"); warmRep = 1; $("#w-say").disabled = false; $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">1</span> of 3)`; $("#w-reps").innerHTML = ""; $("#w-audio").innerHTML = "";
+  $("#w-out-card").scrollIntoView({ behavior: "smooth" });
+};
+let wRec = null;
+$("#w-say").onclick = async () => {
+  if (wRec && wRec.state === "recording"){ wRec.stop(); return; }
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ch = []; wRec = new MediaRecorder(st);
+    wRec.ondataavailable = e => e.data.size && ch.push(e.data);
+    wRec.onstop = () => {
+      st.getTracks().forEach(t => t.stop());
+      const url = URL.createObjectURL(new Blob(ch, { type: wRec.mimeType || "audio/webm" }));
+      $("#w-audio").insertAdjacentHTML("beforeend", `<p class="q">Rep ${warmRep}</p><audio controls src="${url}"></audio>`);
+      $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>${n===1?"Normal pace":n===2?"Slower, pause after the headline":"Like you already believe it"}</div></div>`).join("");
+      warmRep++;
+      if (warmRep > 3){ $("#w-say").innerHTML = "Done. You're warmed up 💪"; $("#w-say").disabled = true; S.warmN++; award(15, "warm-up"); if (!flashReward()) toast("Warmed up. Go get them."); }
+      else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
+    };
+    wRec.start(); $("#w-say").innerHTML = `<span class="rec"></span>Recording… tap to stop`;
+  } catch(e){
+    // No microphone: still count the rep.
+    $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>Rep ${n}</div></div>`).join("");
+    warmRep++; toast("No microphone, but say it out loud anyway");
+    if (warmRep > 3){ $("#w-say").textContent = "Done. You're warmed up 💪"; $("#w-say").disabled = true; S.warmN++; award(15, "warm-up"); flashReward(); }
+    else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
+  }
+};
+
+/* ---------- toolkit ---------- */
+$("#fw-list").innerHTML = Object.entries(FW).map(([k,f]) => `<details><summary>${esc(f.name)} <span class="muted small">· ${esc(f.tag)}</span></summary><div class="fw"><p class="muted small">Use for: ${esc(f.when)}</p><ol>${f.segs.map(s=>`<li><b>${esc(s[0])}.</b> ${esc(s[1])}</li>`).join("")}</ol><button class="ghost" data-fw="${k}">Practise with this</button></div></details>`).join("");
+$("#fw-list").addEventListener("click", e => { const b = e.target.closest("[data-fw]"); if (!b) return; S.prefs.fw = b.dataset.fw; save(); go("drill"); });
+$("#openers").innerHTML = OPENERS.map(o => `<li><b>"${esc(o[0])}"</b><div class="muted small">${esc(o[1])}</div></li>`).join("");
+$("#buytime").innerHTML = BUYTIME.map(o => `<li><b>${esc(o[0])}</b><div class="muted small">${esc(o[1])}</div></li>`).join("");
+$("#lens").innerHTML = LENS.map(l => `<details><summary>${esc(l[0])}</summary><p class="small"><b>What leadership hears:</b> ${esc(l[1])}</p><p class="small muted">${esc(l[2])}</p></details>`).join("");
+$("#t-effect").innerHTML = EFFECTS.map(e => `<option value="${e[0]}">${esc(e[1][0].toUpperCase()+e[1].slice(1))}</option>`).join("");
+$("#t-go").onclick = () => {
+  const v = k => $("#t-"+k).value.trim().replace(/[.!]+$/,"");
+  if (!v("did")){ toast("Say what you did first"); return; }
+  const eff = EFFECTS.find(e => e[0] === $("#t-effect").value)[1];
+  let s = `We ${v("did").replace(/^we\s+/i,"")}`;
+  s += v("metric") ? `. The result: ${v("metric").charAt(0).toLowerCase()+v("metric").slice(1)}.` : ".";
+  s += ` For the business, that ${eff}` + (v("num") ? `: ${v("num")}.` : ".");
+  if (v("next")) s += ` Next, we'll ${v("next").replace(/^we('ll| will)?\s+/i,"").replace(/^./, c=>c.toLowerCase())}.`;
+  if (!v("metric") && !v("num")) s += `\n\nTip: add one real number. Numbers are what make a people update sound like a business update.`;
+  $("#t-out").textContent = s; $("#t-out").classList.remove("hide"); $("#t-actions").classList.remove("hide");
+};
+$("#t-copy").onclick = () => { navigator.clipboard?.writeText($("#t-out").textContent.split("\n\nTip")[0]).then(() => toast("Copied"), () => toast("Couldn't copy")); };
+$("#t-practice").onclick = () => {
+  S.warm.head = $("#t-out").textContent.split("\n\nTip")[0]; S.warm.why = ""; S.warm.ask = ""; save();
+  ["topic","head","why","ask","add"].forEach(k => $("#w-"+k).value = S.warm[k] || "");
+  go("warm"); $("#w-build").click();
+};
+
+/* ---------- speak like Nikhil ---------- */
+function nkWeek(){
+  if (!S.nk.start) return { started:false, n:1, day:1 };
+  const d = Math.floor((new Date(TODAY()+"T12:00") - new Date(S.nk.start+"T12:00")) / 864e5);
+  return { started:true, n: Math.floor(d/7)+1, day: d%7+1 };
+}
+function nkDoneToday(){ return !!S.nk.days[TODAY()]; }
+function nkTodayKey(){ const w = nkWeek(); if (w.n > 4) return NK_DRILLS[(new Date().getDate()) % NK_DRILLS.length][0]; const list = NK_WEEKS[w.n-1][2]; return list[(w.day-1) % list.length]; }
+function nkStart(key){
+  if (!S.nk.start){ S.nk.start = TODAY(); save(); }
+  const d = NK_DRILLS.find(x => x[0] === key);
+  nervBefore = null; go.keepRun = true; go("drill"); go.keepRun = false;
+  startRun(null, { ...d[3], nk: key });
+}
+function renderStyle(){
+  const w = nkWeek(); const cur = Math.min(w.n, 4);
+  $("#nk-wk-sub").textContent = w.started ? (w.n > 4 ? "You've finished the 4 weeks. Keep going with a mixed drill each day." : `Week ${w.n}, day ${w.day}. One drill a day, about 10 minutes with the review.`) : "Starts the day you do your first drill. One drill a day, about 10 minutes.";
+  $("#nk-plan").innerHTML = NK_WEEKS.map((x,i) => `<div class="nk-week ${i+1===cur && w.n<=4 ? "now" : (i+1<w.n ? "past" : "")}"><div class="n">${i+1<w.n?"✓":i+1}</div><div><b>Week ${i+1}: ${esc(x[0])}</b><small>${esc(x[1])}</small><div>${NK_WEEK_VID[i].map(k => `<a class="wl" href="${esc(VIDEOS[k][2])}" target="_blank" rel="noopener">▶ ${esc(VIDEOS[k][0])}</a>`).join("<br>")}</div></div></div>`).join("");
+  $("#nk-vids").innerHTML = VSEC.style.map(vidHTML).join("");
+  const tk = nkTodayKey(); const td = NK_DRILLS.find(x => x[0] === tk);
+  $("#nk-today").textContent = (nkDoneToday() ? "Do another: " : "Today: ") + td[1];
+  $("#nk-today-note").textContent = nkDoneToday() ? "Today's drill is done ✓. Extra reps still earn XP." : td[2];
+  $("#nk-drills").innerHTML = NK_DRILLS.map(d => `<div class="wk"><div class="d">${d[0]==="spot"||d[0]==="intr"?"⚡":"🎙"}</div><div class="tx"><b>${esc(d[1])}</b><small>${esc(d[2])}</small><a class="wl" href="${esc(VIDEOS[NK_DRILL_VID[d[0]]][2])}" target="_blank" rel="noopener">▶ Watch first</a></div><button class="primary" data-nk="${d[0]}">Go</button></div>`).join("");
+  const reps = S.sessions.filter(r => r.nk).slice(-6).reverse();
+  $("#nk-hist").innerHTML = reps.length ? reps.map(r => { const d = NK_DRILLS.find(x => x[0] === r.nk); return `<li><b>${esc(d ? d[1] : r.nk)}</b> <span class="muted small">· ${new Date(r.t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><div class="muted small">${r.wpm ? r.wpm + " words/min" : "No transcript"}${r.fill != null && r.wpm ? " · " + r.fill + " fillers" : ""} · ${r.spoken} s</div></li>`; }).join("") : `<li class="muted small">No drills yet. Your pace and filler count will show here.</li>`;
+}
+$("#nk-today").onclick = () => nkStart(nkTodayKey());
+$("#nk-drills").addEventListener("click", e => { const b = e.target.closest("[data-nk]"); if (b) nkStart(b.dataset.nk); });
+$("#nk-habits").innerHTML = NK_HABITS.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#nk-phrases").innerHTML = NK_PHRASES.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#crisp-rules").innerHTML = CRISP.map(t => `<li style="margin:6px 0">${esc(t)}</li>`).join("");
+$("#crisp-pad").textContent = PADDING.map(x => "\u201C" + x + "\u201D").join(", ");
+$("#trim-in").oninput = () => {
+  const t = $("#trim-in").value.trim(); const out = $("#trim-out");
+  if (!t){ out.classList.add("hide"); return; }
+  const words = (t.match(/[A-Za-z0-9'%₹$.,-]+/g) || []).filter(w => /[A-Za-z0-9]/.test(w)).length;
+  const secs = Math.round(words / 2.4);
+  const low = " " + t.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const found = PADDING.filter(x => low.includes(" " + x + " ")).sort((a,b) => b.length - a.length).filter((x,i,arr) => !arr.slice(0,i).some(y => y.includes(x)));
+  const sents = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const first = sents[0] || t;
+  const verdict = secs <= 20 ? "Crisp. 👌" : secs <= 45 ? "OK for an update. For a quick answer, cut to the headline." : "Long. Most leaders stop listening after about 30 seconds. Cut it to your headline plus one reason.";
+  out.innerHTML = `<div class="kpi"><div><b>${words} words · about ${secs} s</b>${esc(verdict)}</div><div><b>${sents.length} sentence${sents.length===1?"":"s"}</b>${sents.length > 4 ? "Try 2 or 3." : "Good."}</div></div>`
+    + (found.length ? `<p class="small" style="margin:8px 0 0"><b>Cut these:</b> ${found.map(x => "\u201C" + esc(x) + "\u201D").join(", ")}</p>` : `<p class="small" style="margin:8px 0 0">No padding phrases found.</p>`)
+    + `<div class="out" style="margin-top:8px"><b>Your headline?</b>\n${esc(first)}</div><p class="muted small">If someone heard only this sentence, would they have your answer? If not, rewrite it so they would, and put it first.</p>`;
+  out.classList.remove("hide");
+};
+$("#nk-voice").innerHTML = VOICE.map((v,i) => `<div class="step"><div class="n">${i+1}</div><div><b>${esc(v[0])}</b><div class="muted small">${esc(v[1])}</div></div></div>`).join("");
+$("#nk-tt").innerHTML = TWISTERS.map(t => `<li>${esc(t)}</li>`).join("");
+$("#nk-qs").innerHTML = SMARTQ.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#biz-words").innerHTML = BIZWORDS.map(w => `<details><summary>${esc(w[0])}</summary><p class="small">${esc(w[1])}</p><p class="small muted">${esc(w[2])}</p></details>`).join("");
+$("#nk-press").innerHTML = NK_PRESS.map(t => `<li style="margin:6px 0">${esc(t)}</li>`).join("");
+
+/* ---------- calm ---------- */
+$("#calm-steps").innerHTML = CALM.map((c,i) => `<div class="step" id="cs-${i}"><div class="n">${i+1}</div><div><b>${esc(c[0])}</b><div class="muted small">${esc(c[1])}</div></div></div>`).join("");
+$("#spot").innerHTML = SPOT.map(s => `<li style="margin:6px 0">${esc(s)}</li>`).join("");
+$("#reframes").innerHTML = REFRAMES.map(r => `<li><b>${esc(r[0])}</b><div class="muted small">${esc(r[1])}</div></li>`).join("");
+let calmT = []; let calmOn = false;
+function clearCalm(){ calmT.forEach(clearTimeout); calmT = []; calmOn = false; const b = $("#breath"); b.style.transition = "transform 1s"; b.style.transform = "scale(.55)"; $("#breath-t").textContent = "Ready"; $("#calm-hint").textContent = ""; $$("#calm-steps .step").forEach(s => s.classList.remove("done")); $("#calm-go").textContent = "Start routine"; $("#calm-box").textContent = "Box breathing only"; }
+function boxCycle(at, cycles){
+  const b = $("#breath"), t = $("#breath-t");
+  const steps = [["Breathe in", 1], ["Hold", 1], ["Breathe out", .55], ["Hold", .55]];
+  for (let c = 0; c < cycles; c++) steps.forEach(([lbl, sc], j) => calmT.push(setTimeout(() => { b.style.transition = "transform 4s ease-in-out"; b.style.transform = `scale(${sc})`; t.textContent = lbl; }, at + (c*4 + j)*4000)));
+  return at + cycles*16000;
+}
+function sighCycle(at, n){
+  const b = $("#breath"), t = $("#breath-t");
+  for (let i = 0; i < n; i++){
+    const s = at + i*7000;
+    calmT.push(setTimeout(() => { b.style.transition = "transform 1.2s"; b.style.transform = "scale(.85)"; t.textContent = "Inhale"; }, s));
+    calmT.push(setTimeout(() => { b.style.transition = "transform .6s"; b.style.transform = "scale(1)"; t.textContent = "Sip more"; }, s+1300));
+    calmT.push(setTimeout(() => { b.style.transition = "transform 5s ease-out"; b.style.transform = "scale(.5)"; t.textContent = "Long exhale…"; }, s+2000));
+  }
+  return at + n*7000;
+}
+$("#calm-go").onclick = () => {
+  if (calmOn){ clearCalm(); return; }
+  clearCalm(); calmOn = true; $("#calm-go").textContent = "Stop";
+  let at = 0;
+  const mark = (i, hint) => calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach((s,k) => s.classList.toggle("done", k < i)); $("#calm-hint").textContent = hint; }, at));
+  mark(0, CALM[0][1]); at = sighCycle(at, 3);
+  mark(1, CALM[1][1]); at = boxCycle(at, 2);
+  const still = (i, label) => { mark(i, CALM[i][1]); calmT.push(setTimeout(() => { const b=$("#breath"); b.style.transition="transform 1s"; b.style.transform="scale(.7)"; $("#breath-t").textContent = label; }, at)); at += CALM[i][2]*1000; };
+  still(2, "Look around"); still(3, "Open up");
+  const line = (S.warm.head || "").trim();
+  CALM[4][1] = line ? `Say out loud: "${line}"` : CALM[4][1];
+  still(4, "Say it"); still(5, "You're ready");
+  calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach(s => s.classList.add("done")); $("#breath-t").textContent = "Done 💪"; $("#calm-hint").textContent = "You're ready. Lead with your headline."; $("#calm-go").textContent = "Start again"; calmOn = false; S.calmN++; dailyMark("calm"); award(5, "calm routine"); flashReward(); }, at));
+};
+$("#calm-box").onclick = () => {
+  if (calmOn){ clearCalm(); return; }
+  clearCalm(); calmOn = true; $("#calm-box").textContent = "Stop";
+  $("#calm-hint").textContent = "In 4, hold 4, out 4, hold 4. Four rounds.";
+  const end = boxCycle(0, 4);
+  calmT.push(setTimeout(() => { clearCalm(); $("#breath-t").textContent = "Done"; S.calmN++; dailyMark("calm"); award(5, "box breathing"); flashReward(); }, end));
+};
+
+/* ---------- progress ---------- */
+function spark(el, vals, lo, hi, invert){
+  const pts = vals.map((v,i) => v==null ? null : [vals.length===1?150:i/(vals.length-1)*290+5, 65 - (v-lo)/(hi-lo)*60]).filter(Boolean);
+  if (!pts.length){ el.innerHTML = `<text x="150" y="40" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">Do a few reps to see a trend</text>`; return; }
+  el.innerHTML = `<polyline fill="none" stroke="${invert?"var(--good)":"var(--accent)"}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${invert?"var(--good)":"var(--accent)"}"/>`).join("");
+}
+function repScore(s){ const v = Object.values(s.r||{}).filter(Number.isFinite); return v.length ? avg(v) : null; }
+function showReward(r){
+  pendingReward = null;
+  const st = streak();
+  if (!r){ $("#reward").innerHTML = ""; toast(st > 1 ? `Saved. ${st}-day streak!` : "Saved. Well done."); return; }
+  $("#reward").innerHTML = `<div class="reward pop"><div class="small" style="opacity:.85">That's a rep${st>1?` · 🔥 ${st}-day streak`:""}</div><b>+${r.xp} XP</b>${r.level?`<div class="nb">🎉 Level ${r.level.n}: <b style="display:inline;font-size:16px">${esc(r.level.name)}</b></div>`:""}${r.badges.length?`<div class="nb">New badge${r.badges.length>1?"s":""}: ${esc(r.badges.join(" · "))}</div>`:""}</div>`;
+  setTimeout(() => { const el = $("#reward"); if (el) el.innerHTML = ""; }, 12000);
+}
+function renderProg(){
+  const ss = S.sessions; const last = ss.slice(-20);
+  const L = levelOf(S.xp);
+  $("#pl-name").textContent = `Level ${L.n} · ${L.name}`;
+  $("#pl-next").textContent = L.hi ? `${L.hi - S.xp} XP to “${L.next}”` : "Top level. Keep the streak going.";
+  $("#pl-xp").textContent = S.xp + " XP";
+  $("#pl-bar").style.width = Math.round(L.pct*100) + "%";
+  $("#pl-levels").innerHTML = LEVELS.map((l,i) => `<li class="${i+1===L.n?"on":i+1<L.n?"done":""}"><span class="n">${i+1<L.n?"✓":i+1}</span>${esc(l[1])} <span class="muted small" style="margin-left:auto">${l[0]} XP</span></li>`).join("");
+  $("#bd-count").textContent = `${Object.keys(S.badges).length} of ${BADGES.length}`;
+  $("#badges").innerHTML = BADGES.map(([id,e,name]) => `<div class="bdg ${S.badges[id]?"on":""}"><span class="e">${e}</span>${esc(name)}</div>`).join("");
+  $("#p-total").textContent = ss.length;
+  const pairs = ss.filter(s => s.nb && s.na);
+  $("#p-calm").textContent = pairs.length ? Math.round(pairs.filter(s => s.na < s.nb).length / pairs.length * 100) + "%" : "–";
+  const bz = ss.map(s => s.r?.biz).filter(Number.isFinite);
+  $("#p-biz").textContent = bz.length ? avg(bz.slice(-10)).toFixed(1) + "/5" : "–";
+  spark($("#sp-nerv"), last.map(s => s.nb ?? null), 1, 5, true);
+  spark($("#sp-score"), last.map(repScore), 1, 5);
+  let note = "";
+  if (ss.length >= 6){
+    const a = avg(ss.slice(0,3).map(s=>s.nb).filter(Number.isFinite)), b = avg(ss.slice(-3).map(s=>s.nb).filter(Number.isFinite));
+    if (a!=null && b!=null) note = b < a ? `Your nerves before a rep have eased from ${a.toFixed(1)} to ${b.toFixed(1)}. That's the work paying off.` : `Nerves go up and down; that's normal. Keep the reps short and frequent.`;
+  } else note = ss.length ? "A few more reps and you'll start to see trends here." : "Your first rep will show up here.";
+  if (pairs.length) note += ` After a rep you felt calmer than before ${pairs.filter(s => s.na < s.nb).length} of ${pairs.length} times.`;
+  $("#p-note").textContent = note;
+  $("#p-list").innerHTML = ss.length ? ss.slice().reverse().map(s => {
+    const sc = repScore(s);
+    return `<li data-id="${s.id}"><div class="small muted">${new Date(s.t).toLocaleString(undefined,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(FW[s.fw]?.name||"")} · ${s.spoken}s${sc?` · ${sc.toFixed(1)}/5`:""}${s.nb?` · nerves ${s.nb}${s.na?"→"+s.na:""}`:""}${s.wpm?` · ${s.wpm} wpm`:""}${s.fill!=null?` · ${s.fill} fillers`:""}</div><div>${esc(s.prompt)}</div>${s.note?`<div class="small muted" style="margin-top:2px">📝 ${esc(s.note)}</div>`:""}<div class="row" style="margin-top:6px">${s.audio?`<button class="ghost small" data-play="${s.id}">▶ Listen</button>`:""}<button class="ghost small" data-redo="${s.id}">↻ Redo</button><button class="ghost small" data-del="${s.id}">Delete</button></div><div class="pl"></div></li>`;
+  }).join("") : `<li class="muted">No reps yet. Start with a 30-second one: it only takes a minute.</li>`;
+}
+$("#p-list").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.play){ const blob = await DB.get(b.dataset.play); const pl = b.closest("li").querySelector(".pl"); if (!blob){ pl.innerHTML = `<p class="muted small">Recording not found on this phone.</p>`; return; } pl.innerHTML = `<audio controls autoplay src="${URL.createObjectURL(blob)}"></audio>`; }
+  if (b.dataset.redo){ const s = S.sessions.find(x => x.id === b.dataset.redo); const p = PROMPTS.find(x => x[2] === s.prompt) || [s.cat, s.fw, s.prompt]; go("drill"); startRun(p); }
+  if (b.dataset.del){ if (b.dataset.sure !== "1"){ b.dataset.sure = "1"; b.textContent = "Tap again to delete"; return; } S.sessions = S.sessions.filter(x => x.id !== b.dataset.del); DB.del(b.dataset.del); save(); renderProg(); }
+});
+$("#d-export").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "speak-up", v: 1, exported: new Date().toISOString(), data: S }, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "speak-up-notes-" + dayKey(Date.now()) + ".json"; a.click();
+  toast("Exported ratings and notes (not the recordings)");
+};
+$("#d-import").onclick = () => $("#d-file").click();
+$("#d-file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!j.data || !Array.isArray(j.data.sessions)) throw 0;
+    const have = new Set(S.sessions.map(s => s.id)); j.data.sessions.forEach(s => { if (!have.has(s.id)) S.sessions.push({ ...s, audio: false }); });
+    S.sessions.sort((a,b) => a.t - b.t); save(); renderProg(); toast("Imported");
+  } catch { toast("That file doesn't look like a Speak Up export"); }
+  e.target.value = "";
+};
+$("#d-clear").onclick = function(){
+  if (this.dataset.sure !== "1"){ this.dataset.sure = "1"; this.textContent = "Tap again to clear everything"; setTimeout(() => { this.dataset.sure = ""; this.textContent = "Clear all"; }, 4000); return; }
+  S = {}; load(); save(); DB.clear(); renderProg(); this.dataset.sure = ""; this.textContent = "Clear all"; toast("Cleared");
+};
+
+/* ---------- start ---------- */
+BADGES.forEach(([id,,,test]) => { if (!S.badges[id] && test()) S.badges[id] = Date.now(); }); save();
+const start = (location.hash || "").slice(1);
+go(TITLES[start] ? start : "home");
+
+/* ---------- install ---------- */
+(() => {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  const card = $("#inst-card"), btn = $("#inst-btn"), msg = $("#inst-msg");
+  let deferred = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; card.classList.remove("hide"); btn.classList.remove("hide");
+    msg.textContent = "Get its own microphone icon on your home screen. It opens full screen and works offline."; });
+  btn.onclick = async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; btn.classList.add("hide");
+    if (r && r.outcome === "accepted") { card.classList.add("hide"); toast("Installing. Look for Speak Up on your home screen."); } };
+  addEventListener("appinstalled", () => { card.classList.add("hide"); toast("Installed. Open Speak Up from your home screen."); });
+  setTimeout(() => {
+    if (deferred) return;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua);
+    const inApp = /; wv\)|FBAN|FBAV|Instagram|Line\/|GSA\//.test(ua) || (/Android/.test(ua) && !/Chrome\//.test(ua));
+    card.classList.remove("hide");
+    msg.innerHTML = ios
+      ? "On iPhone: open this page in <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b>."
+      : inApp
+      ? "This page is open inside another app's browser, which can't install apps. Tap <b>⋮</b> and choose <b>Open in Chrome</b>, then come back to this card."
+      : "If an <b>Install</b> button doesn't appear here, Speak Up may already be installed: check your app drawer for the microphone icon. Otherwise tap <b>⋮</b> in Chrome and choose <b>Add to Home screen</b> or <b>Install app</b>.";
+  }, 4000);
+})();
+</script>
+</body>
+</html>

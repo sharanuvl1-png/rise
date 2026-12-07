@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rise</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE work tool, calm and direct, for a support director's daily use
+   IDEA a planning office wall: a route map of the year with stations, cards pinned below
+   PICTURE the 12-month route drawn large with a token at today's progress
+   COLOUR stone ground, black ink, brick for what matters now, white panels
+   TYPE Schibsted Grotesk throughout
+   LAYOUT laptop: route full width, next actions and practice side by side; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#221f1c);--ink:light-dark(#111111,#f1ede8);--soft:light-dark(#5d5853,#b3aca4);--line:light-dark(#cfcac3,#3a3631);--brick:#c8371e;--brickt:light-dark(#f6ddd7,#3b1f19);--ok:light-dark(#2f6b3a,#7fc48b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,16px);background:var(--ink);color:var(--bg)}
+.top{padding-top:4px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;min-height:40px;display:inline-flex;align-items:center}
+.nav a.on{background:var(--brick);color:#fff}
+.save{font-size:13px;opacity:.75;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,16px) 60px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.01em;margin:0 0 10px;line-height:1.2}
+h3{font-size:17px;margin:0 0 6px}
+.lede{color:var(--soft);margin:0 0 18px;max-width:68ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.fig{position:relative;height:200px;margin:6px 0 4px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:14px 24px;margin-top:6px}
+.stat div,.stat span{font-size:14px;color:var(--soft)}
+.app{text-decoration:none;display:flex;flex-direction:column;gap:10px}
+.app .tag{align-self:flex-start}
+.app:hover{border-color:var(--brick)}
+.stat strong{display:block;font-size:30px;color:var(--ink);letter-spacing:-.02em;line-height:1.1}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.chk{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--soft);background:none;display:grid;place-items:center;margin-top:1px}
+.chk.on{background:var(--brick);border-color:var(--brick)}
+.chk.on::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.task.done span{color:var(--soft);text-decoration:line-through}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:999px;background:var(--brickt);color:var(--ink);white-space:nowrap}
+.btn{border:0;background:var(--brick);color:#fff;padding:12px 18px;border-radius:10px;font-weight:700;min-height:44px}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.phases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.phase.cur{border:2px solid var(--brick)}
+.phase .m{font-size:14px;color:var(--soft)}
+.gate{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--bg);display:flex;gap:12px;align-items:flex-start}
+.gate b{font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:8px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap}
+.card details summary{cursor:pointer;font-weight:700;padding:8px 0;min-height:40px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+.flow i{font-style:normal;color:var(--brick);font-weight:800}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 10px;font-size:14px;min-height:40px}
+.seg button.on{background:var(--ink);color:var(--bg)}
+ul.m{margin:4px 0;padding-left:20px}
+.q{font-size:clamp(24px,3.4vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:700;margin:6px 0 14px;text-wrap:balance}
+textarea{width:100%;min-height:140px;font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.timer{font-size:44px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.timer.low{color:var(--brick)}
+.fb{margin-top:14px}
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.checks div{border-radius:10px;padding:10px;background:var(--bg);font-size:14px}
+.checks div.y{background:var(--brickt)}
+.checks b{display:block;font-size:15px}
+.score{font-size:52px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.dots{display:flex;gap:6px}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--soft);background:none;font-size:13px}
+.dots button.on{background:var(--brick);border-color:var(--brick);color:#fff}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.lrow small{color:var(--soft);display:block}
+.hist{font-size:14px;color:var(--soft)}
+.hist div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+@media(max-width:820px){.grid2,.phases{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:14px;min-height:40px}
+.chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.qrow:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr) auto}
+.mini{border:1.5px solid var(--ink);background:none;border-radius:8px;padding:6px 10px;font-size:14px;min-height:40px;white-space:nowrap}
+.mini.on{background:var(--brick);border-color:var(--brick);color:#fff}
+input#topic{width:100%;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.weekdots{display:flex;gap:6px;margin-top:12px}
+.weekdots span{width:22px;height:22px;border-radius:50%;border:2px solid var(--line)}
+.weekdots span.on{background:var(--brick);border-color:var(--brick)}
+@media(max-width:600px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.top b{font-size:18px}.nav a{padding:8px 10px;font-size:14px}.fig{height:165px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script id="state" type="application/json">{"done":{},"gates":{},"inits":{},"first":{},"learn":{},"skills":{},"log":[]}</script>
+<script id="main">
+{
+const PHASES=[
+{id:"p1",name:"Foundation",months:"Months 1 to 3",gate:"First business review checked with Finance",tasks:[
+["p1a","Baseline cost per resolution, contacts per customer, top 10 contact drivers"],
+["p1b","Send the first one-page monthly support business review","i7"],
+["p1c","Run the first contact-driver council with Product","i4"],
+["p1d","Finish the finance course; Speak Up drill 5 minutes a day"]]},
+{id:"p2",name:"Prove",months:"Months 4 to 6",gate:"Pilot results versus baseline shared with leadership",tasks:[
+["p2a","Pilot AI agent assist and knowledge in one local team","i2"],
+["p2b","Pilot the AI front door on one product line's top intents","i1"],
+["p2c","Name 3 global initiative owners across sites","i8"],
+["p2d","Finish the AI course; one recorded mock exec Q and A a week"]]},
+{id:"p3",name:"Scale",months:"Months 7 to 9",gate:"Budget to scale approved",tasks:[
+["p3a","Scale the winning pilot to all regions, with guardrails"],
+["p3b","Switch on 100% AI quality review","i3"],
+["p3c","Add support signals to churn risk with Customer Success","i6"],
+["p3d","Forecasting and follow-the-sun staffing for release weeks","i5"]]},
+{id:"p4",name:"Lead",months:"Months 10 to 12",gate:"VP conversation held with your manager",tasks:[
+["p4a","Present a 3-year support strategy and AI operating model to the ELT"],
+["p4b","Show the year's business results on one page"],
+["p4c","Give one external talk or post","i10"],
+["p4d","Ask your manager for VP scope, with the evidence"]]}];
+const INITS=[
+{id:"i1",n:1,t:"AI resolution front door",scope:"Global",moves:"Cost to serve, 24/7 coverage",effort:"High",idea:"An AI agent answers first, grounded in your knowledge base, and hands off to a human with full context when unsure.",ex:"Start with the top 20 how-to questions in one product line; measure for 6 weeks, then expand.",flow:["Customer asks","AI agent","Confident and allowed?","AI resolves, or hands off with summary"],metrics:["AI resolution rate (no human needed)","CSAT or effort on AI conversations","Handoff quality: did the human re-ask?","Cost per resolution"],first:["Rank last 90 days of contact reasons by volume","Pick 1 product line and its top 20 intents","Agree guardrails with Legal and Security","Define the handoff: summary, steps tried, customer tier"]},
+{id:"i2",n:2,t:"Agent assist and living knowledge",scope:"Global, piloted locally",moves:"Handle time, first-contact resolution",effort:"Medium",idea:"AI drafts replies, summarises long tickets and suggests articles. Engineers fix the article as they solve the case (KCS), so AI improves weekly.",ex:"Pilot with one local L2 team for 8 weeks against a matched control team.",flow:["Case arrives","AI summary and draft","Engineer solves","Article fixed","AI uses it next time"],metrics:["Average handle time","First-contact resolution","% of cases linked to an article","Engineer satisfaction"],first:["Choose pilot and control teams","Name a knowledge lead","Baseline handle time and FCR"]},
+{id:"i3",n:3,t:"100% AI quality review",scope:"Global",moves:"Quality, coaching time",effort:"Medium",idea:"AI scores every conversation against your QA rubric and flags the ones worth coaching, instead of sampling a few.",ex:"Run AI scores beside human QA for 4 weeks; switch only once they agree on a calibration set.",flow:["Every conversation","AI scores rubric","Flags outliers","Lead coaches"],metrics:["Share of conversations reviewed","AI to human score agreement","Coaching hours spent fixing, not finding","CSAT trend"],first:["Write the rubric as 6 to 8 yes/no checks","Build a 100-ticket calibration set","Share results openly with team leads"]},
+{id:"i4",n:4,t:"Contact-driver council with Product",scope:"Cross-functional",moves:"Contacts per customer, product quality",effort:"Low",idea:"A monthly 45-minute meeting where support brings the top 5 contact drivers with volume, cost and customer impact, and leaves with owners.",ex:"Login SSO errors: volume last month, engineer-hours spent, enterprise accounts hit. Ask: fix the message, add a self-check.",flow:["Tag root causes","Cost each driver","Council picks owners","Fix ships","Volume drops"],metrics:["Contacts per 1,000 customers","Support-sourced fixes shipped","Volume drop on fixed drivers"],first:["Tag tickets by root cause for 4 weeks","Pre-meet the Product leader 1:1","Bring one costed driver to session one"]},
+{id:"i5",n:5,t:"AI forecasting and follow-the-sun staffing",scope:"Global",moves:"Cost, SLA attainment",effort:"Medium",idea:"Forecast volume by product, region and hour using history plus release and renewal calendars, then plan shifts across sites.",ex:"Add the release calendar as a forecast input and plan a surge roster for release weeks.",flow:["History and calendars","Forecast by hour","Shared capacity plan","Shifts across sites"],metrics:["Forecast accuracy","SLA attainment by region","Overtime and idle time","Cost per ticket"],first:["Export 12 to 24 months of hourly volume","Compare last quarter's forecast to actuals","Agree one capacity plan across sites"]},
+{id:"i6",n:6,t:"Support signals in churn risk",scope:"With Customer Success",moves:"Gross and net retention",effort:"Medium",idea:"Feed repeat contacts, P1 escalations and negative sentiment into the health score so CS acts before renewal.",ex:"Flag accounts with 3 or more escalations in 30 days to the CSM within 24 hours.",flow:["Support signal","Health score drops","CSM alerted","Save plan"],metrics:["At-risk accounts flagged before renewal","Save rate on flagged accounts","Retention, flagged vs not"],first:["Agree 3 signals with the CS leader","Review last year's churned accounts: what did support see first?"]},
+{id:"i7",n:7,t:"Monthly support business review",scope:"Exec",moves:"Credibility, budget decisions",effort:"Low",idea:"A one-page monthly pack for your manager, Finance and Product: cost, volume, AI impact, top drivers, risks, asks.",ex:"Page sections: cost to serve, contacts per customer, AI resolution, top 5 drivers, revenue at risk, one ask.",flow:["Pull numbers","One page","Finance check","Exec review","Decisions"],metrics:["Execs quote your numbers","Budget asks approved"],first:["Draft the one-pager","Review it with a Finance partner before sending"]},
+{id:"i8",n:8,t:"Global initiative owners",scope:"Local teams lead global work",moves:"Leadership bench, engagement",effort:"Low",idea:"Each initiative gets an owner from a local site who leads it globally for 6 months. You sponsor; they present results.",ex:"A senior engineer in one site owns the agent-assist pilot and presents it in your business review.",flow:["Pick owners","6-month goal","Monthly slot","They present results"],metrics:["Initiatives led outside HQ","Internal promotions","Engagement scores"],first:["Pick 3 owners from different sites","Give each a slot in your business review"]},
+{id:"i9",n:9,t:"Support-sourced revenue",scope:"With Sales and CS",moves:"Expansion, premium support",effort:"Medium",idea:"Engineers flag expansion moments (hitting limits, asking for higher-plan features) to Sales; optionally design a premium support tier.",ex:"Add an 'Expansion signal' ticket field that routes to the account owner.",flow:["Engineer spots signal","Ticket field","Sales follows up","Pipeline tracked"],metrics:["Qualified leads flagged","Pipeline attributed to support","Premium support attach rate"],first:["Agree a lead definition with Sales","Add the ticket field"]},
+{id:"i10",n:10,t:"External voice",scope:"You personally",moves:"Your VP profile",effort:"Low",idea:"Share one lesson per quarter: a LinkedIn post, a meetup talk, a panel.",ex:"A post on what the agent-assist pilot taught you, cleared with comms.",flow:["Result","Lesson","Post or talk","Network"],metrics:["4 posts and 1 talk in 12 months"],first:["Write one post about a result from initiative 2 or 4"]}];
+const SKILLS=[
+["s1","Business and financial acumen","Explain cost per ticket, cost as % of revenue, and one initiative's value without notes"],
+["s2","Composure and crisp answers","Answer a surprise question with point, reason, number in under 45 seconds"],
+["s3","AI operating model design","Sketch what AI resolves, assists, and hands to humans, with guardrails"],
+["s4","Cross-functional influence","Product commits to one support-sourced fix per quarter"],
+["s5","Storytelling with data","Present a one-page case: problem, cost, option, ask"],
+["s6","Leaders who run the day to day","Your managers run the weekly ops review without you"]];
+const LEARN=[
+["l1","Think Fast, Talk Smart (Stanford GSB)","https://www.youtube.com/watch?v=HAnw168huqA","Video, about 1 hour","Composure on the spot"],
+["l2","Think Faster, Talk Smarter (short interview)","https://www.youtube.com/watch?v=fkx7l524e84","Video, short","Composure on the spot"],
+["l3","Finance for Non-Financial Managers (Emory)","https://www.coursera.org/learn/finance-for-non-financial-managers","Course, about 10 hours","Financial acumen"],
+["l4","Generative AI for Everyone (Andrew Ng)","https://www.coursera.org/learn/generative-ai-for-everyone","Course, about 6 hours","AI strategy"],
+["l5","Sustaining 75%+ AI resolution rates (Intercom)","https://www.intercom.com/blog/videos/the-secret-to-sustaining-75-ai-resolution-rates","Video episode","Running AI support"],
+["l6","How AI is creating support roles (Intercom)","https://www.intercom.com/blog/podcasts/ai-future-of-support-roles","Podcast","Role redesign"],
+["l7","KCS v6 Practices Guide","https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide","Free guide","Knowledge for AI"],
+["l8","Gartner: 2026 service leader priorities","https://gartner.com/en/newsroom/press-releases/2025-12-17-customer-service-and-support-leaders-must-prioritize-blending-human-strengths-with-ai-intelligence-in-2026","Article, 5 min","What execs read"],
+["l9","Stop Trying to Delight Your Customers (HBR)","https://store.hbr.org/product/stop-trying-to-delight-your-customers/R1007L","Article","Customer effort"],
+["l10","a16z: Hiring a Chief Customer Officer","https://a16z.com/hiring-a-chief-customer-officer/","Article, 10 min","What execs want"],
+["l11","Speak Up app (your drills)","https://sharanuvl1-png.github.io/speak-up/","Your app","Daily speaking"],
+["l12","Leader Lab app (your lessons)","https://sharanuvl1-png.github.io/leader-lab/","Your app","Business lessons"]];
+const QS=["Why did CSAT drop last month?","Can AI cut support headcount by 30% next year?","What is our cost per ticket, and is that good?","Why should we fund another support region?","Which three product issues cost support the most?","A top customer is threatening to churn over support. What is your plan?","Why is the backlog up after the release?","What would you do with a 10% budget cut?","How does support help revenue?","Give me your AI strategy in one minute.","Should we outsource tier 1?","How do you know the AI's answers are right?","Why are escalations to engineering rising?","What will support look like in three years?","What do you need from me to hit your goals?"];
+const STATUS=["Not started","Planning","Piloting","Live"];
+
+let S;
+try{S=JSON.parse(document.getElementById("state").textContent)}catch(e){S={}}
+for(const k of ["done","gates","inits","first","learn","skills","asked","star"])S[k]=S[k]||{};
+S.log=S.log||[];
+try{const loc=JSON.parse(localStorage.getItem("vppath")||"null");if(loc&&(loc.ts||0)>(S.ts||0))S=Object.assign(S,loc)}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let art=null,sample=null,timerId=null,saveT=null,saveMsg="Saved on this device";
+const app=document.getElementById("app");
+
+const allTasks=PHASES.flatMap(p=>p.tasks);
+const total=allTasks.length+PHASES.length;
+const doneCount=()=>allTasks.filter(t=>S.done[t[0]]).length+PHASES.filter(p=>S.gates[p.id]).length;
+const curPhase=()=>{const i=PHASES.findIndex(p=>!S.gates[p.id]);return i<0?PHASES.length-1:i};
+const phasePct=p=>(p.tasks.filter(t=>S.done[t[0]]).length+(S.gates[p.id]?1:0))/(p.tasks.length+1);
+
+function save(){
+  S.ts=Date.now();
+  try{localStorage.setItem("vppath",JSON.stringify(S))}catch(e){}
+  if(!art){setSave("Saved on this device");return}
+  setSave("Saving…");
+  clearTimeout(saveT);
+  saveT=setTimeout(async()=>{
+    const css=document.getElementById("css").textContent,code=document.getElementById("main").textContent;
+    const json=JSON.stringify(S).replace(/</g,"\\u003c");
+    const sc="<"+"script",ec="<"+"/script>";
+    const head="\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>VP Path</title>\n<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link href=\"https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap\" rel=\"stylesheet\">\n";
+    const html="<!DOCTYPE html>\n<html lang=\"en\">\n<head>"+head+"<style id=\"css\">"+css+"</style>\n</head>\n<body>\n<div id=\"app\"></div>\n"+sc+" id=\"state\" type=\"application/json\">"+json+ec+"\n"+sc+" id=\"main\">"+code+ec+"\n</body>\n</html>\n";
+    try{await art.publish(html);setSave("Saved")}
+    catch(e){setSave(e&&e.code==="conflict"?"Updated elsewhere":"Saved on this device")}
+  },1500);
+}
+function setSave(m){saveMsg=m;const el=document.getElementById("save");if(el)el.textContent=m}
+
+function route(){const h=(location.hash||"#home").slice(1);return ["home","plan","initiatives","practice","ask","learn"].includes(h)?h:"home"}
+function nav(){
+  const r=route(),L=[["home","Today"],["plan","Roadmap"],["initiatives","Initiatives"],["ask","Ask"],["practice","Hot seat"],["learn","Learn"]];
+  return `<nav aria-label="Rise sections" style="position:sticky;top:0;z-index:20;background:#111;padding:8px max(4vw,12px);display:flex;gap:6px;align-items:center"><span style="color:#e7e4df;font:800 16px/1 system-ui,sans-serif;margin-right:6px">Rise</span><a href="#home" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;background:#c8371e;color:#fff" aria-current="page">VP Path</a><a href="lead/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">Lead</a><a href="speak/" style="flex:1;text-align:center;text-decoration:none;padding:10px 4px;border-radius:9px;min-height:40px;font:700 15px/1.2 system-ui,sans-serif;color:#e7e4df">Speak</a></nav><header class="top"><nav class="nav">${L.map(([k,v])=>`<a href="#${k}" class="${r===k?"on":""}">${v}</a>`).join("")}</nav><span class="save" id="save">${esc(saveMsg)}</span></header>`;
+}
+const chk=(on,act,id,label)=>`<button class="chk ${on?"on":""}" data-act="${act}" data-id="${id}" aria-pressed="${on}" aria-label="${esc(label)}"></button>`;
+
+function routeFig(){
+  return `<div class="fig" id="route" role="img" aria-label="Progress along the 12-month route"></div>`;
+}
+function drawRoute(){
+  const s=document.getElementById("route");if(!s)return;
+  const W=s.clientWidth,H=s.clientHeight,pad=Math.max(44,W*.07),y=H*.42,n=PHASES.length;
+  const xs=PHASES.map((p,i)=>pad+i*(W-2*pad)/(n-1));
+  const seg=(W-2*pad)/(n-1);
+  let prog=0;PHASES.forEach((p,i)=>{if(i<n-1)prog+=phasePct(p)*seg});
+  const cp=curPhase();
+  const tx=Math.min(pad+prog,W-pad);
+  let o=`<svg viewBox="0 0 ${W} ${H}"><line x1="${pad}" y1="${y}" x2="${W-pad}" y2="${y}" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/><line x1="${pad}" y1="${y}" x2="${tx}" y2="${y}" stroke="var(--brick)" stroke-width="14" stroke-linecap="round"/>`;
+  PHASES.forEach((p,i)=>{
+    const done=!!S.gates[p.id],cur=i===cp;
+    o+=`<circle cx="${xs[i]}" cy="${y}" r="${cur?17:13}" fill="${done?"var(--brick)":"var(--panel)"}" stroke="${done||cur?"var(--brick)":"var(--soft)"}" stroke-width="4"/>`;
+    o+=`<text x="${xs[i]}" y="${y+46}" text-anchor="middle" font-size="${W<520?13:15}" font-weight="700" fill="var(--ink)">${esc(p.name)}</text>`;
+    o+=`<text x="${xs[i]}" y="${y+66}" text-anchor="middle" font-size="13" fill="var(--soft)">${W>=520?esc(p.months)+" · ":""}${Math.round(phasePct(p)*100)}%</text>`;
+  });
+  o+=`<g transform="translate(${tx},${y-62})"><rect x="-30" y="0" width="60" height="24" rx="12" fill="var(--ink)"/><text x="0" y="16.5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)" style="stroke:none">You</text><path d="M-6 24L0 32L6 24z" fill="var(--ink)"/></g></svg>`;
+  s.innerHTML=o;
+}
+
+function home(){
+  const cp=PHASES[curPhase()],next=cp.tasks.filter(t=>!S.done[t[0]]).slice(0,3);
+  const pct=Math.round(doneCount()/total*100);
+  const live=INITS.filter(i=>(S.inits[i.id]||0)>=2).length;
+  const last=S.log.slice(-5),avg=last.length?(last.reduce((a,b)=>a+(+b.s||0),0)/last.length).toFixed(1):"–";
+  const q=QS[Math.floor(Date.now()/864e5)%QS.length];
+  let ll={},su={};try{ll=JSON.parse(localStorage.getItem("leaderlab.v1")||"{}")}catch(e){}try{su=JSON.parse(localStorage.getItem("speakup.v1")||"{}")}catch(e){}
+  const llDone=Object.keys(ll.done||{}).length,llDays=(ll.days||[]).length,suXp=su.xp||0,suN=(su.sessions||[]).length;
+  return `<h1>Director to VP in 12 months</h1><p class="lede">Now in <b>${esc(cp.name)}</b> (${esc(cp.months)}). Tick tasks as you go; the route moves with you.</p>
+  <section class="panel">${routeFig()}<div class="stat"><div><strong>${pct}%</strong>of the plan done</div><div><strong>${live} of 10</strong>initiatives piloting or live</div><div><strong>${avg}</strong>hot-seat score, last 5</div><div><strong>${S.asked[wk()]||0}</strong><a href="#ask">questions asked this week</a></div></div></section>
+  <div class="grid2"><section class="panel"><h2>Next up in ${esc(cp.name)}</h2>${next.length?next.map(t=>`<div class="task">${chk(false,"task",t[0],t[1])}<span>${esc(t[1])}${t[2]?` <a class="tag" href="#initiatives" data-open="${t[2]}">Initiative ${t[2].slice(1)}</a>`:""}</span></div>`).join(""):`<div class="task">${chk(!!S.gates[cp.id],"gate",cp.id,cp.gate)}<span><b>Gate:</b> ${esc(cp.gate)}</span></div>`}</section>
+  <section class="panel"><h2>Today's hot-seat question</h2><p class="q" style="font-size:24px">${esc(q)}</p><div class="row"><a class="btn" href="#practice" style="text-decoration:none">Answer it in 45 seconds</a></div><p class="note">Shape: point, reason, one number, next step.</p></section></div>
+  <div class="grid2"><a class="panel app" href="lead/"><h2>Lead: business lessons</h2><p class="stat" style="margin:0"><span><strong>${llDone}</strong>lessons done</span><span><strong>${llDays}</strong>days practised</span></p><span class="tag">Open Leader Lab</span></a>
+  <a class="panel app" href="speak/"><h2>Speak: confidence drills</h2><p class="stat" style="margin:0"><span><strong>${suXp}</strong>XP</span><span><strong>${suN}</strong>reps recorded</span></p><span class="tag">Open Speak Up</span></a></div>
+  <div class="grid2"><section class="panel"><h2>Request a change</h2><p class="note" style="margin-top:0">Tell Claude what to add or fix. It opens a ready GitHub issue; changes are picked up once a day.</p><label for="req" class="note" style="display:block;margin:0 0 6px">What should change?</label><textarea id="req" style="min-height:96px" placeholder="e.g. Add questions for a pricing meeting"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="req">Send request</button><a class="note" href="https://github.com/sharanuvl1-png/rise/issues?q=label%3Aapp-request">See past requests</a></div></section>
+  <section class="panel"><h2>Install on your phone</h2><p class="note" style="margin-top:0">Your data stays on this phone. Use Back up to copy it before changing phones.</p><div class="row">${installEvt?`<button class="btn" data-act="install">Install Rise</button>`:`<span class="note" style="margin:0">${standalone?"Installed. You're using the app.":"In Chrome: menu, then Add to Home screen. On iPhone Safari: Share, then Add to Home Screen."}</span>`}<button class="btn ghost" data-act="backup">Copy backup</button></div><p class="note" id="bk"></p></section></div>`;
+}
+
+function plan(){
+  const cp=curPhase();
+  return `<h1>Your 12-month roadmap</h1><p class="lede">Four phases, each ending in a gate you can show your manager. Don't move on until the gate is met.</p>
+  <section class="panel" style="margin-bottom:16px">${routeFig()}</section>
+  <div class="phases">${PHASES.map((p,i)=>`<section class="panel phase ${i===cp?"cur":""}"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${esc(p.name)}</h2><span class="m">${esc(p.months)} · ${Math.round(phasePct(p)*100)}%</span></div>
+  ${p.tasks.map(t=>`<div class="task ${S.done[t[0]]?"done":""}">${chk(!!S.done[t[0]],"task",t[0],t[1])}<span>${esc(t[1])}${t[2]?` <a class="tag" href="#initiatives" data-open="${t[2]}">Initiative ${t[2].slice(1)}</a>`:""}</span></div>`).join("")}
+  <div class="gate">${chk(!!S.gates[p.id],"gate",p.id,p.gate)}<div><b>Gate</b><br>${esc(p.gate)}</div></div></section>`).join("")}</div>`;
+}
+
+function inits(){
+  return `<h1>Initiatives that move business numbers</h1><p class="lede">Pick 2 or 3, not all 10. Set a status and tick first steps. Examples are illustrative: use your own numbers.</p>
+  <div class="cards">${INITS.map(i=>{const st=S.inits[i.id]||0;const fd=i.first.filter((f,k)=>S.first[i.id+"_"+k]).length;return `<article class="panel card" id="c-${i.id}"><h3>${i.n}. ${esc(i.t)}</h3>
+  <div class="meta"><span class="tag">${esc(i.scope)}</span><span class="tag">Effort: ${esc(i.effort)}</span></div>
+  <div><b>Moves:</b> ${esc(i.moves)}</div>
+  <div class="seg" role="group" aria-label="Status">${STATUS.map((s,k)=>`<button data-act="status" data-id="${i.id}" data-v="${k}" class="${st===k?"on":""}">${s}</button>`).join("")}</div>
+  <div class="flow">${i.flow.map(f=>`<span>${esc(f)}</span>`).join("<i>→</i>")}</div>
+  <details ${openId===i.id?"open":""}><summary>Details and first steps (${fd}/${i.first.length})</summary><p>${esc(i.idea)}</p><p><b>Example (illustrative):</b> ${esc(i.ex)}</p><b>Success metrics</b><ul class="m">${i.metrics.map(m=>`<li>${esc(m)}</li>`).join("")}</ul><b>First steps</b>${i.first.map((f,k)=>{const id=i.id+"_"+k;return `<div class="task ${S.first[id]?"done":""}">${chk(!!S.first[id],"first",id,f)}<span>${esc(f)}</span></div>`}).join("")}</details></article>`}).join("")}</div>`;
+}
+
+let qi=Math.floor(Math.random()*QS.length),left=45,running=false,fbHtml="";
+function practice(){
+  return `<h1>Hot seat</h1><p class="lede">An exec asks you something you didn't prepare for. Start the clock, answer in under 45 seconds. Shape: point, reason, one number or example, next step.</p>
+  <div class="grid2"><section class="panel"><div class="row" style="justify-content:space-between"><span class="tag">Question ${qi+1} of ${QS.length}</span><button class="btn ghost" data-act="newq">New question</button></div>
+  <p class="q">${esc(QS[qi])}</p>
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><span class="timer ${left<=10?"low":""}" id="timer">0:${String(left).padStart(2,"0")}</span><button class="btn" data-act="clock">${running?"Stop":"Start the clock"}</button></div>
+  <label for="ans" class="note" style="display:block;margin:0 0 6px">Your answer (type or use your phone's voice typing)</label>
+  <textarea id="ans" placeholder="My view is… because… for example… I'll come back with…"></textarea>
+  <div class="row" style="margin-top:10px"><button class="btn" data-act="fb" ${sample?"":"disabled"}>Get AI feedback</button><span class="note" id="fbnote">${sample?"Claude scores it against the four checks.":"AI feedback appears when this page is opened in Claude. Use the self-check below."}</span></div>
+  <div class="fb" id="fb">${fbHtml}</div></section>
+  <section class="panel"><h2>Self-check</h2>${["Point: did I say my view in the first sentence?","Reason: one reason, not three?","Evidence: one number or one customer example?","Next: did I offer a clear next step or follow-up?","Calm: under 45 seconds, no rush at the start?"].map(t=>`<div class="task"><span>${esc(t)}</span></div>`).join("")}
+  <h2 style="margin-top:16px">Recent scores</h2><div class="hist">${S.log.length?S.log.slice(-8).reverse().map(l=>`<div><span>${esc(l.q)}</span><b>${esc(l.s)}/10</b></div>`).join(""):"<div><span>No answers scored yet.</span></div>"}</div>
+  <p class="note">For voice drills with interruptions, use <a href="https://sharanuvl1-png.github.io/speak-up/">Speak Up</a>.</p></section></div>`;
+}
+
+const MEET=[
+["exec","Exec or strategy",["What decision do we need to make today, and by when?","Which customer or revenue number should this move?","If we do this, what do we stop doing?","What's the biggest risk, and who owns it?","How will we know in 90 days that it worked?","What would make us change course?"]],
+["product","Product or roadmap review",["What will customers notice first when this ships?","Which top support contact drivers does this release reduce?","What's the plan for docs and support readiness before launch?","How will we know if it creates more tickets, and who acts on that?","Can we add an in-product fix for the top 'how do I' question?","Which customers should get early access, and how do we hear from them?"]],
+["ops","Ops or business review",["Which metric here best predicts retention?","What's driving the change: volume, mix, or capability?","Is this a trend or a one-off? How many months are we looking at?","What's our cost to serve per account, and how is it trending?","What one change would move this most next month?","Who owns the follow-up, and when do we review it?"]],
+["budget","Budget or planning",["What outcome are we buying with this spend?","What's the cost of not doing it?","Which option gives the best return per rupee or dollar?","What would we cut first if we had 10% less?","Which assumptions matter most, and how do we test them early?","What does good look like at the half-year check?"]],
+["ai","AI or tool rollout",["What will AI handle, and what must always go to a human?","How do we check the answers are correct before scaling?","Which metric proves value: resolution rate, cost per resolution, or effort?","What happens when it's unsure? Is the handoff smooth?","How do we keep the knowledge it uses current?","How will roles change for the team, and how do we prepare them?"]],
+["incident","Incident or escalation review",["What did customers experience, and for how long?","Which accounts and how much revenue were affected?","What did we learn about detection: who found it first?","What stops this class of issue, not just this one?","How fast did we communicate, and was it clear?","Who owns each action, and when do we check?"]],
+["qbr","Customer QBR",["What business outcome are you measured on this year?","Where did we save you time, and where did we cost you time?","What's one thing that would make you renew without thinking twice?","Who else in your team should we be helping?","What's coming in your plans that we should prepare for?","How would you rate support, and what would make it a 10?"]],
+["boss","1:1 with your manager",["What's the one business problem you'd most like support to solve this quarter?","What would you need to see from me to see me as a VP?","Which exec should I build a stronger relationship with?","Where do you think I'm under-using my voice?","What's coming that I should get ahead of?","How should I report progress so it's useful to you upward?"]]];
+const FRAMES=[
+["Clarify the goal","What decision are we trying to make about {t}?"],
+["Business impact","How does {t} affect retention, revenue or cost to serve?"],
+["Customer lens","What will customers notice first about {t}?"],
+["Trade-off","If we commit to {t}, what do we stop doing?"],
+["Measure","How will we know in 90 days that {t} worked?"],
+["Risk","What's the biggest risk with {t}, and who owns it?"],
+["Support data bridge","Support data shows [your fact]. Does that change how we think about {t}?"],
+["Build on someone","Building on [name]'s point, how would {t} work for our largest customers?"]];
+const OPENERS=["Can I check my understanding? So the plan is…","Let me play that back: we're saying…, is that right?","Quick question before we move on…","From the support side, one thing to add…","I'm not sure I agree yet. Can I ask what we'd see if…","I'll come back with numbers by Friday, but my first view is…"];
+let meet="exec",frame=1,topic="";
+const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+const qid=(m,k)=>m+"_"+k;
+function ask(){
+  const m=MEET.find(x=>x[0]===meet),n=S.asked[wk()]||0,stars=MEET.flatMap(x=>x[2].map((q,k)=>[qid(x[0],k),q])).filter(([id])=>S.star[id]);
+  const built=FRAMES[frame][1].replace("{t}",topic.trim()||"this");
+  return `<h1>Ask one good question per meeting</h1><p class="lede">Staying quiet reads as having no view. One sharp question shows business thinking. Pick the meeting, choose a question, tap Copy, and say it in the first 10 minutes.</p>
+  <section class="panel"><div class="row" style="justify-content:space-between"><div class="stat" style="margin:0"><div><strong>${n}</strong>questions asked this week</div></div><div class="row"><button class="btn" data-act="asked" data-v="1">I asked one</button>${n?`<button class="btn ghost" data-act="asked" data-v="-1">Undo</button>`:""}</div></div>
+  <div class="weekdots">${Array.from({length:10},(_,i)=>`<span class="${i<n?"on":""}"></span>`).join("")}</div><p class="note">Goal: at least one question in every meeting you attend. 10 a week is strong.</p></section>
+  <section class="panel" style="margin-top:16px"><h2>Which meeting?</h2><div class="chips">${MEET.map(x=>`<button data-act="meet" data-id="${x[0]}" class="${x[0]===meet?"on":""}">${esc(x[1])}</button>`).join("")}</div>
+  ${m[2].map((q,k)=>{const id=qid(m[0],k);return `<div class="qrow"><span>${esc(q)}</span><button class="mini" data-act="copy" data-q="${esc(q)}">Copy</button><button class="mini ${S.star[id]?"on":""}" data-act="star" data-id="${id}" aria-pressed="${!!S.star[id]}">${S.star[id]?"Saved":"Save"}</button></div>`}).join("")}</section>
+  <div class="grid2"><section class="panel"><h2>Build your own question</h2><label class="note" for="topic" style="display:block;margin:0 0 6px">What is the meeting discussing?</label><input id="topic" value="${esc(topic)}" placeholder="e.g. the new pricing plan">
+  <div class="chips" style="margin-top:10px">${FRAMES.map((f,k)=>`<button data-act="frame" data-v="${k}" class="${k===frame?"on":""}">${esc(f[0])}</button>`).join("")}</div>
+  <p class="q" id="built" style="font-size:22px">${esc(built)}</p><button class="btn" data-act="copy" data-q="${esc(built)}" id="builtcopy">Copy question</button></section>
+  <section class="panel"><h2>Openers when you're stuck</h2><p class="note" style="margin-top:0">Say one of these to break the silence. Your point can follow.</p>${OPENERS.map(o=>`<div class="qrow"><span>${esc(o)}</span><button class="mini" data-act="copy" data-q="${esc(o)}">Copy</button></div>`).join("")}
+  <h2 style="margin-top:16px">My saved questions</h2>${stars.length?stars.map(([id,q])=>`<div class="qrow"><span>${esc(q)}</span><button class="mini" data-act="star" data-id="${id}">Remove</button></div>`).join(""):`<p class="note">Tap Save on any question to keep it here for your next meeting.</p>`}</section></div>
+  <p class="note">The question shape that works: one question, one topic, under 20 words, tied to customers or money.</p>`;
+}
+
+function learn(){
+  return `<h1>Skills and learning</h1><p class="lede">Rate yourself 1 to 5 each month. Tick resources as you finish them. Links checked on 5 Dec 2026.</p>
+  <div class="grid2"><section class="panel"><h2>Six VP skills</h2>${SKILLS.map(([id,n,ev])=>`<div class="skill"><div><b>${esc(n)}</b><br><small style="color:var(--soft)">${esc(ev)}</small></div><div class="dots" role="group" aria-label="${esc(n)} rating">${[1,2,3,4,5].map(v=>`<button data-act="skill" data-id="${id}" data-v="${v}" class="${(S.skills[id]||0)>=v?"on":""}" aria-label="${v}">${v}</button>`).join("")}</div></div>`).join("")}</section>
+  <section class="panel"><h2>Videos, courses, reading</h2>${LEARN.map(([id,t,u,ty,sk])=>`<div class="lrow">${chk(!!S.learn[id],"learn",id,t)}<div><a href="${u}">${esc(t)}</a><small>${esc(ty)} · ${esc(sk)}</small></div><span></span></div>`).join("")}</section></div>`;
+}
+
+let openId=null,installEvt=null;
+const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;if(route()==="home")render()});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+function render(){
+  const r=route();
+  app.innerHTML=nav()+`<main>${({home,plan,initiatives:inits,practice,ask,learn})[r]()}</main>`;
+  drawRoute();
+  if(r==="initiatives"&&openId){const c=document.getElementById("c-"+openId);if(c)c.scrollIntoView({block:"start"})}
+}
+
+function tick(){
+  left--;const t=document.getElementById("timer");
+  if(t){t.textContent="0:"+String(Math.max(left,0)).padStart(2,"0");t.classList.toggle("low",left<=10)}
+  if(left<=0){clearInterval(timerId);running=false;const b=document.querySelector('[data-act="clock"]');if(b)b.textContent="Time's up";}
+}
+
+async function feedback(){
+  const a=(document.getElementById("ans").value||"").trim(),box=document.getElementById("fb");
+  if(!a){box.textContent="Type your answer first.";return}
+  box.textContent="Scoring…";
+  const prompt=`You coach a Director of Global Support Operations (technical support, SaaS) who wants to become VP and gets nervous when put on the spot. An executive asked: "${QS[qi]}". Their spoken answer, transcribed: """${a}""". Judge it as a CEO would. Return only JSON: {"score": integer 1-10, "point": true|false (clear view in the first sentence), "reason": true|false (one clear reason), "evidence": true|false (a number or concrete example), "next": true|false (a next step or follow-up), "better": "a tighter version of their answer in under 60 words, in plain spoken English, keeping their facts; if a number is needed and they gave none, write [your number] instead of inventing one", "tip": "one short coaching tip"}`;
+  try{
+    const r=await sample(prompt,{modelTier:"quick"});
+    const m=(r.text||"").match(/\{[\s\S]*\}/);const j=JSON.parse(m?m[0]:r.text);
+    const sc=Math.max(1,Math.min(10,parseInt(j.score)||1));
+    const c=(k,l)=>`<div class="${j[k]?"y":""}"><b>${l}</b>${j[k]?"Yes":"Missing"}</div>`;
+    fbHtml=`<div class="row" style="gap:16px;align-items:flex-end"><span class="score">${sc}<small style="font-size:20px">/10</small></span><span class="note" style="margin:0">${esc(j.tip||"")}</span></div><div class="checks">${c("point","Point")}${c("reason","Reason")}${c("evidence","Evidence")}${c("next","Next step")}</div><b>Tighter version</b><p style="margin:4px 0 0">${esc(j.better||"")}</p>`;
+    box.innerHTML=fbHtml;
+    S.log.push({d:new Date().toLocaleDateString("en-IN"),q:QS[qi],s:sc});S.log=S.log.slice(-40);save();
+  }catch(e){box.textContent=e&&e.code==="rate_limited"?"Too many requests. Try again in a minute.":"Couldn't get feedback right now. Use the self-check."}
+}
+
+app.addEventListener("click",e=>{
+  const o=e.target.closest("[data-open]");if(o){openId=o.dataset.open}
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const {act,id,v}=b.dataset;
+  if(act==="task"){S.done[id]=!S.done[id];save();render()}
+  else if(act==="gate"){S.gates[id]=!S.gates[id];save();render()}
+  else if(act==="first"){S.first[id]=!S.first[id];openId=id.split("_")[0];save();render()}
+  else if(act==="status"){S.inits[id]=+v;openId=id;save();render()}
+  else if(act==="asked"){const k=wk();S.asked[k]=Math.max(0,(S.asked[k]||0)+(+v));save();render()}
+  else if(act==="star"){S.star[id]=!S.star[id];if(!S.star[id])delete S.star[id];save();render()}
+  else if(act==="meet"){meet=id;render()}
+  else if(act==="frame"){frame=+v;render()}
+  else if(act==="copy"){const q=b.dataset.q;const t=b.textContent;(navigator.clipboard?navigator.clipboard.writeText(q):Promise.reject()).then(()=>{b.textContent="Copied"},()=>{b.textContent="Select and copy"}).finally(()=>setTimeout(()=>{b.textContent=t},1500))}
+  else if(act==="install"&&installEvt){installEvt.prompt();installEvt.userChoice.finally(()=>{installEvt=null;render()})}
+  else if(act==="backup"){const t=JSON.stringify(S);const el=document.getElementById("bk");(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{el.textContent="Backup copied. Paste it into a note or email to yourself."},()=>{el.textContent=t})}
+  else if(act==="req"){const t=(document.getElementById("req").value||"").trim();if(!t){document.getElementById("req").focus();return}const title="Rise: "+t.split(/\n/)[0].slice(0,70);const body=t+"\n\n---\nSent from the Rise app on "+new Date().toLocaleString("en-IN")+". Screen: "+route();location.href="https://github.com/sharanuvl1-png/rise/issues/new?labels=app-request&title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)}
+  else if(act==="learn"){S.learn[id]=!S.learn[id];save();render()}
+  else if(act==="skill"){S.skills[id]=S.skills[id]===+v?0:+v;save();render()}
+  else if(act==="newq"){qi=(qi+1+Math.floor(Math.random()*(QS.length-1)))%QS.length;left=45;running=false;clearInterval(timerId);fbHtml="";render()}
+  else if(act==="clock"){if(running){clearInterval(timerId);running=false;b.textContent="Start the clock"}else{if(left<=0)left=45;running=true;b.textContent="Stop";timerId=setInterval(tick,1000)}}
+  else if(act==="fb"&&sample){feedback()}
+});
+app.addEventListener("input",e=>{if(e.target.id==="topic"){topic=e.target.value;const q=FRAMES[frame][1].replace("{t}",topic.trim()||"this");const el=document.getElementById("built");if(el)el.textContent=q;const bc=document.getElementById("builtcopy");if(bc)bc.dataset.q=q}});
+window.addEventListener("hashchange",()=>{if(route()!=="initiatives")openId=null;render();window.scrollTo(0,0)});
+const ro=new ResizeObserver(()=>drawRoute());ro.observe(app);
+render();
+if(window.claude&&window.claude.use){
+  window.claude.use("artifact").then(a=>{art=a;if(a)setSave("Saved")}).catch(()=>{});
+  window.claude.use("sample").then(s=>{sample=s;if(s&&route()==="practice"&&!document.getElementById("ans").value)render()}).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
