@@ -126,6 +126,9 @@ input#topic{width:100%;font:16px/1.4 "Schibsted Grotesk",system-ui,sans-serif;pa
 @media(max-width:520px){.rbg{grid-template-columns:minmax(0,1fr)}}
 .rb{background:var(--bg);border-radius:10px;padding:12px}
 .rb p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.zbar{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:10px}
+.zbar span{display:block;height:100%;background:var(--brick)}
+.chips button.bad{background:var(--soft);color:var(--bg);border-color:var(--soft)}
 @media(max-width:600px){.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.top b{font-size:18px}.nav a{padding:8px 10px;font-size:14px}.fig{height:165px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -417,10 +420,32 @@ const PIN=()=>Object.assign({cur:"₹",hc:"",fl:"",tools:"",vend:"",ai:"",tix:""
 function pnlCalc(){const v=PIN(),n=k=>parseFloat(String(v[k]).replace(/,/g,""))||0;const people=n("hc")*n("fl"),tot=people+n("tools")+n("vend")+n("ai"),tix=n("tix"),cpt=tix?tot/tix:0,pct=n("rev")?tot/n("rev")*100:0,sav=tix?tix*n("defl")/100*cpt:0;return {people,tot,cpt,pct,sav,ok:tot>0}}
 const fmt=x=>{const c=PIN().cur;if(c==="₹"){if(x>=1e7)return "₹"+(x/1e7).toFixed(2)+" Cr";if(x>=1e5)return "₹"+(x/1e5).toFixed(1)+" L";return "₹"+Math.round(x).toLocaleString("en-IN")}return c+Math.round(x).toLocaleString("en-US")};
 function calcOut(){const r=pnlCalc();if(!r.ok)return `<p class="note">Fill in your own numbers to see results. Nothing is filled in for you.</p>`;return `<div class="stat"><div><strong>${fmt(r.tot)}</strong>total support cost a year</div><div><strong>${r.cpt?fmt(r.cpt):"–"}</strong>cost per ticket</div><div><strong>${r.pct?r.pct.toFixed(1)+"%":"–"}</strong>of company revenue</div><div><strong>${r.sav?fmt(r.sav):"–"}</strong>capacity freed if AI resolves ${esc(PIN().defl)}%</div></div><p class="note">People cost ${fmt(r.people)}. TSIA's 2025 poll: about half of companies run support below 3.8% of revenue (<a href="https://www.tsia.com/blog/top-support-services-questions-answered">source</a>).</p>`}
+const ZERO=[
+["What a P&L is","A P&L (profit and loss statement, also called an income statement) is a report card for money over a period, such as a month, quarter or year. It answers one question: did we earn more than we spent?","Chai stall, one month: did the stall make money after paying for milk, rent and the helper?","Software company, one quarter: did subscriptions and services bring in more than it cost to run the business?"],
+["Revenue: the top line","Revenue is money earned from customers for what you delivered in that period. It is the first line, so people call it the top line.","3,000 cups × ₹20 = ₹60,000 revenue.","Subscriptions, licences and services delivered this quarter. A contract signed today counts as a booking; it becomes revenue as you deliver."],
+["Direct costs (COGS)","Cost of goods sold, or cost of revenue: what it costs to make or deliver the thing you sold. No sales, no COGS.","Milk, tea leaves, sugar and cups: ₹24,000.","Cloud hosting, customer support, onboarding teams. This is where support usually sits."],
+["Gross profit and gross margin","Gross profit = revenue − COGS. Gross margin = gross profit ÷ revenue, as a %. It shows how efficiently you deliver.","₹60,000 − ₹24,000 = ₹36,000 gross profit. 36,000 ÷ 60,000 = 60% gross margin.","Software usually has a high gross margin because copying software costs little. A cheaper support model lifts it further."],
+["Operating expenses (opex)","Costs of running the business that don't rise directly with each sale: selling, building the product, offices, admin.","Rent ₹10,000, helper's salary ₹12,000, electricity ₹2,000 = ₹24,000.","Sales and marketing, research and development (engineering), general and admin (finance, HR, legal)."],
+["Operating profit","Operating profit = gross profit − opex. Also called EBIT (earnings before interest and tax). It shows if the core business pays for itself.","₹36,000 − ₹24,000 = ₹12,000 operating profit, a 20% operating margin.","Growing software companies may run near zero or negative here on purpose, to invest in growth."],
+["Net profit: the bottom line","Take away interest on loans and tax to get net profit, the last line. That's why people call it the bottom line.","Loan interest ₹1,000, tax ₹2,000. Net profit ₹9,000.","Investors look at both: growth at the top line and profit at the bottom."],
+["How to read one","Look at three things. Each line as a % of revenue. This period vs last period. Actuals vs budget (the gap is called variance).","If milk costs jump from 40% to 50% of revenue, the margin falls even if sales grow.","If support cost grows faster than revenue, cost to serve is rising: expect the CFO to ask why."],
+["Where you fit as a support leader","You mostly move the COGS line (support cost), and you protect revenue by keeping customers. Your levers: cost per ticket, AI deflection, vendor costs, headcount mix, retention and paid support plans.","A faster, friendlier counter means more repeat customers: revenue holds without extra rent.","Cut cost to serve, keep renewals, and add premium support revenue: three ways to move the P&L."]];
+const QZ=[["Revenue ₹100, COGS ₹30. What is gross margin?",["30%","70%","100%"],1],["Which line does customer support usually sit in?",["Cost of revenue (COGS)","Sales and marketing","Tax"],0],["A 2-year contract is signed today. What is it called before it is delivered?",["Revenue","A booking","Net profit"],1],["Opex is…",["Costs to run the business, like rent and salaries","Money from customers","Profit after tax"],0]];
+let zs=0,qa={};
+function zero(){const z=ZERO[zs];return `<section class="panel"><div class="row" style="justify-content:space-between"><h2 style="margin:0">P&amp;L from zero</h2><span class="note" style="margin:0">Step ${zs+1} of ${ZERO.length}</span></div>
+  <div class="zbar"><span style="width:${(zs+1)/ZERO.length*100}%"></span></div>
+  <h3 style="font-size:22px;margin:12px 0 6px">${esc(z[0])}</h3><p style="font-size:17px">${esc(z[1])}</p>
+  <div class="grid2" style="margin-top:8px"><div class="rb"><b>Chai stall (illustrative)</b><p>${esc(z[2])}</p></div><div class="rb"><b>Software company</b><p>${esc(z[3])}</p></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" data-act="zprev" ${zs?"":"disabled"}>Back</button><button class="btn" data-act="znext">${zs<ZERO.length-1?"Next step":"Start over"}</button></div>
+  ${zs===ZERO.length-1?`<h3 style="margin-top:18px">Quick check</h3>${QZ.map((q,k)=>`<div class="task" style="display:block"><b>${esc(q[0])}</b><div class="chips" style="margin-top:6px">${q[1].map((o,j)=>`<button data-act="quiz" data-id="${k}" data-v="${j}" class="${qa[k]===j?(j===q[2]?"on":"bad"):""}">${esc(o)}</button>`).join("")}</div>${qa[k]!==undefined?`<small style="color:var(--soft)">${qa[k]===q[2]?"Right.":"Not quite: "+esc(q[1][q[2]])+"."}</small>`:""}</div>`).join("")}`:""}</section>`}
+
+function myLinks(){const L=S.links||[];return `<section class="panel" style="margin-top:16px"><h2>Your private P&amp;L resources</h2><p class="note" style="margin-top:0">Add a work recording or deck link here. It is saved only on this phone, never published in the app.</p>${L.map((x,k)=>/^https:\/\//.test(x.u)?`<div class="qrow"><a href="${esc(x.u)}">${esc(x.t)}</a><button class="mini" data-act="dellink" data-v="${k}">Remove</button></div>`:"").join("")}<div class="pgrid"><div><label class="note fl" for="ml-t">Title</label><input class="inp" id="ml-t" placeholder="e.g. P&amp;L back to basics session"></div><div><label class="note fl" for="ml-u">Link (https://…)</label><input class="inp" id="ml-u" placeholder="Paste the link"></div></div><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="addlink">Save link</button></div></section>`}
 function pnl(){
   const v=PIN(),max=100,sc=SCEN[scn];
   const fld=(k,l,ph)=>`<div><label class="note fl" for="pl-${k}">${l}</label><input class="inp" id="pl-${k}" inputmode="decimal" value="${esc(v[k])}" placeholder="${ph}"></div>`;
-  return `<h1>P&amp;L for a support leader</h1><p class="lede">A P&amp;L shows money in, money out and what's left. VPs are judged on how their function moves it. Below: how to read one, where support sits, seven worked scenarios, and a calculator for your own numbers.</p>
+  return `<h1>P&amp;L for a support leader</h1><p class="lede">A P&amp;L shows money in, money out and what's left. VPs are judged on how their function moves it. Below: how to read one, where support sits, seven worked scenarios, and a calculator for your own numbers. New to this? Start with the 9 steps below.</p>
+  ${zero()}
+  ${myLinks()}
   <div class="grid2"><section class="panel"><h2>How a SaaS P&amp;L reads</h2><p class="note" style="margin-top:0">Illustrative company, per 100 of revenue. Not a benchmark.</p>
   ${PL.map(([n,d,x,k])=>`<div class="plrow ${k}"><div><b>${n}</b>${d?`<small>${d}</small>`:""}</div><div class="plbar"><span style="width:${Math.abs(x)/max*100}%"></span></div><b class="plv">${x>0?"":"−"}${Math.abs(x)}</b></div>`).join("")}
   <p class="note">Support usually sits inside cost of revenue, so every saving lifts gross margin. Some companies put part of it in opex: ask your finance partner where yours sits.</p></section>
@@ -496,6 +521,11 @@ app.addEventListener("click",e=>{
   else if(act==="req"){const t=(document.getElementById("req").value||"").trim();if(!t){document.getElementById("req").focus();return}const title="Rise: "+t.split(/\n/)[0].slice(0,70);const body=t+"\n\n---\nSent from the Rise app on "+new Date().toLocaleString("en-IN")+". Screen: "+route();location.href="https://github.com/sharanuvl1-png/rise/issues/new?labels=app-request&title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body)}
   else if(act==="prep"){S.prep=S.prep||{};S.prep[id]=!S.prep[id];save();render()}
   else if(act==="prepreset"){S.prep={};save();render()}
+  else if(act==="znext"){zs=zs<ZERO.length-1?zs+1:0;render()}
+  else if(act==="zprev"){zs=Math.max(0,zs-1);render()}
+  else if(act==="quiz"){qa[+id]=+v;render()}
+  else if(act==="addlink"){const t=document.getElementById("ml-t").value.trim(),u=document.getElementById("ml-u").value.trim();if(!/^https:\/\//.test(u)){document.getElementById("ml-u").focus();return}S.links=(S.links||[]).concat([{t:t||u,u}]);save();render()}
+  else if(act==="dellink"){S.links=(S.links||[]).filter((x,k)=>k!==+v);save();render()}
   else if(act==="pans"){showAns=!showAns;render()}
   else if(act==="pnext"){scn=(scn+1)%SCEN.length;showAns=false;render()}
   else if(act==="pgo"){scn=+v;showAns=false;render()}
