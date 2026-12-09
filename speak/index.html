@@ -241,6 +241,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-go="c30" style="grid-column:1/-1;border:2px solid var(--accent)"><span class="ico o">🗓</span><b>Confident speaker in 30 days</b><small>Nerves, being put on the spot, speaking clearly. Start here.</small></button>
     <button class="tile" data-fixgo="heard" style="grid-column:1/-1"><span class="ico o">🎮</span><b>Fix it: 6 common problems</b><small>Not heard, freezing, sounding confident, team respect, appraisals, executive presence</small></button>
     <button class="tile" data-go="influence" style="grid-column:1/-1"><span class="ico v">🤝</span><b>Influence and your value</b><small>Get buy-in, fix common mistakes, show your value, handle high stakes</small></button>
     <button class="tile" data-go="presence" style="grid-column:1/-1"><span class="ico t">🧍</span><b>Body language, voice and tone</b><small>Self-check, do and avoid, video check, 7-day plan</small></button>
@@ -507,6 +508,17 @@ details.set > summary::-webkit-details-marker{display:none}
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
   </div>
+</section>
+
+<!-- 30-DAY CONFIDENT SPEAKER -->
+<section class="view" id="v-c30">
+  <div class="nk-hero">
+    <h2>Confident speaker in 30 days</h2>
+    <p>For nerves, being put on the spot, and saying things clearly. 20 short sessions over four weeks, 5 to 10 minutes each, getting a little harder every week.</p>
+  </div>
+  <div class="card"><div id="c30-prog"></div></div>
+  <div class="card"><div id="c30-day"></div></div>
+  <div class="card"><h2><span class="ico g">📈</span>Your speaking trend</h2><div id="c30-trend"></div><p class="muted small" style="margin:8px 0 0">Plan reps switch the live transcript on for you, so fillers and pace are counted. Works best in Chrome.</p></div>
 </section>
 
 <!-- FIX-IT MODULES -->
@@ -937,6 +949,76 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- 30-day confident speaker plan ---------- */
+const C30_CHECK = ["any","any","In 60 seconds: introduce yourself and your team's biggest priority right now."];
+const C30 = [
+ // week 1: calm and start
+ {w:1,t:"Nerves are normal",tip:"Your heart racing is your body getting ready, not a sign you'll fail. Everyone feels it; confident speakers just start anyway. Today you set a baseline so you can see yourself improve.",steps:[{k:"calm"},{k:"check"}]},
+ {w:1,t:"The first five seconds",tip:"Most fear lives in the first few seconds. Fix them: feet flat, breathe out slowly, then say a line you planned. After that your brain takes over.",steps:[{k:"calm"},{k:"rep",cat:"any",dur:45,prep:30},{k:"do",x:"Write the first sentence you'll say in tomorrow's first meeting."}]},
+ {w:1,t:"Slow is confident",tip:"Nerves make you speed up. Aim for about 130 to 150 words a minute, and pause at every full stop. A pause sounds like thinking; a filler sounds like nerves.",steps:[{k:"rep",cat:"style",dur:45,prep:20},{k:"do",x:"Read one paragraph aloud twice: once normal, once much slower. Notice the slow one sounds stronger."}]},
+ {w:1,t:"Speak early",tip:"The longer you wait to speak in a meeting, the bigger the fear grows. Say something small in the first five minutes: a question, an agreement with a reason.",steps:[{k:"rep",cat:"speak",dur:45,prep:20},{k:"do",x:"In one real meeting today, speak once in the first five minutes."}]},
+ {w:1,t:"Checkpoint 1",tip:"Same question as day 1. Compare your fillers, pace and nerves. Small changes count.",steps:[{k:"calm"},{k:"check"},{k:"do",x:"Write one thing that felt easier than day 1."}]},
+ // week 2: structure and clarity
+ {w:2,t:"Point first",tip:"Articulate people say the point in the first sentence, then the reason. \"My view is X, because Y.\" Then stop. Detail only if asked.",steps:[{k:"rep",cat:"biz",dur:45,prep:15,fw:"bluf"},{k:"do",x:"Rewrite one email today so the first line is the point."}]},
+ {w:2,t:"What, so what, now what",tip:"When you don't know how to start, use three steps: what happened, why it matters, what we do next. It works for updates, problems and surprises.",steps:[{k:"rep",cat:"biz",dur:60,prep:15,fw:"wsn"},{k:"do",x:"Give your next status update in what, so what, now what."}]},
+ {w:2,t:"Precise words",tip:"Swap vague words for exact ones: 'a lot' becomes 'about 40', 'soon' becomes 'by Friday', 'issues' becomes 'two login failures'. Precision sounds confident.",steps:[{k:"rep",cat:"explain",dur:45,prep:15},{k:"do",x:"Collect five precise phrases you liked today in a note (your word bank)."}]},
+ {w:2,t:"Fewer fillers and hedges",tip:"Cut 'just', 'maybe', 'kind of', 'basically', 'I think'. Replace 'um' with silence. Your transcript shows your top fillers after each rep.",steps:[{k:"rep",cat:"any",dur:45,prep:10},{k:"rep",cat:"any",dur:45,prep:10},{k:"do",x:"Pick your top filler word and count it in one meeting today."}]},
+ {w:2,t:"Checkpoint 2",tip:"Same question again. Look for a shorter, clearer first sentence and fewer fillers.",steps:[{k:"check"},{k:"do",x:"Compare with checkpoint 1 in the trend card below."}]},
+ // week 3: pressure
+ {w:3,t:"Buy two seconds",tip:"When put on the spot, you're allowed a pause. Breathe out and repeat the question, or say \"Good question, let me take a second.\" It sounds thoughtful.",steps:[{k:"rep",cat:"exec",dur:45,prep:5},{k:"do",x:"Use \"Let me take a second\" once this week when asked something hard."}]},
+ {w:3,t:"Answer smaller",tip:"You don't need the perfect answer. Give your current view and what you'd check next. \"My current view is X. I'll confirm Y by Friday.\"",steps:[{k:"rep",cat:"exec",dur:45,prep:5},{k:"rep",cat:"lead",dur:45,prep:5}]},
+ {w:3,t:"Interruptions",tip:"Being cut off is normal in senior meetings. Pause, acknowledge, return: \"Fair point. The short answer is…\" Today's rep interrupts you halfway.",steps:[{k:"calm"},{k:"rep",cat:"press",dur:60,prep:5,interrupt:true}]},
+ {w:3,t:"When your mind goes blank",tip:"Say \"Let me come back to the main point,\" and repeat your first sentence. That's why a clear first sentence matters: it's your safety net.",steps:[{k:"rep",cat:"press",dur:45,prep:3,interrupt:true},{k:"do",x:"Write your safety-net line for your next big meeting."}]},
+ {w:3,t:"Checkpoint 3",tip:"Same question, but only 5 seconds to think. Notice how you handle the start.",steps:[{k:"check",prep:5}]},
+ // week 4: presence and real world
+ {w:4,t:"Say it in 30 seconds",tip:"Executives reward short answers. Say the headline, one reason, one next step, then stop and let silence work.",steps:[{k:"rep",cat:"exec",dur:30,prep:5,crisp:true},{k:"rep",cat:"biz",dur:30,prep:5,crisp:true}]},
+ {w:4,t:"Disagree calmly",tip:"Lower your pitch, slow down, ask before you push: \"Can I offer a different view?\" Calm disagreement is a sign of seniority.",steps:[{k:"rep",cat:"lead",dur:45,prep:10},{k:"do",x:"Disagree once this week in a meeting, calmly and with a reason."}]},
+ {w:4,t:"Tell a short story",tip:"A 30-second customer story makes a number stick: the situation, what you did, the result. Keep one ready for every review.",steps:[{k:"rep",cat:"explain",dur:60,prep:15},{k:"do",x:"Write one customer story you can tell in 30 seconds."}]},
+ {w:4,t:"Real meeting mission",tip:"Today the practice is real. Prepare your first line, your point and one question for your biggest meeting this week.",steps:[{k:"calm"},{k:"do",x:"Speak in the first five minutes."},{k:"do",x:"Make your point in one sentence, then stop."},{k:"do",x:"Ask one smart question."}]},
+ {w:4,t:"Final checkpoint",tip:"The same question as day 1. Compare all four checkpoints. Then start again with shorter time limits, or keep doing one hot-seat rep a day.",steps:[{k:"calm"},{k:"check"},{k:"do",x:"Write what changed in a month, and your focus for next month."}]}
+];
+const C30_WEEKS = ["","Week 1: Calm and start","Week 2: Structure and clarity","Week 3: Under pressure","Week 4: Presence in real meetings"];
+function c30State(){ S.c30 ||= {}; S.c30.st ||= {}; S.c30.done ||= {}; if (S.c30.cur == null) S.c30.cur = 0; return S.c30; }
+function c30Label(s){ if (s.k==="calm") return ["🌬 Calm in 90 seconds","Breathing routine"]; if (s.k==="check") return ["📏 Checkpoint rep",`Same question each week, ${s.prep||15} s to think, 60 s to speak`]; if (s.k==="rep") return [`🎯 Hot-seat rep: ${CATS[s.cat]}`,`${s.prep} s to think, ${s.dur} s to speak${s.interrupt?", with an interruption":""}${s.crisp?", stop on time":""}`]; return ["✍️ "+s.x,""]; }
+function renderC30(){
+  const C = c30State(), d = C30[C.cur], St = C.st[C.cur] ||= {};
+  const nDone = Object.values(C.done).filter(Boolean).length;
+  $("#c30-prog").innerHTML = `<div class="small"><b>${nDone} of ${C30.length} days done</b> · ${esc(C30_WEEKS[d.w])}</div><div class="zb" style="height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden"><span style="display:block;height:100%;width:${nDone/C30.length*100}%;background:var(--accent)"></span></div>`
+    + `<div class="chips" style="margin-top:10px">${C30.map((x,i)=>`<button data-c30d="${i}" class="${i===C.cur?"on":""}" style="min-width:40px">${C.done[i]?"✓":i+1}</button>`).join("")}</div>`;
+  $("#c30-day").innerHTML = `<p class="muted small" style="margin:0">Day ${C.cur+1}</p><div class="prompt">${esc(d.t)}</div><p class="small">${esc(d.tip)}</p>`
+    + d.steps.map((s,i) => { const [a,b] = c30Label(s); const act = s.k==="do" ? "" : `<button class="primary" data-c30go="${i}">${s.k==="calm"?"Start":"Go"}</button>`;
+      return `<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" data-c30s="${i}" ${St[i]?"checked":""} style="width:22px;height:22px;flex:0 0 22px" aria-label="Done"><div style="flex:1"><b class="small">${esc(a)}</b>${b?`<br><small class="muted">${esc(b)}</small>`:""}</div>${act}</div>`; }).join("")
+    + (C.done[C.cur] ? `<p class="small" style="margin:10px 0 0"><b>Day done ✓</b></p>${C.cur+1<C30.length?`<button class="ghost" data-c30d="${C.cur+1}">Next day</button>`:""}` : `<p class="muted small" style="margin:10px 0 0">Tick each step when done. Reps also tick themselves when you save them.</p>`);
+  renderTrend();
+}
+function renderTrend(){
+  const reps = S.sessions.filter(s => s.spoken >= 10);
+  const el = $("#c30-trend"); if (!el) return;
+  if (reps.length < 2){ el.innerHTML = `<p class="muted small">After two or more saved reps (with live transcript on), you'll see your fillers, pace and nerves here.</p>`; return; }
+  const last = reps.slice(-12), fpm = s => s.fill!=null && s.spoken ? +(s.fill/(s.spoken/60)).toFixed(1) : null;
+  const avg = (a,f) => { const v = a.map(f).filter(x=>x!=null); return v.length ? +(v.reduce((p,q)=>p+q,0)/v.length).toFixed(1) : null; };
+  const first = reps.slice(0,3), recent = reps.slice(-3);
+  const row = (l,a,b,lowGood) => `<div class="small" style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${l}</span><b>${a ?? "–"} → ${b ?? "–"} ${a!=null&&b!=null&&lowGood!=null?(lowGood?(b<a?"✓":""):(b>a?"✓":"")):""}</b></div>`;
+  const mx = Math.max(1, ...last.map(s => fpm(s)||0));
+  el.innerHTML = (reps.length < 4 ? `<p class="muted small" style="margin-top:0">Do ${4-reps.length} more rep${reps.length===3?"":"s"} to compare your start with now.</p>` : `<p class="muted small" style="margin-top:0">Your first 3 reps compared with your latest 3.</p>`
+    + row("Fillers per minute", avg(first,fpm), avg(recent,fpm), true)
+    + row("Words per minute (calm zone 130 to 150)", avg(first,s=>s.wpm), avg(recent,s=>s.wpm), null)
+    + row("Nerves before (1 to 5)", avg(first,s=>s.nb), avg(recent,s=>s.nb), true)
+    + row("Nerves after (1 to 5)", avg(first,s=>s.na), avg(recent,s=>s.na), true))
+    + `<p class="small" style="margin:10px 0 4px"><b>Fillers per minute, last ${last.length} reps</b></p><div style="display:flex;gap:4px;align-items:flex-end;height:70px">${last.map(s => { const v = fpm(s); return `<div title="${v ?? "no transcript"}" style="flex:1;background:${v==null?"var(--line)":"var(--accent)"};height:${v==null?4:Math.max(4, v/mx*70)}px;border-radius:3px 3px 0 0"></div>`; }).join("")}</div>`;
+}
+$("#v-c30").addEventListener("click", e => {
+  const C = c30State(), t = e.target;
+  const dd = t.closest("[data-c30d]"); if (dd){ C.cur = +dd.dataset.c30d; save(); renderC30(); window.scrollTo(0,0); return; }
+  const g = t.closest("[data-c30go]"); if (g){ const i = +g.dataset.c30go, s = C30[C.cur].steps[i]; c30Pending = { day: C.cur, i };
+    if (s.k === "calm"){ (C.st[C.cur] ||= {})[i] = true; c30Check(); save(); go("calm"); return; }
+    if (s.k === "check") startRun(C30_CHECK, { cat:"any", dur:60, prep: s.prep||15, fw:"wsn" });
+    else startRun(null, { cat:s.cat, dur:s.dur, prep:s.prep, interrupt:!!s.interrupt, crisp:!!s.crisp, fw:s.fw });
+    go.keepRun = true; go("drill"); go.keepRun = false; return; }
+});
+$("#v-c30").addEventListener("change", e => { const i = e.target.dataset.c30s; if (i === undefined) return; const C = c30State(); (C.st[C.cur] ||= {})[i] = e.target.checked; c30Check(); save(); renderC30(); });
+let c30Pending = null;
+function c30Check(){ const C = c30State(), d = C30[C.cur], St = C.st[C.cur] || {}; if (!C.done[C.cur] && d.steps.every((_,i) => St[i])){ C.done[C.cur] = Date.now(); award(10, "plan day"); toast("Day done. See you tomorrow."); } }
 /* ---------- fix-it modules ---------- */
 Object.assign(VIDEOS, {
   espeland: ["How to get executive presence", "Melanie Espeland · TEDx · what presence really is", "https://www.ted.com/talks/melanie_espeland_how_to_get_executive_presence"],
@@ -1493,11 +1575,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."], c30:["30-day plan","Calm, clear and ready when put on the spot."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix"||v==="c30") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1508,6 +1590,7 @@ function go(v){
   if (v === "presence") renderPresence();
   if (v === "influence") renderInfluence();
   if (v === "fix") renderFix();
+  if (v === "c30") renderC30();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
@@ -1734,6 +1817,7 @@ function saveRep(toProgress){
     wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep, nk: run.opts?.nk || null };
   if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
   S.sessions.push(rep); save();
+  if (typeof c30Pending !== "undefined" && c30Pending && run.spoken >= 10){ const C = c30State(); (C.st[c30Pending.day] ||= {})[c30Pending.i] = true; const cur = C.cur; C.cur = c30Pending.day; c30Check(); C.cur = cur; c30Pending = null; save(); }
   if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep");
     if (rep.nk && !(S.nk.days[TODAY()])){ S.nk.days[TODAY()] = rep.nk; award(5, "Nikhil-style drill"); } }
   if (run.blob) DB.put(id, run.blob);
