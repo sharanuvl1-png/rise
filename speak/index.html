@@ -241,6 +241,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-fixgo="heard" style="grid-column:1/-1"><span class="ico o">🎮</span><b>Fix it: 6 common problems</b><small>Not heard, freezing, sounding confident, team respect, appraisals, executive presence</small></button>
     <button class="tile" data-go="influence" style="grid-column:1/-1"><span class="ico v">🤝</span><b>Influence and your value</b><small>Get buy-in, fix common mistakes, show your value, handle high stakes</small></button>
     <button class="tile" data-go="presence" style="grid-column:1/-1"><span class="ico t">🧍</span><b>Body language, voice and tone</b><small>Self-check, do and avoid, video check, 7-day plan</small></button>
     <button class="tile" data-go="learn" style="grid-column:1/-1"><span class="ico o">▶️</span><b>Video library</b><small>Leader voice, confidence, pressure, body language, articulating your thoughts</small></button>
@@ -506,6 +507,24 @@ details.set > summary::-webkit-details-marker{display:none}
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
   </div>
+</section>
+
+<!-- FIX-IT MODULES -->
+<section class="view" id="v-fix">
+  <div class="nk-hero">
+    <h2 id="fx-title"></h2>
+    <p id="fx-why"></p>
+  </div>
+  <div class="card">
+    <p class="muted small" style="margin-top:0">Six common problems. Pick one; your progress is saved.</p>
+    <div class="chips" id="fx-chips"></div>
+  </div>
+  <div class="card"><h2><span class="ico b">📖</span>Learn</h2><div id="fx-learn"></div></div>
+  <div class="card"><h2><span class="ico g">💬</span>Say this</h2><p class="muted small">Ready phrases. Say them out loud until they feel natural.</p><ul class="list" id="fx-say"></ul></div>
+  <div class="card"><h2><span class="ico o">▶️</span>Watch</h2><div id="fx-vids"></div></div>
+  <div class="card"><h2><span class="ico t">✅</span>This week's exercises</h2><div id="fx-ex"></div></div>
+  <div class="card"><h2><span class="ico v">🎮</span>Simulator: what would you do?</h2><div id="fx-sim"></div></div>
+  <div class="card"><h2><span class="ico o">⏱</span>Speak it out loud</h2><p class="muted small">Stand up, start the timer, answer out loud. Then rate yourself honestly.</p><div id="fx-drill"></div></div>
 </section>
 
 <!-- INFLUENCE AND VALUE -->
@@ -906,7 +925,8 @@ const LIB = [
   ["⚡", "Handle pressure, stay calm", ["stress","sChoke","sSigh"]],
   ["🎯", "When you're put on the spot", ["abrahams","impromptu"]],
   ["🧍", "Body language", ["cuddy","pease","sBody"]],
-  ["🎧", "Nikhil Kamath's style", ["nikhil","wtf"]]
+  ["🎧", "Nikhil Kamath's style", ["nikhil","wtf"]],
+  ["🎮", "Fix the six common problems", ["espeland","ramneg","sHeard","sBlank","sRespect","sNegot","sSelfAdv"]]
 ];
 const VSEC = { presence:["cuddy","pease","treasure","sBody","sVoice"], style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
 const vidHTML = k => { const v = VIDEOS[k]; const w = S.watched && S.watched[k]; return `<a class="vid" data-vk="${k}" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl" ${w?'style="background:var(--good)"':""}>${w?"✓":"▶"}</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
@@ -917,6 +937,163 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- fix-it modules ---------- */
+Object.assign(VIDEOS, {
+  espeland: ["How to get executive presence", "Melanie Espeland · TEDx · what presence really is", "https://www.ted.com/talks/melanie_espeland_how_to_get_executive_presence"],
+  ramneg: ["The psychology behind negotiation", "TEDx talk · how negotiation works in people's heads", "https://www.ted.com/talks/ram_the_psychology_behind_negotiation"],
+  sHeard: ["More: how to be heard in meetings", "YouTube search", yt("how to speak up in meetings and be heard")],
+  sBlank: ["More: when your mind goes blank", "YouTube search", yt("what to do when your mind goes blank while speaking")],
+  sRespect: ["More: earning your team's respect", "YouTube search", yt("how managers earn respect from their team")],
+  sNegot: ["More: appraisal and raise conversations", "YouTube search", yt("how to ask for a raise or promotion conversation tips")],
+  sSelfAdv: ["More: talking about your achievements", "YouTube search", yt("how to talk about your achievements without bragging")]
+});
+const FIX = [
+ { id:"heard", sh:"Not heard", ico:"💡", t:"Good ideas, but no one listens", why:"Ideas get lost when they come late, sound tentative, are too long, or aren't tied to what the room cares about. It's rarely the idea; it's the delivery and timing.",
+   learn:[
+    ["Speak early","The first ten minutes set who gets listened to. One short contribution early makes the next one land better."],
+    ["Headline first","Say the point in one sentence, then one reason. \"I suggest we X, because Y.\" Stop there and let them ask."],
+    ["Tie it to their goal","Say whose problem it solves: revenue, renewals, cost, customer pain. Ideas without a 'so what' get skipped."],
+    ["Pre-wire","Share the idea one to one with one or two people before the meeting. Walk in with allies."],
+    ["Claim it kindly","If someone repeats your idea, build on it: \"Glad you picked up my point. To add to it…\""],
+    ["Follow up in writing","Send a three-line note after the meeting. Written ideas get remembered and credited."]],
+   say:["I'd like to suggest something.","My recommendation is…, because…","Building on what I said earlier…","Can I finish this point, then I'd love your view?","Who would own this if we agreed?"],
+   vids:["headlee","anderson","sinek","sHeard"],
+   ex:["In your next meeting, speak once in the first ten minutes.","Write tomorrow's idea as one headline sentence plus one reason.","Pre-wire one idea with one person before a meeting this week.","After a meeting, send a three-line follow-up on your idea."],
+   sim:[
+    {q:"You raise an idea. The VP nods and moves on. Ten minutes later a peer says the same thing and gets praise.",o:[["Stay quiet; the idea matters more than credit.","Kind, but you teach the room to overlook you.",0],["\"That's what I said earlier!\"","Accurate, but sounds defensive and makes it about you.",1],["\"Great, that builds on my earlier point. One way to start is…\"","Best. You claim it warmly and add value, so you lead the next step.",2]]},
+    {q:"You have two minutes in a busy ops review to propose a new triage process.",o:[["Start with the history of the problem, then build up to your proposal.","They may tune out before your point.",1],["\"I propose a new triage step. It cuts repeat contacts, which hurts renewals. I need a yes to pilot it.\"","Best. Headline, business reason, clear ask, under 20 seconds.",2],["Share a ten-slide deck and walk through it.","Too long for two minutes; the ask gets lost.",0]]},
+    {q:"The meeting is fast and people keep talking over each other.",o:[["Wait for a silence that never comes.","You'll leave without speaking.",0],["Lean in, say the person's name, and \"I'd like to add one point.\"","Best. Calm, specific, and it creates a gap.",2],["Talk louder than everyone.","Gets airtime but costs goodwill.",1]]}],
+   drill:["In 30 seconds, propose an idea to your leadership team: headline, why it matters to the business, your ask.","Restate an idea of yours that was ignored last month, in one sentence that names the business impact."] },
+ { id:"freeze", sh:"Freezing", ico:"🧊", t:"Freeze or fumble when it's your turn", why:"Pressure sends you into threat mode. The brain looks for the perfect answer and finds nothing. The fix is a routine for the first five seconds and a simple structure to hang words on.",
+   learn:[
+    ["Buy two seconds","Breathe out slowly, then repeat or reframe the question. It sounds thoughtful and gives your brain time."],
+    ["Use a ready structure","What, so what, now what. Or point, reason, example. Pick one and use it every time."],
+    ["Answer smaller","You don't need the full answer. Give your current view and what you'd check next."],
+    ["Plan your first line","Before any meeting, write the first sentence you'll say. Starting is the hardest part."],
+    ["Recover in the open","If you lose the thread, say \"Let me come back to the main point,\" and repeat your headline."],
+    ["Practise on the spot","Freezing fades with reps under mild pressure. Do Hot seat daily."]],
+   say:["Good question. Let me take a second.","Short answer: … The reason: …","My current view is…, and I'd want to check…","Let me come back to the main point.","Can I come back to you on the detail by Friday?"],
+   vids:["abrahams","impromptu","stress","sBlank","sSigh"],
+   ex:["Do three Hot seat reps today.","Before your next meeting, write your first sentence.","Practise 'what, so what, now what' on any news story for 60 seconds.","Do the 90-second calm routine before a hard meeting."],
+   sim:[
+    {q:"The CEO suddenly asks you: \"Why did backlog go up last month?\" Your mind goes blank.",o:[["Start talking fast and hope it comes back.","Rambling makes the blank worse.",0],["\"Good question. Short answer: volume rose after the release. I'll confirm the numbers and send them today.\"","Best. Pause, headline, honest next step.",2],["\"I'm not sure, I'll need to check.\"","Honest but sounds unprepared. Add your current view.",1]]},
+    {q:"Mid-answer, you lose your train of thought.",o:[["Apologise several times.","Draws attention to the slip.",0],["Pause, then \"Let me come back to the main point,\" and repeat your headline.","Best. Sounds in control.",2],["Hand over to a colleague.","Sometimes fine, but you lose the moment.",1]]},
+    {q:"Your name is next in a round-robin update and your heart is racing.",o:[["Breathe out slowly, feet flat, and say your prepared first line.","Best. Body first, then a known start.",2],["Read your notes word for word.","Safe but sounds flat.",1],["Skip your turn.","Teaches your brain that avoiding works.",0]]}],
+   drill:["Answer in 45 seconds: \"What's the biggest risk in your area this quarter?\" Use what, so what, now what.","Answer in 30 seconds: \"Why should we fund your team over another?\""] },
+ { id:"confident", sh:"Sounding confident", ico:"🎙", t:"Others get ahead because they 'sound confident'", why:"People judge confidence from voice, pace, posture and words before content. You can learn the signals without changing who you are.",
+   learn:[
+    ["Fewer hedges","Drop 'just', 'maybe', 'sort of', 'I think'. Say \"I recommend\" instead of \"I was thinking maybe\"."],
+    ["Down at the end","End statements on a falling note. Rising endings sound like questions."],
+    ["Slow and pause","Slow down by a third. A pause sounds like control; a filler sounds like nerves."],
+    ["Still body","Feet flat, hands visible, stop fidgeting. Stillness reads as calm."],
+    ["Own your expertise","Say \"In my experience with our customers…\". You know things others in the room don't."],
+    ["Confidence is not certainty","You can say \"I'm not sure yet\" in a calm, firm voice and still sound strong."]],
+   say:["I recommend…","Here's what I know so far.","In my experience with our customers…","I disagree, and here's why.","Let me be direct."],
+   vids:["ivan","treasure","cuddy","sConf"],
+   ex:["Record a 60-second answer and count your hedge words.","In one meeting, end every statement on a falling note.","Swap three weak phrases using Body, voice and tone.","Do the 60-second video check this week."],
+   sim:[
+    {q:"You're asked for your view on a vendor choice. You lean towards vendor B.",o:[["\"I'm not sure, but maybe B could kind of work?\"","Sounds unsure even if you're right.",0],["\"I recommend B. It's cheaper to run and our team already knows it.\"","Best. Clear view, two reasons.",2],["\"Either could work; what does everyone else think?\"","Collaborative, but you gave no view.",1]]},
+    {q:"A confident peer disagrees loudly with your data.",o:[["Raise your voice to match them.","Turns it into a contest.",1],["Slow down, lower your pitch: \"I see it differently. Here's what the data shows.\"","Best. Calm authority beats volume.",2],["Back down to keep the peace.","Your data loses.",0]]},
+    {q:"You're presenting and notice you're speeding up.",o:[["Push through faster to finish.","Harder to follow and sounds nervous.",0],["Pause, breathe out, and slow your next sentence on purpose.","Best. The pause resets you and sounds deliberate.",2],["Apologise for rushing.","Unneeded; just slow down.",1]]}],
+   drill:["Say your team's biggest win in 30 seconds, with no hedge words and falling endings.","Disagree with a common opinion in your company, calmly, in 30 seconds."] },
+ { id:"respect", sh:"Team respect", ico:"🧑‍🤝‍🧑", t:"Struggle to get your team's respect", why:"Teams respect leaders who are consistent, fair, clear and who keep promises. Being liked is not the same thing; respect comes from how you decide and follow through.",
+   learn:[
+    ["Be consistent","Same standards for everyone, every week. Unpredictable leaders lose trust fast."],
+    ["Explain the why","Share the reason behind decisions in two sentences, even unpopular ones."],
+    ["Decide and own it","Make the call when it's yours. If it goes wrong, say \"That was my call\" first."],
+    ["Give feedback early","Direct, specific and private, the same week. Silence followed by surprise destroys trust."],
+    ["Protect and credit","Shield the team from noise, and credit them by name in public."],
+    ["Keep promises","Do what you said, by when you said. Track your commitments like tickets."]],
+   say:["Here's my decision, and here's why.","That one's on me.","I want to give you some feedback. Is now a good time?","What do you need from me to get this done?","I said I'd do X by Friday. It's done."],
+   vids:["sinek2","brene","sRespect"],
+   ex:["List every promise you made this week and close one today.","Give one piece of specific feedback, positive or corrective.","Explain one recent decision and its reason to your team.","Credit one team member by name in a wider forum."],
+   sim:[
+    {q:"A senior engineer on your team publicly questions your decision in a team call.",o:[["Shut it down: \"I've decided, let's move on.\"","Ends debate but costs trust.",0],["\"Fair challenge. My reason is X. Let's talk after the call, and if I'm missing something I'll change it.\"","Best. Calm, open, and you keep authority.",2],["Change the decision on the spot to avoid conflict.","Looks like the loudest voice decides.",1]]},
+    {q:"A team member keeps missing deadlines.",o:[["Wait for the appraisal to mention it.","Surprise feedback later destroys trust.",0],["Talk privately this week: the facts, the impact, and ask what's getting in the way.","Best. Early, specific, curious.",2],["Mention it in the team meeting as a warning to all.","Public, indirect; it embarrasses people.",1]]},
+    {q:"Your team's escalation went badly and leadership is unhappy.",o:[["Explain to leadership which person made the mistake.","Your team will stop trusting you.",0],["Take ownership with leadership, then fix the process with the team privately.","Best. Protects the team and fixes the cause.",2],["Say nothing and hope it passes.","Leadership sees no ownership.",1]]}],
+   drill:["Explain an unpopular decision to your team in 45 seconds: decision, why, what support they'll get.","Give a short piece of corrective feedback out loud in 30 seconds: fact, impact, question."] },
+ { id:"appraisal", sh:"Appraisals and pay", ico:"📈", t:"Dread appraisals or salary talks", why:"These talks feel like being judged. The fix is preparation: evidence of impact, a clear ask, and a calm script for a 'no' or 'not yet'.",
+   learn:[
+    ["Keep a wins log","Note one result every Friday: what changed for customers, cost, revenue or risk. Appraisal season becomes copy and paste."],
+    ["Lead with impact","Open with two or three outcomes, then show you already work at the next level, then the ask."],
+    ["Know your range","Use real market data and your company's bands. Never guess a number."],
+    ["Pause after the ask","Say your ask, then stop. Silence is part of negotiating."],
+    ["Handle 'not yet'","Ask for specific gaps and a review date. Get it in writing."],
+    ["Think whole package","Role, scope, title, bonus, learning budget and flexibility all count."]],
+   say:["I'd like to talk about my growth to the next level.","This year I delivered X, Y and Z.","Based on that and market data, I'm asking for…","What exactly would you need to see, and can we review in three months?","Let me summarise what we agreed in an email today."],
+   vids:["ramneg","story","sNegot","sSelfAdv"],
+   ex:["Start a wins log: add three results from this quarter.","Write your three value stories in Influence and your value.","Find two reliable pay data sources for your role and location.","Say your ask out loud three times, then pause for five seconds."],
+   sim:[
+    {q:"Your manager opens with: \"Overall a solid year, but budgets are tight.\"",o:[["\"I understand,\" and accept whatever is offered.","You leave value on the table.",0],["\"Thanks. Before we discuss budget, can I share the impact I delivered and what I'm asking for?\"","Best. Calm, and you get your case heard.",2],["Argue that budgets are always tight.","Sounds defensive.",1]]},
+    {q:"You get a rating lower than you expected.",o:[["React emotionally in the meeting.","Hard to recover from.",0],["\"Help me understand the gap. Which outcomes would have earned the higher rating?\"","Best. Curious, specific, and it sets up next year.",2],["Say nothing and complain later.","Nothing changes.",1]]},
+    {q:"You asked for a promotion. The answer is \"not yet\".",o:[["\"OK,\" and drop it.","No path forward.",0],["\"What exactly would you need to see, and can we review it in three months?\"","Best. Turns a no into a plan with a date.",2],["Hint that you might leave.","Risky unless you mean it.",1]]}],
+   drill:["Make your promotion case in 60 seconds: impact, readiness, ask. Then pause.","Respond in 30 seconds to \"We can't do a raise this year.\""] },
+ { id:"presence", sh:"Executive presence", ico:"🧭", t:"Strong on the work, but lack executive presence", why:"Executives read presence from three things: how you think (business so-what), how you speak (short, calm, clear), and how you show up (prepared, composed). Technical depth is a strength once it's translated.",
+   learn:[
+    ["Translate to business","Turn every technical point into impact: customers, revenue, cost, risk. \"So what?\" after every sentence."],
+    ["Bottom line first","Execs want the answer, then the reason. Detail only when asked."],
+    ["Have a point of view","Bring a recommendation, not just options or data."],
+    ["Composure under pressure","Slow down when challenged. Calm is the strongest signal of presence."],
+    ["Know the business","Know your company's top goals, key customers and numbers that matter. Use them in your answers."],
+    ["Look the part on video","Camera at eye level, good light, clean background, steady eye contact for key lines."]],
+   say:["Bottom line: …","The business impact is…","My recommendation is…, and the main risk is…","Here's what I'd need from you.","Happy to go deeper on any part."],
+   vids:["espeland","duarte","winston","sExec"],
+   ex:["Rewrite one technical update as a three-line exec summary.","Learn your company's top three goals and use one in a meeting.","Bring a recommendation, not options, to your next review.","Practise your Intro screen version for one executive role."],
+   sim:[
+    {q:"The CCO asks, \"How is support doing?\"",o:[["Walk through ticket volumes, SLAs and backlog by region.","Detail without a message.",0],["\"Strong overall. Satisfaction is up, and the one risk is backlog in one region. Here's the fix.\"","Best. Headline, one risk, one action.",2],["\"Pretty good, nothing major.\"","Too vague; no presence.",1]]},
+    {q:"A CFO pushes: \"Why do you need more headcount when AI is coming?\"",o:[["Explain how the AI tools work in detail.","Technical, not business.",1],["\"Fair challenge. AI handles simple tickets; complex ones tied to renewals still need people. Here's the cost of not hiring.\"","Best. Agrees, reframes to business risk.",2],["\"We just do.\"","No case.",0]]},
+    {q:"You're presenting to executives and run out of time.",o:[["Speed through the remaining slides.","Rushed and unclear.",0],["Skip to your recommendation and ask: \"The one decision I need today is…\"","Best. Shows judgement and respects their time.",2],["Ask for ten more minutes.","Sometimes OK, often not.",1]]}],
+   drill:["Explain a technical issue to the CEO in 30 seconds: bottom line, business impact, your ask.","Give a 45-second answer to \"What should we stop doing in support?\""] }
+];
+function fxState(){ S.fix ||= {}; S.fix.ex ||= {}; S.fix.sim ||= {}; S.fix.drill ||= {}; S.fix.cur ||= "heard"; return S.fix; }
+let fxQ = 0, fxD = 0, fxT = null, fxLeft = 0;
+function fxProgress(id){ const F = fxState(), m = FIX.find(x=>x.id===id); const ex = Object.values(F.ex[id]||{}).filter(Boolean).length, sm = Object.keys(F.sim[id]||{}).length, dr = (F.drill[id]||[]).length ? 1 : 0; return Math.round((ex + sm + dr) / (m.ex.length + m.sim.length + 1) * 100); }
+function renderFix(){
+  const F = fxState(), m = FIX.find(x=>x.id===F.cur) || FIX[0];
+  $("#fx-chips").innerHTML = FIX.map(x => `<button class="${x.id===m.id?"on":""}" data-fx="${x.id}">${x.ico} ${esc(x.sh)} · ${fxProgress(x.id)}%</button>`).join("");
+  $("#fx-title").textContent = m.ico + " " + m.t;
+  $("#fx-why").textContent = m.why;
+  $("#fx-learn").innerHTML = m.learn.map(([a,b],i) => `<details ${i===0?"open":""}><summary>${i+1}. ${esc(a)}</summary><p class="small" style="margin:4px 0 8px">${esc(b)}</p></details>`).join("");
+  $("#fx-say").innerHTML = m.say.map(t => `<li class="small">“${esc(t)}”</li>`).join("");
+  $("#fx-vids").innerHTML = m.vids.map(vidHTML).join("");
+  const E = F.ex[m.id] ||= {};
+  $("#fx-ex").innerHTML = m.ex.map((t,i) => `<label class="chk"><input type="checkbox" data-fxe="${i}" ${E[i]?"checked":""}><span>${esc(t)}</span></label>`).join("");
+  renderFxSim(); renderFxDrill();
+}
+function renderFxSim(){
+  const F = fxState(), m = FIX.find(x=>x.id===F.cur), A = F.sim[m.id] ||= {};
+  if (fxQ >= m.sim.length){ const best = m.sim.filter((_,i)=>A[i]!==undefined && m.sim[i].o[A[i]][2]===2).length;
+    $("#fx-sim").innerHTML = `<div class="prompt" style="font-size:17px">Done: ${best} of ${m.sim.length} best answers.</div><p class="muted small">Your first choices are saved. Try again any time; it helps the right reply become automatic.</p><button class="ghost" id="fx-sim-again">Try again</button>`; return; }
+  const s = m.sim[fxQ], picked = s._p;
+  $("#fx-sim").innerHTML = `<p class="muted small" style="margin:0">Situation ${fxQ+1} of ${m.sim.length}</p><div class="prompt" style="font-size:17px">${esc(s.q)}</div><p class="small muted" style="margin:0 0 6px">What do you do?</p>`
+    + s.o.map((o,i) => `<button class="ghost fxo" data-fxo="${i}" style="display:block;width:100%;text-align:left;margin:6px 0;${picked!==undefined?(o[2]===2?"border-color:var(--good);background:rgba(46,160,90,.1)":(i===picked?"border-color:#d9662a":"")):""}">${esc(o[0])}${picked!==undefined?`<br><small class="${o[2]===2?"":"muted"}">${o[2]===2?"✓ ":""}${esc(o[1])}</small>`:""}</button>`).join("")
+    + (picked!==undefined ? `<button class="primary" id="fx-sim-next" style="margin-top:6px">${fxQ+1<m.sim.length?"Next situation":"See result"}</button>` : "");
+}
+function renderFxDrill(){
+  const F = fxState(), m = FIX.find(x=>x.id===F.cur), H = F.drill[m.id] || [];
+  const p = m.drill[fxD % m.drill.length];
+  $("#fx-drill").innerHTML = `<div class="prompt" style="font-size:17px">${esc(p)}</div>
+  <div style="font-size:40px;font-weight:700;text-align:center;margin:6px 0" id="fx-clock">${fxT?fxLeft:60}</div>
+  <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" id="fx-go">${fxT?"Stop":"Start 60 s"}</button><button class="ghost" id="fx-other">Other prompt</button></div>
+  <p class="small" style="margin:12px 0 4px"><b>Rate yourself after speaking</b></p>
+  ${[["h","Point first"],["c","Calm pace, few fillers"],["a","Clear ask or close"]].map(([k,l]) => `<div style="margin:6px 0"><div class="small">${l}</div><div class="rate" data-fxr="${k}">${[1,2,3,4,5].map(n=>`<button data-n="${n}">${n}</button>`).join("")}</div></div>`).join("")}
+  <button class="ghost" id="fx-save" style="margin-top:8px">Save this rep</button>
+  <p class="muted small" style="margin:8px 0 0">${H.length ? `${H.length} rep${H.length>1?"s":""} saved. Last score ${H[H.length-1].s} of 15.` : "No reps saved yet."}</p>`;
+}
+const fxRate = {};
+$("#v-fix").addEventListener("click", e => {
+  const F = fxState(), m = FIX.find(x=>x.id===F.cur), t = e.target;
+  const c = t.closest("[data-fx]"); if (c){ F.cur = c.dataset.fx; fxQ = 0; fxD = 0; m.sim.forEach(s=>delete s._p); save(); renderFix(); window.scrollTo(0,0); return; }
+  const o = t.closest("[data-fxo]"); if (o){ const s = m.sim[fxQ]; if (s._p !== undefined) return; s._p = +o.dataset.fxo; const A = F.sim[m.id] ||= {}; if (A[fxQ] === undefined){ A[fxQ] = s._p; if (s.o[s._p][2]===2) award(3, "simulator"); } save(); renderFxSim(); return; }
+  if (t.id === "fx-sim-next"){ fxQ++; renderFxSim(); if (fxQ >= m.sim.length) renderFix(); return; }
+  if (t.id === "fx-sim-again"){ fxQ = 0; m.sim.forEach(s=>delete s._p); renderFxSim(); return; }
+  if (t.id === "fx-other"){ fxD++; renderFxDrill(); return; }
+  if (t.id === "fx-go"){ if (fxT){ clearInterval(fxT); fxT = null; renderFxDrill(); return; } fxLeft = 60; fxT = setInterval(() => { fxLeft--; const el = $("#fx-clock"); if (el) el.textContent = fxLeft; if (fxLeft <= 0){ clearInterval(fxT); fxT = null; toast("Time. Now rate yourself."); renderFxDrill(); } }, 1000); renderFxDrill(); return; }
+  const r = t.closest(".rate[data-fxr] button"); if (r){ const k = r.parentNode.dataset.fxr; fxRate[k] = +r.dataset.n; r.parentNode.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.n <= fxRate[k])); return; }
+  if (t.id === "fx-save"){ const s = (fxRate.h||0)+(fxRate.c||0)+(fxRate.a||0); if (!s){ toast("Rate yourself first"); return; } (F.drill[m.id] ||= []).push({ t: Date.now(), s }); for (const k in fxRate) delete fxRate[k]; save(); award(5, "drill"); if (!flashReward()) toast(`Saved: ${s} of 15.`); renderFix(); return; }
+});
+$("#v-fix").addEventListener("change", e => { const i = e.target.dataset.fxe; if (i === undefined) return; const F = fxState(); const E = F.ex[F.cur] ||= {}; E[i] = e.target.checked; if (e.target.checked && !E["x"+i]){ E["x"+i] = 1; award(3, "exercise"); } save(); renderFix(); });
+function openFix(id){ fxState().cur = id; fxQ = 0; fxD = 0; FIX.forEach(m=>m.sim.forEach(s=>delete s._p)); save(); go("fix"); }
 /* ---------- influence and value ---------- */
 const IN_STEPS = [
   ["1. Listen first","Find out what the other person is measured on and worried about this quarter. Ask before you pitch.","\"What's top of your list right now?\""],
@@ -975,12 +1152,12 @@ const IN_Q = [
   "Ask a regional lead to adopt a new global process they dislike."
 ];
 const IN_MAP = [
-  ["You have good ideas, but no one listens in meetings","Use the four buy-in steps and plan your ask below. Pre-wire key people before the meeting.","in-steps"],
-  ["You freeze or fumble when it's your turn to speak","Read High stakes below, then do Hot seat reps every day.","drill"],
-  ["You watch others get ahead because they \"sound confident\"","Open Body language, voice and tone, and fix the weak words.","presence"],
-  ["You struggle to get your team's respect","See Earn your team's respect below, and the Lead tab.","in-team"],
-  ["You dread appraisals or salary talks","Build your value stories, then follow Promotion and pay.","in-value"],
-  ["You\'re strong on the work, but lack \"executive presence\"","Lead with the business so-what. Practise in Speak like Nikhil and the Intro screen in VP Path.","style"]
+  ["You have good ideas, but no one listens in meetings","Use the four buy-in steps and plan your ask below. Pre-wire key people before the meeting.","heard"],
+  ["You freeze or fumble when it's your turn to speak","Read High stakes below, then do Hot seat reps every day.","freeze"],
+  ["You watch others get ahead because they \"sound confident\"","Open Body language, voice and tone, and fix the weak words.","confident"],
+  ["You struggle to get your team's respect","See Earn your team's respect below, and the Lead tab.","respect"],
+  ["You dread appraisals or salary talks","Build your value stories, then follow Promotion and pay.","appraisal"],
+  ["You\'re strong on the work, but lack \"executive presence\"","Lead with the business so-what. Practise in Speak like Nikhil and the Intro screen in VP Path.","presence"]
 ];
 const IN_TEAM = [
   "Be consistent: same standards for everyone, every week. Respect follows predictability.",
@@ -999,7 +1176,7 @@ function renderInfluence(){
   I.pains ||= {};
   const tk = IN_MAP.map((m,i)=>i).filter(i => I.pains[i]);
   $("#in-map").innerHTML = IN_MAP.map((m,i) => `<label class="chk pain"><input type="checkbox" data-pain="${i}" ${I.pains[i]?"checked":""}><span>${esc(m[0])}</span></label>`).join("")
-    + (tk.length ? `<div class="prompt" style="font-size:16px;margin-top:12px">Your plan</div>` + tk.map(i => `<div class="small" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(IN_MAP[i][0])}</b><br>${esc(IN_MAP[i][1])}<br><button class="ghost" data-inmap="${i}" style="margin-top:6px">Take me there</button></div>`).join("") : `<p class="muted small" style="margin:8px 0 0">You're not alone. Each of these is a skill you can practise here.</p>`);
+    + (tk.length ? `<div class="prompt" style="font-size:16px;margin-top:12px">Your plan</div>` + tk.map(i => `<div class="small" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(IN_MAP[i][0])}</b><br>${esc(IN_MAP[i][1])}<br><button class="ghost" data-inmap="${i}" style="margin-top:6px">Open the full module</button></div>`).join("") : `<p class="muted small" style="margin:8px 0 0">You're not alone. Each of these is a skill you can practise here.</p>`);
   $("#in-team").innerHTML = IN_TEAM.map(t => `<li class="small">${esc(t)}</li>`).join("") + `<li class="small muted">For deeper practice, open the Lead tab.</li>`;
   $("#in-steps").innerHTML = IN_STEPS.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(x[2])}</p></details>`).join("");
   $("#in-plan").innerHTML = IN_PLAN.map(([k,l,ph]) => `<label class="small" style="display:block;margin:8px 0 4px"><b>${esc(l)}</b></label><input type="text" data-inp="${k}" value="${esc(I.plan[k]||"")}" placeholder="${esc(ph)}">`).join("");
@@ -1018,7 +1195,7 @@ $("#v-influence").addEventListener("input", e => {
   else if (t.dataset.inv !== undefined){ I.val[+t.dataset.inv][t.dataset.k] = t.value; save(); }
 });
 $("#v-influence").addEventListener("click", e => {
-  const m = e.target.closest("[data-inmap]"); if (m){ const t = IN_MAP[+m.dataset.inmap][2]; if (TITLES[t]) go(t); else { const el = $("#"+t); el.closest(".card").scrollIntoView({behavior:"smooth"}); const d = el.querySelector("details"); if (d) d.open = true; } return; }
+  const m = e.target.closest("[data-inmap]"); if (m){ openFix(IN_MAP[+m.dataset.inmap][2]); return; } if (0){ const t = ""; if (TITLES[t]) go(t); else { const el = $("#"+t); el.closest(".card").scrollIntoView({behavior:"smooth"}); const d = el.querySelector("details"); if (d) d.open = true; } return; }
   if (e.target.id === "in-next"){ let q; do q = IN_Q[Math.floor(Math.random()*IN_Q.length)]; while (q === $("#in-q").textContent); $("#in-q").textContent = q; const I = inState(); I.reps = (I.reps||0)+1; save(); if (I.reps % 3 === 0){ award(5, "influence"); flashReward(); } }
 });
 /* ---------- presence: body, voice, tone ---------- */
@@ -1316,11 +1493,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1330,10 +1507,12 @@ function go(v){
   if (v === "learn") renderLib();
   if (v === "presence") renderPresence();
   if (v === "influence") renderInfluence();
+  if (v === "fix") renderFix();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-fixgo]"); if (b) openFix(fxState().cur || b.dataset.fixgo); });
 
 /* ---------- home ---------- */
 function renderHome(){
