@@ -240,6 +240,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-go="influence" style="grid-column:1/-1"><span class="ico v">🤝</span><b>Influence and your value</b><small>Get buy-in, fix common mistakes, show your value, handle high stakes</small></button>
     <button class="tile" data-go="presence" style="grid-column:1/-1"><span class="ico t">🧍</span><b>Body language, voice and tone</b><small>Self-check, do and avoid, video check, 7-day plan</small></button>
     <button class="tile" data-go="learn" style="grid-column:1/-1"><span class="ico o">▶️</span><b>Video library</b><small>Leader voice, confidence, pressure, body language, articulating your thoughts</small></button>
     <button class="tile" data-go="calm"><span class="ico t">🌬</span><b>Calm in 90 s</b><small>Breathing routine before you speak</small></button>
@@ -503,6 +504,52 @@ details.set > summary::-webkit-details-marker{display:none}
     <h2><span class="ico b">📈</span>Your voice check</h2>
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
+  </div>
+</section>
+
+<!-- INFLUENCE AND VALUE -->
+<section class="view" id="v-influence">
+  <div class="nk-hero">
+    <h2>Influence and your value</h2>
+    <p>Good work doesn't speak for itself. This screen helps you win support for ideas, avoid the mistakes that cost credibility, and say clearly what you're worth.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🤝</span>Get buy-in in four steps</h2>
+    <p class="muted small">Use it before any ask: budget, headcount, a new process, a decision.</p>
+    <div id="in-steps"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">🎯</span>Plan your next ask</h2>
+    <p class="muted small">Fill this in before the meeting. Saved on this phone only.</p>
+    <div id="in-plan"></div>
+    <div id="in-plan-out" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🧲</span>Influence without pushing</h2>
+    <ul class="list" id="in-moves"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">🛠</span>Common mistakes and the fix</h2>
+    <div id="in-mistakes"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">⭐</span>Say your value</h2>
+    <p class="muted small">Build three short value stories from your real work. Use your own numbers only; leave a blank if you don't know one yet and ask your finance or ops partner.</p>
+    <div id="in-value"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">📈</span>Promotion and pay conversations</h2>
+    <div id="in-promo"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🫀</span>High stakes and self-doubt</h2>
+    <div id="in-stakes"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎲</span>Practice round</h2>
+    <p class="muted small">Pick a situation, then say your answer out loud in 60 seconds using the four steps.</p>
+    <div class="prompt" id="in-q"></div>
+    <button class="primary big" id="in-next">New situation</button>
   </div>
 </section>
 
@@ -860,6 +907,86 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- influence and value ---------- */
+const IN_STEPS = [
+  ["1. Listen first","Find out what the other person is measured on and worried about this quarter. Ask before you pitch.","\"What's top of your list right now?\""],
+  ["2. Link to their goal","Frame your idea as help with their goal, not yours. Same idea, their words.","\"This cuts the escalations your sales team keeps raising.\""],
+  ["3. Lower the risk","Name the biggest worry before they do, and how you'll handle it. Offer a small trial.","\"If it doesn't work in six weeks, we stop. Cost is limited to the pilot.\""],
+  ["4. Land a clear ask","End with one specific decision, owner and date. Then stop talking.","\"Can I have your OK to start the pilot on Monday?\""]
+];
+const IN_PLAN = [["who","Who decides?","Name and role"],["goal","What do they care about most?","Their goal or worry"],["idea","My idea in one sentence",""],["link","How it helps their goal",""],["risk","Their likely worry, and my answer",""],["ask","My exact ask (decision, owner, date)",""]];
+const IN_MOVES = [
+  "Talk to key people one to one before the big meeting. No one likes surprises in a group.",
+  "Bring two options and a recommendation. People accept a choice more easily than a single demand.",
+  "Use their earlier words: \"You said last month that…\" It shows you listened.",
+  "Ask a question instead of making a claim: \"What would it take for this to be a yes?\"",
+  "Give credit away freely. Allies come back.",
+  "Use one real customer story next to the number. Stories move people, numbers convince them.",
+  "If you meet resistance, get curious, not louder: \"Help me understand what worries you.\"",
+  "Agree on the small things first. Several small yeses make the big one easier."
+];
+const IN_MISTAKES = [
+  ["Burying the point","Long background first, conclusion last. People stop listening.","Headline first in one sentence, then two reasons."],
+  ["Too much detail for the audience","Execs get the operational story they didn't ask for.","Answer at their level: impact, cost, risk, decision. Offer detail only if asked."],
+  ["Over-apologising and hedging","\"Sorry, I might be wrong, but…\" weakens a good point.","State it plainly. Add \"open to other views\" at the end if needed."],
+  ["Staying silent until perfect","The meeting moves on and others take the credit.","Speak once in the first five minutes, even with a question."],
+  ["Reacting when challenged","Defending fast or getting tense.","Pause, thank them, restate their concern, then answer."],
+  ["Talking about effort, not results","\"We worked really hard on…\"","Say what changed: for customers, cost, revenue or risk."],
+  ["No clear next step","Good discussion, nothing decided.","Close with: decision, owner, date."],
+  ["Talking too long","Losing the room after the first minute.","Aim for 60 seconds, then ask a question back."]
+];
+const IN_VAL = [["prob","Problem or situation"],["act","What I did (my part, not the team's)"],["res","Result, with my real numbers"],["so","So what for the business (customers, cost, revenue, risk)"]];
+const IN_PROMO = [
+  ["Prepare","List your value stories, the scope you already handle beyond your role, and what the next level expects. Check your company's job levels if they exist.","Gather market pay data from reliable sources and your company's bands, not guesses."],
+  ["Open the conversation","Ask for a dedicated meeting, not a corridor chat.","\"I'd like 30 minutes to talk about my growth to the next level. When works?\""],
+  ["Make the case","Lead with impact, then readiness, then the ask. Keep it about the business, not about others' pay.","\"Over the year I've done X, Y and Z. I'm already operating at the next level in these ways. I'd like to discuss a move to that role.\""],
+  ["Handle a 'not yet'","Don't argue. Ask for the gap in specifics, and a date.","\"What exactly would you need to see, and can we review it in three months?\""],
+  ["On pay","Let them name a number first where you can. If asked, give a researched range and the reason. Pause after you say it.","Consider the whole package: role, scope, title, bonus, learning budget, flexibility."],
+  ["Follow up","Send a short email the same day with what was agreed and the next date.","Then deliver visibly against the gaps."]
+];
+const IN_STAKES = [
+  ["Before","Write your first two sentences and your ask. Do the 90-second calm routine. Picture the first minute going well."],
+  ["In the first minute","Slow down, feet flat, one breath before you start. Say your headline. Nerves fade after the first minute: your job is only to start well."],
+  ["If your mind goes blank","Pause and say \"Let me come back to the main point.\" Repeat your headline. It buys time and sounds in control."],
+  ["When the doubt voice says 'they know more than me'","Reply: \"They know their area. I know support and our customers. That's why I'm in the room.\""],
+  ["When it says 'what if I'm wrong'","Reply: \"I can share my view and still learn. Being clear is not the same as being certain.\""],
+  ["After","Write down one thing that went well and one to adjust. Never replay only the mistakes."]
+];
+const IN_Q = [
+  "Ask your boss for budget to pilot an AI triage tool.",
+  "Convince the head of product to fix the top bug driving support tickets.",
+  "Ask sales leadership to involve support earlier in large deals.",
+  "Persuade your CFO that cutting support headcount now would risk renewals.",
+  "Ask for one extra headcount for your night shift.",
+  "Win a peer director over to a shared on-call process.",
+  "Ask your manager what you need to show to be ready for VP.",
+  "Present your team's biggest win of the quarter to the CEO in 60 seconds.",
+  "Push back on an unrealistic deadline from an executive, calmly.",
+  "Ask a regional lead to adopt a new global process they dislike."
+];
+function inState(){ S.inf ||= {}; S.inf.plan ||= {}; S.inf.val ||= [{},{},{}]; return S.inf; }
+function inPlanOut(){ const P = inState().plan; const f = k => (P[k]||"").trim(); if (!f("idea") && !f("ask")) return `<p class="muted small">Fill in your idea and ask to see your 30-second script.</p>`;
+  return `<div class="prompt" style="font-size:16px">Your script</div><p class="small">${esc([f("link")&&`I know ${f("goal")||"your priorities"} matter most right now.`, f("idea"), f("link")&&`It helps because ${f("link")}.`, f("risk")&&`On the risk: ${f("risk")}.`, f("ask")].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+".").join(" "))}</p>`; }
+function renderInfluence(){
+  const I = inState();
+  $("#in-steps").innerHTML = IN_STEPS.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(x[2])}</p></details>`).join("");
+  $("#in-plan").innerHTML = IN_PLAN.map(([k,l,ph]) => `<label class="small" style="display:block;margin:8px 0 4px"><b>${esc(l)}</b></label><input type="text" data-inp="${k}" value="${esc(I.plan[k]||"")}" placeholder="${esc(ph)}">`).join("");
+  $("#in-plan-out").innerHTML = inPlanOut();
+  $("#in-moves").innerHTML = IN_MOVES.map(t => `<li class="small">${esc(t)}</li>`).join("");
+  $("#in-mistakes").innerHTML = IN_MISTAKES.map(m => `<details><summary>${esc(m[0])}</summary><p class="small muted" style="margin:4px 0">${esc(m[1])}</p><p class="small" style="margin:0 0 4px"><b>Fix:</b> ${esc(m[2])}</p></details>`).join("");
+  $("#in-value").innerHTML = I.val.map((v,i) => `<details ${i===0?"open":""}><summary>Value story ${i+1}${v.res?": "+esc(v.res.slice(0,40)):""}</summary>${IN_VAL.map(([k,l]) => `<label class="small" style="display:block;margin:8px 0 4px">${esc(l)}</label><textarea data-inv="${i}" data-k="${k}">${esc(v[k]||"")}</textarea>`).join("")}<p class="small muted" style="margin:8px 0 0">Say it as: "When [problem], I [what I did]. As a result, [result], which means [so what]."</p></details>`).join("");
+  $("#in-promo").innerHTML = IN_PROMO.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(x[2])}</p></details>`).join("");
+  $("#in-stakes").innerHTML = IN_STAKES.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p></details>`).join("") + `<p class="muted small" style="margin:8px 0 0">For the breathing routine, open <a href="#calm" data-go="calm">Calm in 90 s</a>.</p>`;
+  if (!$("#in-q").textContent) $("#in-q").textContent = IN_Q[Math.floor(Math.random()*IN_Q.length)];
+}
+$("#v-influence").addEventListener("input", e => {
+  const I = inState(), t = e.target;
+  if (t.dataset.inp){ I.plan[t.dataset.inp] = t.value; save(); $("#in-plan-out").innerHTML = inPlanOut(); }
+  else if (t.dataset.inv !== undefined){ I.val[+t.dataset.inv][t.dataset.k] = t.value; save(); }
+});
+$("#v-influence").addEventListener("click", e => {
+  if (e.target.id === "in-next"){ let q; do q = IN_Q[Math.floor(Math.random()*IN_Q.length)]; while (q === $("#in-q").textContent); $("#in-q").textContent = q; const I = inState(); I.reps = (I.reps||0)+1; save(); if (I.reps % 3 === 0){ award(5, "influence"); flashReward(); } }
+});
 /* ---------- presence: body, voice, tone ---------- */
 const PR_AREAS = [["posture","Posture and stillness"],["hands","Hands and gestures"],["eyes","Eye contact"],["pace","Pace and pauses"],["voice","Voice strength and pitch"],["tone","Tone (calm, warm, firm)"]];
 const PR_BODY = [
@@ -1155,11 +1282,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1168,6 +1295,7 @@ function go(v){
   if (v === "style") renderStyle();
   if (v === "learn") renderLib();
   if (v === "presence") renderPresence();
+  if (v === "influence") renderInfluence();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
