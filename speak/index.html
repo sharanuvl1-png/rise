@@ -87,6 +87,7 @@ textarea{min-height:70px}
 .list li:first-child{border-top:0}
 .chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
 .chk:first-child{border-top:0}
+.chk.pain{border:1px solid var(--line);border-radius:14px;padding:14px;margin:8px 0;font-weight:600}
 .chk input{width:22px;height:22px;margin-top:1px;flex:0 0 22px}
 .out{background:var(--soft);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:15px}
 .rec{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d33;margin-right:6px;animation:blink 1s infinite}
@@ -515,7 +516,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
   <div class="card">
     <h2><span class="ico o">🧭</span>Which of these sounds like you?</h2>
-    <p class="muted small">Tap the one that hurts most and start there.</p>
+    <p class="muted small">Tick every one that's true. Your plan appears below.</p>
     <div id="in-map"></div>
   </div>
   <div class="card">
@@ -974,12 +975,12 @@ const IN_Q = [
   "Ask a regional lead to adopt a new global process they dislike."
 ];
 const IN_MAP = [
-  ["I have good ideas, but no one listens in meetings","Use the four buy-in steps and plan your ask below. Pre-wire key people before the meeting.","in-steps"],
-  ["I freeze or fumble when it's my turn","Read High stakes below, then do Hot seat reps every day.","drill"],
-  ["Others get ahead because they sound confident","Open Body language, voice and tone, and fix the weak words.","presence"],
-  ["My team doesn't fully respect my calls","See Earn your team's respect below, and the Lead tab.","in-team"],
-  ["I dread appraisals or salary talks","Build your value stories, then follow Promotion and pay.","in-value"],
-  ["I'm strong technically but lack executive presence","Lead with the business so-what. Practise in Speak like Nikhil and the Intro screen in VP Path.","style"]
+  ["You have good ideas, but no one listens in meetings","Use the four buy-in steps and plan your ask below. Pre-wire key people before the meeting.","in-steps"],
+  ["You freeze or fumble when it's your turn to speak","Read High stakes below, then do Hot seat reps every day.","drill"],
+  ["You watch others get ahead because they \"sound confident\"","Open Body language, voice and tone, and fix the weak words.","presence"],
+  ["You struggle to get your team's respect","See Earn your team's respect below, and the Lead tab.","in-team"],
+  ["You dread appraisals or salary talks","Build your value stories, then follow Promotion and pay.","in-value"],
+  ["You\'re strong on the work, but lack \"executive presence\"","Lead with the business so-what. Practise in Speak like Nikhil and the Intro screen in VP Path.","style"]
 ];
 const IN_TEAM = [
   "Be consistent: same standards for everyone, every week. Respect follows predictability.",
@@ -995,7 +996,10 @@ function inPlanOut(){ const P = inState().plan; const f = k => (P[k]||"").trim()
   return `<div class="prompt" style="font-size:16px">Your script</div><p class="small">${esc([f("link")&&`I know ${f("goal")||"your priorities"} matter most right now.`, f("idea"), f("link")&&`It helps because ${f("link")}.`, f("risk")&&`On the risk: ${f("risk")}.`, f("ask")].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+".").join(" "))}</p>`; }
 function renderInfluence(){
   const I = inState();
-  $("#in-map").innerHTML = IN_MAP.map((m,i) => `<details><summary>${esc(m[0])}</summary><p class="small" style="margin:4px 0">${esc(m[1])}</p><button class="ghost" data-inmap="${i}" style="margin:0 0 6px">Take me there</button></details>`).join("");
+  I.pains ||= {};
+  const tk = IN_MAP.map((m,i)=>i).filter(i => I.pains[i]);
+  $("#in-map").innerHTML = IN_MAP.map((m,i) => `<label class="chk pain"><input type="checkbox" data-pain="${i}" ${I.pains[i]?"checked":""}><span>${esc(m[0])}</span></label>`).join("")
+    + (tk.length ? `<div class="prompt" style="font-size:16px;margin-top:12px">Your plan</div>` + tk.map(i => `<div class="small" style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(IN_MAP[i][0])}</b><br>${esc(IN_MAP[i][1])}<br><button class="ghost" data-inmap="${i}" style="margin-top:6px">Take me there</button></div>`).join("") : `<p class="muted small" style="margin:8px 0 0">You're not alone. Each of these is a skill you can practise here.</p>`);
   $("#in-team").innerHTML = IN_TEAM.map(t => `<li class="small">${esc(t)}</li>`).join("") + `<li class="small muted">For deeper practice, open the Lead tab.</li>`;
   $("#in-steps").innerHTML = IN_STEPS.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(x[2])}</p></details>`).join("");
   $("#in-plan").innerHTML = IN_PLAN.map(([k,l,ph]) => `<label class="small" style="display:block;margin:8px 0 4px"><b>${esc(l)}</b></label><input type="text" data-inp="${k}" value="${esc(I.plan[k]||"")}" placeholder="${esc(ph)}">`).join("");
@@ -1007,6 +1011,7 @@ function renderInfluence(){
   $("#in-stakes").innerHTML = IN_STAKES.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p></details>`).join("") + `<p class="muted small" style="margin:8px 0 0">For the breathing routine, open <a href="#calm" data-go="calm">Calm in 90 s</a>.</p>`;
   if (!$("#in-q").textContent) $("#in-q").textContent = IN_Q[Math.floor(Math.random()*IN_Q.length)];
 }
+$("#v-influence").addEventListener("change", e => { const i = e.target.dataset.pain; if (i === undefined) return; const I = inState(); I.pains ||= {}; I.pains[i] = e.target.checked; save(); renderInfluence(); });
 $("#v-influence").addEventListener("input", e => {
   const I = inState(), t = e.target;
   if (t.dataset.inp){ I.plan[t.dataset.inp] = t.value; save(); $("#in-plan-out").innerHTML = inPlanOut(); }
