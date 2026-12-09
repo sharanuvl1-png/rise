@@ -514,6 +514,11 @@ details.set > summary::-webkit-details-marker{display:none}
     <p>Good work doesn't speak for itself. This screen helps you win support for ideas, avoid the mistakes that cost credibility, and say clearly what you're worth.</p>
   </div>
   <div class="card">
+    <h2><span class="ico o">🧭</span>Which of these sounds like you?</h2>
+    <p class="muted small">Tap the one that hurts most and start there.</p>
+    <div id="in-map"></div>
+  </div>
+  <div class="card">
     <h2><span class="ico v">🤝</span>Get buy-in in four steps</h2>
     <p class="muted small">Use it before any ask: budget, headcount, a new process, a decision.</p>
     <div id="in-steps"></div>
@@ -540,6 +545,10 @@ details.set > summary::-webkit-details-marker{display:none}
   <div class="card">
     <h2><span class="ico o">📈</span>Promotion and pay conversations</h2>
     <div id="in-promo"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">🧑‍🤝‍🧑</span>Earn your team's respect</h2>
+    <ul class="list" id="in-team"></ul>
   </div>
   <div class="card">
     <h2><span class="ico t">🫀</span>High stakes and self-doubt</h2>
@@ -964,11 +973,30 @@ const IN_Q = [
   "Push back on an unrealistic deadline from an executive, calmly.",
   "Ask a regional lead to adopt a new global process they dislike."
 ];
+const IN_MAP = [
+  ["I have good ideas, but no one listens in meetings","Use the four buy-in steps and plan your ask below. Pre-wire key people before the meeting.","in-steps"],
+  ["I freeze or fumble when it's my turn","Read High stakes below, then do Hot seat reps every day.","drill"],
+  ["Others get ahead because they sound confident","Open Body language, voice and tone, and fix the weak words.","presence"],
+  ["My team doesn't fully respect my calls","See Earn your team's respect below, and the Lead tab.","in-team"],
+  ["I dread appraisals or salary talks","Build your value stories, then follow Promotion and pay.","in-value"],
+  ["I'm strong technically but lack executive presence","Lead with the business so-what. Practise in Speak like Nikhil and the Intro screen in VP Path.","style"]
+];
+const IN_TEAM = [
+  "Be consistent: same standards for everyone, every week. Respect follows predictability.",
+  "Explain the why behind decisions, even the unpopular ones, in two sentences.",
+  "Decide, then own it. If it goes wrong, say \"that was my call\" before anyone else is blamed.",
+  "Protect the team from noise and credit them in public, by name.",
+  "Give direct feedback early and privately. Silence then surprise destroys trust.",
+  "Ask for their view before you decide on things that affect their work, and show you used it.",
+  "Do what you said, by when you said. Track your own promises like tickets."
+];
 function inState(){ S.inf ||= {}; S.inf.plan ||= {}; S.inf.val ||= [{},{},{}]; return S.inf; }
 function inPlanOut(){ const P = inState().plan; const f = k => (P[k]||"").trim(); if (!f("idea") && !f("ask")) return `<p class="muted small">Fill in your idea and ask to see your 30-second script.</p>`;
   return `<div class="prompt" style="font-size:16px">Your script</div><p class="small">${esc([f("link")&&`I know ${f("goal")||"your priorities"} matter most right now.`, f("idea"), f("link")&&`It helps because ${f("link")}.`, f("risk")&&`On the risk: ${f("risk")}.`, f("ask")].filter(Boolean).map(x=>/[.?!]$/.test(x)?x:x+".").join(" "))}</p>`; }
 function renderInfluence(){
   const I = inState();
+  $("#in-map").innerHTML = IN_MAP.map((m,i) => `<details><summary>${esc(m[0])}</summary><p class="small" style="margin:4px 0">${esc(m[1])}</p><button class="ghost" data-inmap="${i}" style="margin:0 0 6px">Take me there</button></details>`).join("");
+  $("#in-team").innerHTML = IN_TEAM.map(t => `<li class="small">${esc(t)}</li>`).join("") + `<li class="small muted">For deeper practice, open the Lead tab.</li>`;
   $("#in-steps").innerHTML = IN_STEPS.map(x => `<details><summary>${esc(x[0])}</summary><p class="small" style="margin:4px 0">${esc(x[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(x[2])}</p></details>`).join("");
   $("#in-plan").innerHTML = IN_PLAN.map(([k,l,ph]) => `<label class="small" style="display:block;margin:8px 0 4px"><b>${esc(l)}</b></label><input type="text" data-inp="${k}" value="${esc(I.plan[k]||"")}" placeholder="${esc(ph)}">`).join("");
   $("#in-plan-out").innerHTML = inPlanOut();
@@ -985,6 +1013,7 @@ $("#v-influence").addEventListener("input", e => {
   else if (t.dataset.inv !== undefined){ I.val[+t.dataset.inv][t.dataset.k] = t.value; save(); }
 });
 $("#v-influence").addEventListener("click", e => {
+  const m = e.target.closest("[data-inmap]"); if (m){ const t = IN_MAP[+m.dataset.inmap][2]; if (TITLES[t]) go(t); else { const el = $("#"+t); el.closest(".card").scrollIntoView({behavior:"smooth"}); const d = el.querySelector("details"); if (d) d.open = true; } return; }
   if (e.target.id === "in-next"){ let q; do q = IN_Q[Math.floor(Math.random()*IN_Q.length)]; while (q === $("#in-q").textContent); $("#in-q").textContent = q; const I = inState(); I.reps = (I.reps||0)+1; save(); if (I.reps % 3 === 0){ award(5, "influence"); flashReward(); } }
 });
 /* ---------- presence: body, voice, tone ---------- */

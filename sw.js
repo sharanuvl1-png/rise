@@ -1,5 +1,5 @@
 // Rise offline support: network first, cached copy when offline.
-const CACHE = "rise-v12";
+const CACHE = "rise-v13";
 const SHELL = ["./", "index.html", "lead/", "lead/index.html", "lead/content.js", "speak/", "speak/index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
