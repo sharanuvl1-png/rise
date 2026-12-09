@@ -240,6 +240,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-go="presence" style="grid-column:1/-1"><span class="ico t">🧍</span><b>Body language, voice and tone</b><small>Self-check, do and avoid, video check, 7-day plan</small></button>
     <button class="tile" data-go="learn" style="grid-column:1/-1"><span class="ico o">▶️</span><b>Video library</b><small>Leader voice, confidence, pressure, body language, articulating your thoughts</small></button>
     <button class="tile" data-go="calm"><span class="ico t">🌬</span><b>Calm in 90 s</b><small>Breathing routine before you speak</small></button>
     <button class="tile" data-go="warm"><span class="ico o">🚀</span><b>Meeting warm-up</b><small>Plan and rehearse your first 30 s</small></button>
@@ -502,6 +503,54 @@ details.set > summary::-webkit-details-marker{display:none}
     <h2><span class="ico b">📈</span>Your voice check</h2>
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
+  </div>
+</section>
+
+<!-- PRESENCE: BODY, VOICE, TONE -->
+<section class="view" id="v-presence">
+  <div class="nk-hero">
+    <h2>Body, voice and tone</h2>
+    <p>People judge confidence from how you look and sound before they weigh your words. These are small habits you can practise in five minutes a day.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">🪞</span>Quick self-check</h2>
+    <p class="muted small">Rate yourself honestly, 1 = needs work, 5 = strong. Your two lowest become this week's focus.</p>
+    <div id="pr-self"></div>
+    <div id="pr-focus" style="margin-top:8px"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🧍</span>Body language</h2>
+    <div id="pr-body"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">🗣</span>Voice</h2>
+    <div id="pr-voice"></div>
+    <p class="muted small" style="margin:8px 0 0">For a daily warm-up, open <a href="#style" data-go="style">Speak like Nikhil</a> and use the 2-minute voice warm-up.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎚</span>Tone</h2>
+    <div id="pr-tone"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">✍️</span>Swap weak words for steady ones</h2>
+    <p class="muted small">Hedges make a calm voice sound unsure. Try the right-hand version.</p>
+    <ul class="list" id="pr-swaps"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">🎥</span>60-second video check</h2>
+    <p class="muted small">Prop your phone up, record yourself answering one question for 60 seconds (try "What is your team's biggest priority this quarter?"). Watch it once with the sound off, then once with your eyes closed. Tick what you saw.</p>
+    <div id="pr-check"></div>
+    <button class="primary big" id="pr-check-save" style="margin-top:8px">Save this check</button>
+    <p class="muted small" id="pr-check-hist" style="margin:8px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">📅</span>7-day practice plan</h2>
+    <p class="muted small">One focus a day, about five minutes. Tick it when done.</p>
+    <div id="pr-plan"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">▶️</span>Watch</h2>
+    <div class="vids" data-sec="presence"></div>
   </div>
 </section>
 
@@ -802,7 +851,7 @@ const LIB = [
   ["🧍", "Body language", ["cuddy","pease","sBody"]],
   ["🎧", "Nikhil Kamath's style", ["nikhil","wtf"]]
 ];
-const VSEC = { style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
+const VSEC = { presence:["cuddy","pease","treasure","sBody","sVoice"], style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
 const vidHTML = k => { const v = VIDEOS[k]; const w = S.watched && S.watched[k]; return `<a class="vid" data-vk="${k}" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl" ${w?'style="background:var(--good)"':""}>${w?"✓":"▶"}</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
 function renderLib(){
   const n = Object.keys(S.watched).length, tot = LIB.reduce((a,t) => a + t[2].length, 0);
@@ -811,6 +860,67 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- presence: body, voice, tone ---------- */
+const PR_AREAS = [["posture","Posture and stillness"],["hands","Hands and gestures"],["eyes","Eye contact"],["pace","Pace and pauses"],["voice","Voice strength and pitch"],["tone","Tone (calm, warm, firm)"]];
+const PR_BODY = [
+  ["Posture and stillness","posture",["Sit or stand tall with both feet flat. Shoulders back and down, not hunched.","Keep still while you make your point. Stillness reads as calm.","Before you speak, take one slow breath and drop your shoulders."],["Rocking, swivelling the chair, tapping a pen, touching your face or hair.","Leaning far back (looks detached) or folding over the table (looks tense)."],"Today: in every meeting, check your feet and shoulders once before you speak."],
+  ["Hands and gestures","hands",["Keep hands visible, resting on the table or loosely at waist height.","Use open palms when you explain or invite input.","Let gestures match your words: one finger for one point, hands apart for 'big'."],["Crossed arms, hands in pockets, hands hidden under the table.","Fast, repeated chopping gestures. Slow them down."],"Today: say your next answer with your hands resting still, then add one gesture on the key point."],
+  ["Eye contact","eyes",["Hold eye contact for one full sentence, then move to the next person.","In a group, include the quiet people and the decision maker, not only the friendly face.","When thinking, look down briefly, then come back. Don't look at the ceiling."],["Looking at your notes or slides while you deliver the key line.","Staring at one person the whole time."],"Today: finish one sentence while looking at one person, then switch."],
+  ["Face","face",["Relax your jaw and forehead. A slight, natural smile at the start sets a warm tone.","Nod slowly when others speak to show you're listening.","Match your face to the message: serious news, steady face."],["Frowning while concentrating (people read it as disagreement).","Smiling through bad news, which can look nervous."],"Today: before your first meeting, relax your jaw and forehead for three breaths."],
+  ["On video calls","video",["Put the camera at eye level and sit about an arm's length away.","Look at the camera, not the faces, when you say your key line.","Light in front of you, not behind. Head and shoulders in frame."],["Looking down at a laptop camera from below.","Reading another window while you speak (eyes move side to side)."],"Today: raise your laptop or phone so the camera is at eye level."],
+  ["Entering and opening","open",["Arrive, settle, and look up before the meeting starts.","Speak once in the first five minutes, even a short question. It settles the nerves.","Pause one second before your first word."],["Starting to talk while you're still sitting down or opening your laptop.","Apologising before you start ('Sorry, just quickly...')."],"Today: say one thing in the first five minutes of a meeting."]
+];
+const PR_VOICE = [
+  ["Pace","pace",["Slow down by about a third when you're nervous. Nerves make everyone speed up.","Slow down most on numbers, names and your headline."],["Rushing the last sentence to 'get it over with'."],"Today: read one paragraph aloud at your normal speed, then again much slower. The slow one usually sounds more confident."],
+  ["Pauses","pause",["Pause after your headline. Let it land before the detail.","Replace 'um', 'so', 'basically' with silence. A pause sounds like thinking; a filler sounds like nerves."],["Filling every gap. Silence of one or two seconds feels long to you, not to them."],"Today: count one silent beat after every full stop in one answer."],
+  ["Pitch and endings","pitch",["End statements on a down note. It sounds certain.","Vary your pitch on the important word so it stands out."],["Rising at the end of a statement (it sounds like a question).","One flat pitch the whole time."],"Today: say 'We should fix this first.' Once rising, once falling. Keep the falling one."],
+  ["Volume and projection","volume",["Speak to the person farthest from you, not the one next to you.","Keep volume up to the end of the sentence; don't trail off."],["Dropping volume on the key word or the last few words."],"Today: in one meeting, aim your voice at the far end of the table or at the camera."],
+  ["Breath support","breath",["Breathe low into your belly before you speak. It steadies a shaky voice.","Take a breath at each full stop, not mid-sentence."],["Shallow chest breathing, which makes the voice thin and fast."],"Today: hand on belly, breathe in for 4, out for 6, three times before you talk."],
+  ["Clear words","clarity",["Open your mouth a bit more than feels natural and finish the ends of words.","Short sentences are easier to say clearly."],["Mumbling into your chest or your notes."],"Today: say a tongue twister slowly three times, then speak."]
+];
+const PR_TONE = [
+  ["Calm authority","Slow pace, falling endings, short sentences, no apology. Say what you think, then the reason.","\"My view is we fix onboarding first. It drives most of the repeat contacts.\""],
+  ["Warm but firm","Acknowledge the person, then hold your position. Warm words, steady voice.","\"I hear the concern. I still think we should go ahead, and here's how we'll manage the risk.\""],
+  ["Disagreeing without heat","Lower your volume slightly, slow down, ask before you push.","\"Can I offer a different view? I see it a bit differently.\""],
+  ["With executives","Headline first, business impact, then stop. Confident, not chatty.","\"Short answer: yes, we can. It needs one extra hire and we'd see it in the next quarter.\" (illustrative)"],
+  ["With your team","Warmer, more pauses, more questions. Let them finish.","\"What would make this easier for you?\""],
+  ["With customers","Calm, patient, owning the next step. Never rushed.","\"I understand. Here's what I'll do today, and when you'll hear back.\""]
+];
+const PR_SWAPS = [["I just wanted to say…","My point is…"],["I think maybe we could…","I recommend we…"],["Sorry, this might be a stupid question…","Quick question:"],["Does that make sense?","What questions do you have?"],["I'm not sure, but…","Here's what I know so far."],["Kind of / sort of","(drop it)"],["To be honest…","(drop it, you're always honest)"]];
+const PR_CHECK = [["still","I stayed still (no rocking, fidgeting)"],["hands","Hands visible and calm"],["eyes","Looked at the camera for the key line"],["pause","I paused instead of saying 'um'"],["down","My statements ended on a down note"],["pace","Pace felt slow enough to follow"],["loud","Volume held to the end of sentences"],["head","I started with my headline"]];
+const PR_PLAN = [["Posture","Feet flat, shoulders down, still while speaking. Check it in every meeting today."],["Pauses","One silent beat after every full stop. Drop one filler word."],["Eye contact","One sentence, one person. Include the quiet person."],["Pitch","Falling endings on every statement. Practise 'We should fix this first.'"],["Hands","Hands visible, one slow gesture on the key point."],["Breath and volume","Belly breath before speaking; aim your voice at the far end."],["Video check","Record 60 seconds and do the video check above."]];
+
+function prState(){ S.pres ||= {}; S.pres.self ||= {}; S.pres.plan ||= {}; S.pres.checks ||= []; return S.pres; }
+const prItem = (t, dos, donts, today) => `<details><summary>${esc(t)}</summary><p class="small" style="margin:4px 0"><b>Do</b></p><ul style="margin:0;padding-left:20px" class="small">${dos.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="small" style="margin:6px 0 0"><b>Avoid</b></p><ul style="margin:0;padding-left:20px" class="small">${donts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="small" style="margin:6px 0 4px;color:var(--accent)"><b>${esc(today)}</b></p></details>`;
+function renderPresence(){
+  const P = prState();
+  $("#pr-self").innerHTML = PR_AREAS.map(([k,t]) => `<div style="margin:6px 0"><div class="small"><b>${esc(t)}</b></div><div class="rate" data-pa="${k}">${[1,2,3,4,5].map(n=>`<button data-pn="${n}" class="${P.self[k]===n?"on":""}">${n}</button>`).join("")}</div></div>`).join("");
+  const rated = PR_AREAS.filter(([k]) => P.self[k]);
+  if (rated.length === PR_AREAS.length){
+    const low = rated.slice().sort((a,b) => P.self[a[0]] - P.self[b[0]]).slice(0,2);
+    $("#pr-focus").innerHTML = `<div class="prompt" style="font-size:16px">This week's focus: ${low.map(x=>esc(x[1])).join(" and ")}</div><p class="muted small">Open those sections below and try the "Today" line.</p>`;
+  } else $("#pr-focus").innerHTML = `<p class="muted small">${rated.length} of ${PR_AREAS.length} rated.</p>`;
+  $("#pr-body").innerHTML = PR_BODY.map(b => prItem(b[0], b[2], b[3], b[4])).join("");
+  $("#pr-voice").innerHTML = PR_VOICE.map(b => prItem(b[0], b[2], b[3], b[4])).join("");
+  $("#pr-tone").innerHTML = PR_TONE.map(t => `<details><summary>${esc(t[0])}</summary><p class="small" style="margin:4px 0">${esc(t[1])}</p><p class="small muted" style="margin:0 0 4px">${esc(t[2])}</p></details>`).join("");
+  $("#pr-swaps").innerHTML = PR_SWAPS.map(s => `<li class="small"><s class="muted">${esc(s[0])}</s> → <b>${esc(s[1])}</b></li>`).join("");
+  $("#pr-check").innerHTML = PR_CHECK.map(([k,t]) => `<label class="chk"><input type="checkbox" data-prc="${k}"><span>${esc(t)}</span></label>`).join("");
+  const last = P.checks[P.checks.length-1];
+  $("#pr-check-hist").textContent = P.checks.length ? `${P.checks.length} check${P.checks.length>1?"s":""} saved. Last: ${last.n} of ${PR_CHECK.length} on ${new Date(last.t).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}.` : "No checks saved yet.";
+  const done = PR_PLAN.filter((_,i) => P.plan[i]).length;
+  $("#pr-plan").innerHTML = PR_PLAN.map((d,i) => `<label class="chk"><input type="checkbox" data-prp="${i}" ${P.plan[i]?"checked":""}><span><b>Day ${i+1}: ${esc(d[0])}</b><br><small class="muted">${esc(d[1])}</small></span></label>`).join("")
+    + `<p class="muted small" style="margin:8px 0 0">${done} of ${PR_PLAN.length} done.${done===PR_PLAN.length?' <button class="ghost" id="pr-reset">Start again</button>':""}</p>`;
+}
+$("#v-presence").addEventListener("click", e => {
+  const b = e.target.closest("[data-pn]"); if (b){ const P = prState(); P.self[b.parentNode.dataset.pa] = +b.dataset.pn; P.selfT = Date.now(); save(); renderPresence(); return; }
+  if (e.target.id === "pr-reset"){ prState().plan = {}; save(); renderPresence(); return; }
+  if (e.target.id === "pr-check-save"){ const n = $$("#pr-check input:checked").length; prState().checks.push({ t: Date.now(), n }); save(); award(5, "video check"); if (!flashReward()) toast(`Saved: ${n} of ${PR_CHECK.length}. Do another next week.`); renderPresence(); }
+});
+$("#v-presence").addEventListener("change", e => {
+  const i = e.target.dataset.prp; if (i === undefined) return;
+  const P = prState(); P.plan[i] = e.target.checked; if (e.target.checked && !P.plan["x"+i]){ P.plan["x"+i] = 1; award(5, "presence"); if (!flashReward()) toast("Done. Small habits add up."); }
+  save(); renderPresence();
+});
 const NK_WEEK_VID = [["treasure","fillers"],["concise","abrahams"],["sinek"],["stress","impromptu"]];
 const NK_DRILL_VID = { oneline:"concise", squeeze:"vicky", explain:"huang", pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
 const CRISP = [
@@ -1045,11 +1155,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1057,6 +1167,7 @@ function go(v){
   if (v === "drill" && !go.keepRun) showDrill("setup");
   if (v === "style") renderStyle();
   if (v === "learn") renderLib();
+  if (v === "presence") renderPresence();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
