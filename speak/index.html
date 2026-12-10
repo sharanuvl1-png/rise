@@ -242,6 +242,7 @@ details.set > summary::-webkit-details-marker{display:none}
 
   <div class="tiles">
     <button class="tile" data-go="c30" style="grid-column:1/-1;border:2px solid var(--accent)"><span class="ico o">🗓</span><b>Confident speaker in 30 days</b><small>Nerves, being put on the spot, speaking clearly. Start here.</small></button>
+    <button class="tile" data-go="roots" style="grid-column:1/-1"><span class="ico t">🌱</span><b>Where confidence comes from</b><small>Six areas: skill, physical, mental, social, values, financial. Rate and act.</small></button>
     <button class="tile" data-fixgo="heard" style="grid-column:1/-1"><span class="ico o">🎮</span><b>Fix it: 6 common problems</b><small>Not heard, freezing, sounding confident, team respect, appraisals, executive presence</small></button>
     <button class="tile" data-go="influence" style="grid-column:1/-1"><span class="ico v">🤝</span><b>Influence and your value</b><small>Get buy-in, fix common mistakes, show your value, handle high stakes</small></button>
     <button class="tile" data-go="presence" style="grid-column:1/-1"><span class="ico t">🧍</span><b>Body language, voice and tone</b><small>Self-check, do and avoid, video check, 7-day plan</small></button>
@@ -507,6 +508,40 @@ details.set > summary::-webkit-details-marker{display:none}
     <h2><span class="ico b">📈</span>Your voice check</h2>
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
+  </div>
+</section>
+
+<!-- SIX ROOTS OF CONFIDENCE -->
+<section class="view" id="v-roots">
+  <div class="nk-hero">
+    <h2>Where confidence comes from</h2>
+    <p>Confidence isn't a mood you switch on. It grows from being capable in six areas of life. Weak in one area, and you'll feel shaky there.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">🔁</span>The loop</h2>
+    <div id="rt-loop" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin:6px 0 10px"></div>
+    <p class="small" style="margin:0">Don't try to look confident. Get more capable. Capability gives your brain proof, proof gives confidence, confidence makes you act, and action brings bigger results, which builds more capability.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🗺</span>Your 12-week growth plan</h2>
+    <p class="muted small">Built for your move from Director to VP. One area a week; the work happens mostly in your normal meetings.</p>
+    <div id="rt-plan"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">☀️</span>Daily 10 minutes across all six</h2>
+    <div id="rt-daily"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🧭</span>Rate your six areas</h2>
+    <p class="muted small">1 = weak, 5 = strong. Your lowest area becomes this month's focus. Re-rate every month to see the change.</p>
+    <div id="rt-rate"></div>
+    <div id="rt-focus" style="margin-top:8px"></div>
+  </div>
+  <div id="rt-areas"></div>
+  <div class="card">
+    <h2><span class="ico g">📅</span>Your monthly check</h2>
+    <div id="rt-hist"></div>
+    <button class="primary big" id="rt-save" style="margin-top:8px">Save this month's ratings</button>
   </div>
 </section>
 
@@ -949,6 +984,84 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- six roots of confidence ---------- */
+const RT = [
+ {k:"skill",ico:"🛠",t:"Skill",q:"Do I have a skill that produces real results?",
+  body:"A skill counts when it creates value someone would pay for or rely on. A hobby doesn't give you the same confidence. For you, the skills that matter most for VP are business and financial thinking, exec communication, AI in support, and building leaders.",
+  act:["Pick one skill to deepen for 90 days (for example P&L, AI in support, or exec speaking).","Do one visible piece of work with it this month: a business case, a one-pager, a talk.","Log one win a week in Lead → Me, with the result it produced."]},
+ {k:"body",ico:"💪",t:"Physical",q:"Am I sleeping, moving and eating in a way that gives me energy?",
+  body:"Your body tells your brain how to feel. Regular exercise, good sleep and basic self-care give you steady energy, and people notice. How you carry yourself shows your habits before you say a word.",
+  act:["Move for 20 to 30 minutes on at least four days this week.","Keep a fixed sleep and wake time on work nights.","Before big meetings: water, posture, two slow breaths (see Calm in 90 s)."]},
+ {k:"mind",ico:"🧠",t:"Mental",q:"When problems show up, do I complain or adapt?",
+  body:"This is your ability to handle pressure. Mentally strong people don't avoid discomfort; they use it to get better. Every hard meeting you handle calmly adds to this account.",
+  act:["Do one thing a day that makes you slightly uncomfortable (speak first, ask the hard question).","When something goes wrong, say \"What's the next best move?\" before anything else.","Do a pressure-round Hot seat rep three times this week."]},
+ {k:"social",ico:"🤝",t:"Social",q:"Do I have the right people around me?",
+  body:"No one grows alone. Build three kinds of relationships: people ahead of you who inspire you, people beside you who grow with you, and people who genuinely want you to win. At director level, a sponsor (someone who speaks for you in rooms you're not in) matters as much as a mentor.",
+  act:["Name one person ahead of you (a VP or above) and book a 30-minute conversation.","Name one peer to grow with, and agree to swap feedback monthly.","Thank someone who backs you, specifically and in writing."]},
+ {k:"values",ico:"🧭",t:"Values (inner compass)",q:"When everything else is taken away, what still guides me?",
+  body:"Money, status and approval come and go. Your values don't. When you know what you stand for, your confidence stops depending on whether others approve. It also makes hard decisions faster.",
+  act:["Write your top three values in one word each.","For each one, write how it shows up in how you lead.","Before a tough call, ask which option fits your values, not who it pleases."]},
+ {k:"money",ico:"💰",t:"Financial",q:"Do I know I can take care of myself?",
+  body:"Money isn't everything, but it gives you choices. Less money stress means clearer thinking and the freedom to make braver career decisions, like asking for a stretch role or saying no to the wrong one.",
+  act:["Know your monthly spending and keep a safety buffer you're comfortable with.","Review your plan once a quarter; get advice from a qualified adviser for big decisions.","Keep your value stories ready (Influence screen) so pay talks feel less stressful."]}
+];
+function rtState(){ S.roots ||= {}; S.roots.r ||= {}; S.roots.a ||= {}; S.roots.hist ||= []; return S.roots; }
+function renderRoots(){
+  const R = rtState();
+  $("#rt-loop").innerHTML = ["Capability","Confidence","Action","Bigger results"].map((x,i)=>`<span class="small" style="padding:6px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600">${x}</span>${i<3?"<span>→</span>":""}`).join("");
+  $("#rt-rate").innerHTML = RT.map(a => `<div style="margin:6px 0"><div class="small"><b>${a.ico} ${esc(a.t)}</b></div><div class="rate" data-rta="${a.k}">${[1,2,3,4,5].map(n=>`<button data-rn="${n}" class="${R.r[a.k]===n?"on":""}">${n}</button>`).join("")}</div></div>`).join("");
+  const rated = RT.filter(a => R.r[a.k]);
+  if (rated.length === RT.length){ const low = rated.slice().sort((x,y)=>R.r[x.k]-R.r[y.k])[0];
+    $("#rt-focus").innerHTML = `<div class="prompt" style="font-size:16px">This month's focus: ${low.ico} ${esc(low.t)}</div><p class="muted small" style="margin:0">Open it below and do its three actions.</p>`;
+  } else $("#rt-focus").innerHTML = `<p class="muted small">${rated.length} of ${RT.length} rated.</p>`;
+  $("#rt-areas").innerHTML = RT.map((a,n) => { const A = R.a[a.k] ||= {}; return `<div class="card"><h2><span class="ico ${["o","t","b","v","g","o"][n]}">${a.ico}</span>${n+1}. ${esc(a.t)} confidence</h2><p class="small" style="margin:0 0 6px"><b>Ask yourself:</b> ${esc(a.q)}</p><p class="small muted">${esc(a.body)}</p>${a.act.map((x,i)=>`<label class="chk"><input type="checkbox" data-rtx="${a.k}" data-i="${i}" ${A[i]?"checked":""}><span class="small">${esc(x)}</span></label>`).join("")}</div>`; }).join("");
+  renderRtPlan();
+  $("#rt-hist").innerHTML = R.hist.length ? R.hist.slice(-6).map(h => `<div class="small" style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>${new Date(h.t).toLocaleDateString("en-IN",{month:"short",year:"numeric"})}</span><span>${RT.map(a=>`${a.ico}${h.r[a.k]||"–"}`).join(" ")}</span></div>`).join("") : `<p class="muted small">No monthly check saved yet.</p>`;
+}
+$("#v-roots").addEventListener("click", e => {
+  const b = e.target.closest("[data-rn]"); if (b){ rtState().r[b.parentNode.dataset.rta] = +b.dataset.rn; save(); renderRoots(); return; }
+  if (e.target.id === "rt-save"){ const R = rtState(); if (Object.keys(R.r).length < RT.length){ toast("Rate all six first"); return; } R.hist.push({ t: Date.now(), r: { ...R.r } }); save(); award(5, "confidence check"); if (!flashReward()) toast("Saved. Check again next month."); renderRoots(); }
+});
+$("#v-roots").addEventListener("change", e => { const k = e.target.dataset.rtx; if (!k) return; const A = rtState().a[k] ||= {}; const i = e.target.dataset.i; A[i] = e.target.checked; if (e.target.checked && !A["x"+i]){ A["x"+i] = 1; award(3, "confidence action"); } save(); });
+const RT_DAILY = [["💪","Move 20 minutes, sleep on time"],["🧠","One slightly uncomfortable thing at work"],["🛠","15 minutes on your 90-day skill"],["🎙","One Hot-seat rep or 30-day plan session"],["🤝","One useful message to someone in your network"],["🧭","Evening: one line, did I act on my values today?"]];
+const RT_PLAN = [
+ ["Start: see where you are",["Rate your six areas above and save this month's check.","Write your top three values and how each shows in your leadership.","Pick your one 90-day skill (suggested: P&L and business cases, or AI in support)."]],
+ ["Physical base",["Fix your work-night sleep and wake times.","Move on four days this week.","Do the 60-second video check in Body, voice and tone."]],
+ ["Skill: learn the language of the business",["Finish two Leader Lab lessons in P&L basics or Support economics.","Write your team's top metric as what / so what / now what.","Share it in one meeting."]],
+ ["Mental: practise pressure on purpose",["Do the pressure-round Hot seat three times.","Speak in the first five minutes of every meeting this week.","After one hard moment, write what you'd do the same and differently."]],
+ ["Social: people ahead of you",["Book a conversation with one VP or senior leader. Ask how they made the jump.","Ask your manager: what would make me ready for VP?","Note one behaviour from them to copy."]],
+ ["Skill: produce something visible",["Build one one-pager or business case on a real decision.","Pre-wire it with two stakeholders.","Present it in 60 seconds, point first."]],
+ ["Values: lead from them",["Use your values to make one hard call this week.","Tell your team the why behind one decision.","Check: did any decision this week clash with your values?"]],
+ ["Social: peers and sponsor",["Agree a monthly feedback swap with one peer.","Identify a possible sponsor and give them a short update on your impact.","Help one peer leader with something unasked."]],
+ ["Financial: reduce money stress",["Know your monthly spend and your safety buffer.","Write your three value stories for your next appraisal.","Research pay data for the next level from reliable sources."]],
+ ["Mental and speaking: under pressure",["Do Week 3 of the 30-day plan (pressure).","Disagree once, calmly, with a reason.","Handle one surprise question with \"Let me take a second\"."]],
+ ["Skill: show it at a bigger table",["Volunteer to present one item to senior leadership.","Use the Intro screen to prepare for one executive.","Ask one business question in that meeting."]],
+ ["Review and reset",["Re-rate the six areas and compare with week 1.","Log your three biggest wins of the quarter.","Choose next quarter's focus area and skill."]]
+];
+function rtPlanWeek(){ const R = rtState(); if (!R.start) return 0; return Math.min(RT_PLAN.length-1, Math.floor((Date.now()-R.start)/(7*864e5))); }
+function renderRtPlan(){
+  const R = rtState(); R.pt ||= {}; R.dd ||= {};
+  const day = new Date().toISOString().slice(0,10), D = R.dd[day] ||= {};
+  $("#rt-daily").innerHTML = RT_DAILY.map(([i,t],n)=>`<label class="chk"><input type="checkbox" data-rtd="${n}" ${D[n]?"checked":""}><span class="small">${i} ${esc(t)}</span></label>`).join("") + `<p class="muted small" style="margin:6px 0 0">${Object.values(D).filter(Boolean).length} of ${RT_DAILY.length} today. Resets each day.</p>`;
+  if (!R.start){ $("#rt-plan").innerHTML = `<p class="small">Twelve weeks, one focus a week, about 30 minutes in total plus things you do in your normal work.</p><button class="primary big" id="rt-start">Start my 12 weeks today</button>`; return; }
+  const cw = R.view ?? rtPlanWeek();
+  $("#rt-plan").innerHTML = `<div class="chips">${RT_PLAN.map((_,i)=>{ const done = RT_PLAN[i][1].every((_,j)=>R.pt[i+"-"+j]); return `<button data-rtw="${i}" class="${i===cw?"on":""}">${done?"✓":"W"+(i+1)}</button>`; }).join("")}</div>
+   <p class="muted small" style="margin:8px 0 0">Week ${cw+1} of 12${cw===rtPlanWeek()?" (this week)":""}</p><div class="prompt" style="font-size:17px">${esc(RT_PLAN[cw][0])}</div>`
+   + RT_PLAN[cw][1].map((t,j)=>`<label class="chk"><input type="checkbox" data-rtp="${cw}-${j}" ${R.pt[cw+"-"+j]?"checked":""}><span class="small">${esc(t)}</span></label>`).join("")
+   + `<p class="muted small" style="margin:8px 0 0">Started ${new Date(R.start).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}. <button class="ghost" id="rt-restart">Restart</button></p>`;
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest || !e.target.closest("#v-roots")) return;
+  const R = rtState();
+  if (e.target.id === "rt-start"){ R.start = Date.now(); R.view = null; save(); renderRtPlan(); return; }
+  if (e.target.id === "rt-restart"){ R.start = Date.now(); R.pt = {}; R.view = null; save(); renderRtPlan(); return; }
+  const w = e.target.closest("[data-rtw]"); if (w){ R.view = +w.dataset.rtw; renderRtPlan(); }
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!t.closest || !t.closest("#v-roots")) return; const R = rtState();
+  if (t.dataset.rtd !== undefined){ const day = new Date().toISOString().slice(0,10); (R.dd[day] ||= {})[t.dataset.rtd] = t.checked; for (const k of Object.keys(R.dd)) if (k < new Date(Date.now()-14*864e5).toISOString().slice(0,10)) delete R.dd[k]; save(); renderRtPlan(); }
+  if (t.dataset.rtp){ R.pt[t.dataset.rtp] = t.checked; if (t.checked && !R.pt["x"+t.dataset.rtp]){ R.pt["x"+t.dataset.rtp] = 1; award(3, "growth plan"); } save(); renderRtPlan(); }
+});
 /* ---------- 30-day confident speaker plan ---------- */
 const C30_CHECK = ["any","any","In 60 seconds: introduce yourself and your team's biggest priority right now."];
 const C30 = [
@@ -1575,11 +1688,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."], c30:["30-day plan","Calm, clear and ready when put on the spot."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."], c30:["30-day plan","Calm, clear and ready when put on the spot."], roots:["Confidence roots","Capability builds confidence."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix"||v==="c30") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix"||v==="c30"||v==="roots") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1591,6 +1704,7 @@ function go(v){
   if (v === "influence") renderInfluence();
   if (v === "fix") renderFix();
   if (v === "c30") renderC30();
+  if (v === "roots") renderRoots();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
