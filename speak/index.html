@@ -241,6 +241,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-go="m6" style="grid-column:1/-1;border:2px solid var(--accent);background:linear-gradient(135deg,rgba(240,138,62,.12),transparent)"><span class="ico o">🏆</span><b>6-month mastery · your main goal</b><small>Speaking, presentations, storytelling + business leadership in care, support and strategy.</small></button>
     <button class="tile" data-go="c30" style="grid-column:1/-1;border:2px solid var(--accent)"><span class="ico o">🗓</span><b>Confident speaker in 30 days</b><small>Nerves, being put on the spot, speaking clearly. Start here.</small></button>
     <button class="tile" data-go="roots" style="grid-column:1/-1"><span class="ico t">🌱</span><b>Where confidence comes from</b><small>Six areas: skill, physical, mental, social, values, financial. Rate and act.</small></button>
     <button class="tile" data-fixgo="heard" style="grid-column:1/-1"><span class="ico o">🎮</span><b>Fix it: 6 common problems</b><small>Not heard, freezing, sounding confident, team respect, appraisals, executive presence</small></button>
@@ -509,6 +510,20 @@ details.set > summary::-webkit-details-marker{display:none}
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
   </div>
+</section>
+
+<!-- 6-MONTH SPEAKING MASTERY -->
+<section class="view" id="v-m6">
+  <div class="nk-hero">
+    <h2>6-month mastery plan</h2>
+    <p>Your target for the next six months: be among the best in the room at speaking clearly, presenting, public speaking and storytelling, and lead as a business leader in customer care, technical support and strategic conversations. Every week has a speaking track and a 💼 business track.</p>
+  </div>
+  <div class="card"><div id="m6-head"></div></div>
+  <div class="card"><h2><span class="ico o">📍</span>This week</h2><div id="m6-week"></div></div>
+  <div class="card"><h2><span class="ico t">🗺</span>The six months</h2><div id="m6-months"></div></div>
+  <div class="card"><h2><span class="ico v">📖</span>Story bank</h2><p class="muted small">Your ready-to-tell stories. Aim for six: customer, personal, team wins. Use real details only.</p><div id="m6-stories"></div></div>
+  <div class="card"><h2><span class="ico b">🎤</span>Talk builder</h2><p class="muted small">Build any talk here, then rehearse it with a timer that tells you which section you should be on.</p><div id="m6-talk"></div></div>
+  <div class="card"><h2><span class="ico g">📊</span>Skill scorecard</h2><div id="m6-score"></div></div>
 </section>
 
 <!-- SIX ROOTS OF CONFIDENCE -->
@@ -984,6 +999,125 @@ function renderLib(){
 }
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
+/* ---------- 6-month speaking mastery ---------- */
+const M6_MONTHS = [
+ ["Month 1","Articulate: clear thinking, clear words","Speak in clean, structured sentences with fewer fillers. Business: know your numbers."],
+ ["Month 2","Storytelling","Tell short, vivid stories that make a point stick. Business: customer care strategy."],
+ ["Month 3","Presentations","Build and deliver a talk with one clear idea, a strong open and close. Business: technical support operations."],
+ ["Month 4","Public speaking presence","Voice, body and calm in front of bigger groups. Business: strategic conversations."],
+ ["Month 5","Executive level","Brief, persuade and handle tough questions with senior leaders. Business: vision, business cases and planning."],
+ ["Month 6","Mastery and showcase","Deliver a signature talk and teach others. Business: own a company metric and run a QBR."]
+];
+const M6 = [
+ // month 1: articulate
+ {m:0,t:"Baseline and point first",idea:"Record where you start. Then one rule for the whole six months: say the point in your first sentence.",tasks:[{k:"rep",cat:"any",dur:60,prep:15,l:"Baseline rep: answer and save it"},{k:"go",v:"m6score",l:"Rate your skills in the scorecard"},{k:"do",x:"In every meeting this week, start one contribution with \"My point is…\""},{k:"do",biz:1,x:"Know your numbers: write down cost per contact, top 5 contact drivers, CSAT and backlog. Ask finance where support sits in the P&L."}]},
+ {m:0,t:"Structures you can use anywhere",idea:"Three shapes cover most moments: what / so what / now what; point, reason, example; past, present, future. Pick by situation, not by mood.",tasks:[{k:"rep",cat:"biz",dur:60,prep:15,fw:"wsn",l:"What, so what, now what rep"},{k:"rep",cat:"lead",dur:60,prep:15,fw:"prep",l:"Point, reason, example rep"},{k:"do",x:"Write your weekly update using one structure."},{k:"do",biz:1,x:"Leader Lab (Lead tab): finish 'Two scorecards' and 'Cost per contact and cost to serve'."}]},
+ {m:0,t:"Word bank: precise words",idea:"Articulate people choose exact words. Swap vague for precise: 'a lot' to 'about 40', 'soon' to 'by Friday'. Keep a phrase book.",tasks:[{k:"go",v:"learn",l:"Watch one Joseph Tsar video (Grow your word bank)"},{k:"rep",cat:"explain",dur:60,prep:15,l:"Explain-it-simply rep"},{k:"do",x:"Add 10 precise words or phrases to a note this week and use three."},{k:"do",biz:1,x:"Link care to revenue: find one renewal or expansion where support made the difference. Write it as a story."}]},
+ {m:0,t:"Fillers, hedges and pace",idea:"Replace 'um' with a pause. Drop 'just', 'maybe', 'kind of'. Aim for 130 to 150 words a minute. Your transcript measures all three.",tasks:[{k:"rep",cat:"any",dur:60,prep:10,l:"Rep with transcript; note your top filler"},{k:"rep",cat:"style",dur:60,prep:10,l:"Calm and slow rep"},{k:"do",x:"Count your top filler in one meeting, then halve it the next day."},{k:"do",biz:1,x:"Strategic conversation: ask your manager \"What business result should support move most this year?\""}]},
+ // month 2: storytelling
+ {m:1,t:"The shape of a story",idea:"Every story has a person, a problem, a turning point and a change. Business version: situation, complication, what we did, result, lesson. Keep it under 90 seconds.",tasks:[{k:"go",v:"m6story",l:"Write your first two stories in the Story bank"},{k:"story",l:"Tell one story out loud in 90 seconds"},{k:"do",biz:1,x:"Voice of the customer: pull the top 3 customer pain points from tickets and surveys; share them with Product."}]},
+ {m:1,t:"Customer stories",idea:"One real customer beats ten statistics. Name the moment, the feeling and what changed. Then link it to a number.",tasks:[{k:"go",v:"m6story",l:"Add two customer stories"},{k:"story",l:"Tell a customer story in 60 seconds"},{k:"do",x:"Open one meeting this week with a 30-second customer story."},{k:"do",biz:1,x:"At-risk accounts: with Customer Success, list accounts where support issues threaten renewal. Agree one action each."}]},
+ {m:1,t:"Personal stories",idea:"Stories about your own mistakes and turning points build trust fastest. Use them in intros, interviews and team talks.",tasks:[{k:"go",v:"m6story",l:"Write one failure story and one turning-point story"},{k:"story",l:"Tell your turning-point story"},{k:"do",biz:1,x:"Escalations: review your last 5 escalations. What pattern would prevent the next one?"}]},
+ {m:1,t:"Stories with data",idea:"Lead with the human moment, then the number that shows scale, then the ask. Data tells, stories sell.",tasks:[{k:"rep",cat:"biz",dur:90,prep:20,l:"Data story rep: one customer + one number + one ask"},{k:"do",x:"Turn one dashboard metric into a 3-sentence story for your next review."},{k:"do",biz:1,x:"Customer journey: map where customers contact support most (onboarding, upgrades, billing). Pick one to fix."}]},
+ {m:1,t:"Milestone: story set",idea:"By now you should have six ready stories: two customer, two personal, two team wins. That's your toolkit for every talk.",tasks:[{k:"go",v:"m6story",l:"Check you have six stories, each practised"},{k:"story",l:"Tell your best story, then save the rep"},{k:"go",v:"m6score",l:"Monthly scorecard"},{k:"do",biz:1,x:"Strategic conversation: run a 30-minute session with a Product leader on the top contact driver and its cost."}]},
+ // month 3: presentations
+ {m:2,t:"One big idea",idea:"Great talks have one idea the audience can repeat afterwards. Write it in one sentence before you make any slide.",tasks:[{k:"go",v:"m6talk",l:"Start a talk in Talk builder: big idea first"},{k:"go",v:"learn",l:"Watch Chris Anderson: TED's secret to great public speaking"},{k:"do",biz:1,x:"Support model: write how tickets flow today (tiers or swarming) and one change that would cut handoffs."}]},
+ {m:2,t:"Openings that grab",idea:"Open with a story, a surprising fact, or a question, never with \"Today I'll talk about…\". You have 30 seconds to earn attention.",tasks:[{k:"go",v:"m6talk",l:"Write three possible openings, keep the best"},{k:"rep",cat:"speak",dur:30,prep:10,l:"30-second opening rep"},{k:"do",biz:1,x:"Knowledge: measure how often answers already exist in your knowledge base. Set a KCS-style habit for one team."}]},
+ {m:2,t:"Middle: three points",idea:"Three points, each with one example or story. Signpost them: \"First… second… finally…\". Cut everything else.",tasks:[{k:"go",v:"m6talk",l:"Fill your three points and examples"},{k:"talk",l:"Rehearse the full talk with the section timer"},{k:"do",biz:1,x:"AI in support: list what AI handles today and how you measure it honestly (resolved, not just deflected)."}]},
+ {m:2,t:"Closings and asks",idea:"End with the one idea again and a clear ask or next step. The last line is what people remember.",tasks:[{k:"go",v:"m6talk",l:"Write your closing line and ask"},{k:"talk",l:"Rehearse, then rehearse again with 20% less time"},{k:"do",biz:1,x:"Workforce planning: forecast next quarter's volume and staffing in two lines; check it with finance."}]},
+ {m:2,t:"Slides that help",idea:"One message per slide, as a headline sentence. Big numbers, few words. You are the presentation; slides are support.",tasks:[{k:"do",x:"Rewrite one existing deck: every slide title becomes a full-sentence message."},{k:"go",v:"learn",l:"Watch Nancy Duarte: the secret structure of great talks"},{k:"do",biz:1,x:"Global model: review your regional coverage and follow-the-sun handoffs. Name one gap."}]},
+ {m:2,t:"Milestone: deliver it",idea:"Deliver a 5-minute talk to a real audience: your team, a peer group, or an all-hands slot.",tasks:[{k:"talk",l:"Final rehearsal"},{k:"do",x:"Deliver it live and ask two people for one strength and one fix."},{k:"go",v:"m6score",l:"Monthly scorecard"},{k:"do",biz:1,x:"Strategic conversation: present one ops improvement as a business case (cost, risk, customer impact) to your manager."}]},
+ // month 4: presence
+ {m:3,t:"Voice",idea:"Breathe low, end statements down, vary pace and volume on key words. A strong voice is trained like a muscle.",tasks:[{k:"go",v:"presence",l:"Body, voice and tone: voice section"},{k:"go",v:"style",l:"2-minute voice warm-up daily"},{k:"do",biz:1,x:"Stakeholder map: list the 8 people who most affect your goals; note what each cares about."}]},
+ {m:3,t:"Body and stage",idea:"Stand still to make a point, move to change sections, open hands, eye contact one sentence per person.",tasks:[{k:"go",v:"presence",l:"Do the 60-second video check"},{k:"do",x:"Present standing up at least once this week, even on video."},{k:"do",biz:1,x:"Strategic conversation with the CFO side: explain support cost and value in 2 minutes using your real numbers."}]},
+ {m:3,t:"Nerves on bigger stages",idea:"Bigger rooms raise adrenaline. Same routine: breathe out, plant your feet, say your planned first line, find one friendly face.",tasks:[{k:"go",v:"calm",l:"Calm in 90 s before every talk"},{k:"go",v:"c30",l:"Do one week-3 session of the 30-day plan"},{k:"do",biz:1,x:"Strategic conversation with Sales: agree how support is involved in large deals and renewals."}]},
+ {m:3,t:"Handling Q&A",idea:"Listen fully, pause, repeat or reframe the question, answer in 30 seconds, check \"Does that answer it?\". It's fine to say \"I'll come back to you\".",tasks:[{k:"rep",cat:"exec",dur:30,prep:5,l:"Q&A rep: 30 seconds"},{k:"rep",cat:"press",dur:45,prep:5,interrupt:true,l:"Hostile question rep with interruption"},{k:"do",biz:1,x:"Pre-wire: before your next big proposal, meet two key people one to one."}]},
+ {m:3,t:"Milestone: bigger audience",idea:"Speak to a group bigger than your usual: a department meeting, cross-team forum or customer webinar.",tasks:[{k:"do",x:"Book a slot in a bigger forum for next month (5 to 10 minutes)."},{k:"go",v:"m6score",l:"Monthly scorecard"},{k:"do",biz:1,x:"Practise disagreeing with a senior leader on a business point, calmly and with data."}]},
+ // month 5: executive
+ {m:4,t:"Executive briefings",idea:"Bottom line first, business impact, decision needed. Two minutes max, then questions.",tasks:[{k:"rep",cat:"exec",dur:60,prep:10,fw:"bluf",l:"Exec briefing rep"},{k:"go",v:"fix",l:"Fix it: Executive presence module simulator"},{k:"do",biz:1,x:"Support vision: draft a one-page 3-year vision (customer experience, cost, AI, people)."}]},
+ {m:4,t:"Persuasion",idea:"Listen, link to their goal, lower the risk, land a clear ask. Stories plus one number persuade more than slides.",tasks:[{k:"go",v:"influence",l:"Plan your next ask in Influence"},{k:"rep",cat:"biz",dur:60,prep:10,l:"Persuasion rep"},{k:"do",biz:1,x:"Business case: build one with three options and the cost of doing nothing (Lead → Tools)."}]},
+ {m:4,t:"Impromptu at high stakes",idea:"When a senior leader puts you on the spot: pause, headline, one reason, next step. Practise until it's automatic.",tasks:[{k:"rep",cat:"exec",dur:45,prep:3,l:"3-second prep rep"},{k:"rep",cat:"press",dur:45,prep:3,interrupt:true,l:"Pressure round"},{k:"do",biz:1,x:"Planning: understand your company's annual planning and budget cycle; prepare your team's input early."}]},
+ {m:4,t:"Milestone: present to leadership",idea:"Present one proposal or update to senior leadership using everything so far.",tasks:[{k:"talk",l:"Rehearse your leadership talk with the timer"},{k:"do",x:"Deliver it and write what went well and one change."},{k:"go",v:"m6score",l:"Monthly scorecard"},{k:"do",biz:1,x:"Strategic conversation: present your vision and business case to leadership (this is also your month-5 talk)."}]},
+ // month 6: mastery
+ {m:5,t:"Your signature talk",idea:"Build a 10-minute talk on what you know best (for example, how support drives revenue). Use your best stories.",tasks:[{k:"go",v:"m6talk",l:"Build your signature talk"},{k:"talk",l:"Rehearse it three times this week"},{k:"do",biz:1,x:"Own a company-level metric (for example renewal risk or cost to serve) and report it monthly in business terms."}]},
+ {m:5,t:"Showcase and teach",idea:"Deliver your signature talk to a wide audience (town hall, industry meetup, webinar), and coach one team member on theirs. Teaching locks in mastery.",tasks:[{k:"do",x:"Deliver the signature talk live and record it if allowed."},{k:"do",x:"Coach one person through their first talk."},{k:"go",v:"m6score",l:"Final scorecard: compare with month 1"},{k:"do",biz:1,x:"Run a quarterly business review for support: results, customer insights, risks, asks. Use your signature-talk skills."}]}
+];
+const M6_SKILLS = [["art","Articulate"],["pub","Public speaking"],["pres","Presentations"],["story","Storytelling"],["care","Customer care as a business"],["tech","Technical support operations"],["strat","Strategic conversations"]];
+let m6Pending = null, m6TalkT = null;
+function m6State(){ S.m6 ||= {}; S.m6.t ||= {}; S.m6.stories ||= []; S.m6.talk ||= {}; S.m6.score ||= []; return S.m6; }
+function m6Week(){ const M = m6State(); return M.start ? Math.min(M6.length-1, Math.floor((Date.now()-M.start)/(7*864e5))) : 0; }
+function m6Label(t){ return t.l || t.x; }
+function renderM6(){
+  const M = m6State(), cw = M.view ?? m6Week(), w = M6[cw], mo = M6_MONTHS[w.m];
+  const done = M6.filter((x,i)=>x.tasks.every((_,j)=>M.t[i+"-"+j])).length;
+  $("#m6-head").innerHTML = M.start ? `<div class="small"><b>Week ${m6Week()+1} of ${M6.length}</b> · ${done} weeks complete · target ${new Date(M.start+182*864e5).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</div><div style="height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden"><span style="display:block;height:100%;width:${done/M6.length*100}%;background:var(--accent)"></span></div>`
+    : `<p class="small">Six months, 26 weeks, about 20 to 30 minutes a day including real meetings. Each month builds one skill on top of the last.</p><button class="primary big" id="m6-start">Start my 6 months today</button>`;
+  $("#m6-months").innerHTML = M6_MONTHS.map((x,i)=>`<details ${i===w.m?"open":""}><summary>${x[0]}: ${esc(x[1])}</summary><p class="small muted" style="margin:4px 0">${esc(x[2])}</p><div class="chips">${M6.map((y,k)=>y.m===i?`<button data-m6w="${k}" class="${k===cw?"on":""}">${y.tasks.every((_,j)=>M.t[k+"-"+j])?"✓ ":""}W${k+1}</button>`:"").join("")}</div></details>`).join("");
+  $("#m6-week").innerHTML = `<p class="muted small" style="margin:0">${mo[0]} · Week ${cw+1}${M.start && cw===m6Week()?" (this week)":""}</p><div class="prompt">${esc(w.t)}</div><p class="small">${esc(w.idea)}</p>`
+    + w.tasks.map((t,j)=>`<div style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)"><input type="checkbox" data-m6t="${cw}-${j}" ${M.t[cw+"-"+j]?"checked":""} style="width:22px;height:22px;flex:0 0 22px" aria-label="Done"><span class="small" style="flex:1">${t.biz?"<b>💼 Business leader:</b> ":""}${esc(m6Label(t))}</span>${t.k==="do"?"":`<button class="primary" data-m6go="${j}">Go</button>`}</div>`).join("");
+  renderM6Score(); renderM6Stories(); renderM6Talk();
+}
+function renderM6Score(){
+  const M = m6State(), last = M.score[M.score.length-1], first = M.score[0];
+  const reps = S.sessions.filter(s => s.spoken >= 10 && s.fill != null).slice(-5);
+  const fpm = reps.length ? (reps.reduce((a,s)=>a+s.fill/(s.spoken/60),0)/reps.length).toFixed(1) : "–";
+  const wpm = reps.length ? Math.round(reps.reduce((a,s)=>a+(s.wpm||0),0)/reps.length) : "–";
+  $("#m6-score").innerHTML = `<p class="muted small" style="margin-top:0">Rate each skill 1 to 10 once a month. Target by month 6: 8 or more on all seven.</p>`
+    + M6_SKILLS.map(([k,l])=>`<div style="margin:6px 0"><div class="small"><b>${l}</b>${first?` <span class="muted">· started ${first.r[k]||"–"}${last!==first?`, last ${last.r[k]||"–"}`:""}</span>`:""}</div><div class="rate" data-m6r="${k}">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" class="${(M.cur||{})[k]===n?"on":""}" style="min-width:0">${n}</button>`).join("")}</div></div>`).join("")
+    + `<button class="primary" id="m6-savescore" style="margin-top:8px">Save this month</button>`
+    + `<p class="small" style="margin:12px 0 0"><b>Measured from your last ${reps.length || 0} reps:</b> ${fpm} fillers a minute (target under 2), ${wpm} words a minute (target 130 to 150), ${M.stories.length} stories in your bank (target 6+).</p>`
+    + (M.score.length ? `<p class="muted small" style="margin:6px 0 0">${M.score.length} monthly check${M.score.length>1?"s":""} saved.</p>` : "");
+}
+function renderM6Stories(){
+  const M = m6State();
+  $("#m6-stories").innerHTML = (M.stories.length ? M.stories.map((s,i)=>`<details><summary>${esc(s.title||"Untitled story")} <small class="muted">· ${esc(s.type||"")}${s.told?` · told ${s.told}×`:""}</small></summary>
+    ${[["sit","Situation"],["prob","Problem or turning point"],["act","What happened / what I did"],["res","Result (real numbers only)"],["les","Lesson or point"]].map(([k,l])=>`<p class="small" style="margin:6px 0 0"><b>${l}:</b> ${esc(s[k]||"")}</p>`).join("")}
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="primary" data-m6tell="${i}">Tell it (90 s)</button><button class="ghost" data-m6del="${i}">Delete</button></div></details>`).join("") : `<p class="muted small">No stories yet. Add your first below.</p>`)
+    + `<details style="margin-top:8px"><summary><b>+ Add a story</b></summary><input type="text" id="m6s-title" placeholder="Short title" style="margin-top:6px"><select id="m6s-type" style="margin-top:6px">${["Customer","Personal","Team win","Failure and lesson","Turning point"].map(x=>`<option>${x}</option>`).join("")}</select>
+    ${[["sit","Situation: who, where, when"],["prob","Problem or turning point"],["act","What happened / what I did"],["res","Result (real numbers only)"],["les","Lesson or point it makes"]].map(([k,l])=>`<textarea id="m6s-${k}" placeholder="${l}" style="margin-top:6px"></textarea>`).join("")}<button class="primary" id="m6s-add" style="margin-top:6px">Save story</button></details>`;
+}
+function renderM6Talk(){
+  const T = m6State().talk;
+  const f = (k,l,ph,ta) => `<label class="small" style="display:block;margin:8px 0 4px"><b>${l}</b></label>${ta?`<textarea data-m6k="${k}" placeholder="${ph}">${esc(T[k]||"")}</textarea>`:`<input type="text" data-m6k="${k}" value="${esc(T[k]||"")}" placeholder="${ph}">`}`;
+  $("#m6-talk").innerHTML = f("title","Talk title","e.g. How support grows revenue") + f("idea","One big idea (one sentence)","What should they repeat afterwards?",1) + f("open","Opening (story, fact or question)","Not 'Today I'll talk about…'",1)
+    + [1,2,3].map(n=>f("p"+n,`Point ${n} + example or story`,"",1)).join("") + f("close","Close: big idea again + your ask","",1)
+    + `<label class="small" style="display:block;margin:8px 0 4px"><b>Length</b></label><div class="chips">${[3,5,10].map(n=>`<button data-m6len="${n}" class="${(T.len||5)===n?"on":""}">${n} min</button>`).join("")}</div>
+    <div id="m6-reh" style="margin-top:10px"></div><button class="primary big" id="m6-rehearse">${m6TalkT?"Stop rehearsal":"Rehearse with section timer"}</button>`;
+}
+const M6_SECT = [["Opening","open",.12],["Point 1","p1",.25],["Point 2","p2",.25],["Point 3","p3",.25],["Close","close",.13]];
+function m6Rehearse(){
+  const M = m6State(), T = M.talk, total = (T.len||5)*60, t0 = Date.now();
+  if (m6TalkT){ clearInterval(m6TalkT); m6TalkT = null; renderM6Talk(); return; }
+  m6TalkT = setInterval(() => {
+    const el = (Date.now()-t0)/1000; let acc = 0, cur = M6_SECT[M6_SECT.length-1];
+    for (const s of M6_SECT){ if (el < (acc += s[2]*total)) { cur = s; break; } }
+    const left = Math.max(0, Math.ceil(total-el)), box = $("#m6-reh");
+    if (box) box.innerHTML = `<div style="font-size:36px;font-weight:700;text-align:center">${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}</div><div class="prompt" style="font-size:16px;text-align:center">Now: ${cur[0]}</div><p class="small muted" style="text-align:center">${esc((T[cur[1]]||"").slice(0,140))}</p>`;
+    if (el >= total){ clearInterval(m6TalkT); m6TalkT = null; M.rehearsals = (M.rehearsals||0)+1; m6Mark(); save(); award(10, "talk rehearsal"); toast("Time. How did it feel? Do it once more tomorrow."); renderM6Talk(); }
+  }, 500);
+  renderM6Talk();
+}
+function m6Mark(){ if (!m6Pending) return; const M = m6State(); M.t[m6Pending] = true; m6Pending = null; save(); }
+document.addEventListener("click", e => {
+  const t = e.target; if (!t.closest || !t.closest("#v-m6")) return; const M = m6State();
+  if (t.id === "m6-start"){ M.start = Date.now(); M.view = null; save(); renderM6(); return; }
+  const wk = t.closest("[data-m6w]"); if (wk){ M.view = +wk.dataset.m6w; renderM6(); $("#m6-week").scrollIntoView({behavior:"smooth"}); return; }
+  const g = t.closest("[data-m6go]"); if (g){ const cw = M.view ?? m6Week(), j = +g.dataset.m6go, task = M6[cw].tasks[j]; m6Pending = cw+"-"+j;
+    if (task.k === "rep"){ startRun(null, { cat:task.cat, dur:task.dur, prep:task.prep, interrupt:!!task.interrupt, fw:task.fw }); go.keepRun = true; go("drill"); go.keepRun = false; return; }
+    if (task.k === "go"){ const v = task.v; if (v.startsWith("m6")){ m6Mark(); renderM6(); $("#"+v.replace("m6","m6-")).closest(".card").scrollIntoView({behavior:"smooth"}); } else { m6Mark(); go(v); } return; }
+    if (task.k === "story"){ if (!M.stories.length){ toast("Add a story to your bank first"); $("#m6-stories").closest(".card").scrollIntoView({behavior:"smooth"}); m6Pending = null; return; } const s = M.stories[Math.floor(Math.random()*M.stories.length)]; s.told = (s.told||0)+1; save(); startRun(["any","prep","Tell your story: "+(s.title||"")], { cat:"any", dur:90, prep:15, fw:"prep" }); go.keepRun = true; go("drill"); go.keepRun = false; return; }
+    if (task.k === "talk"){ $("#m6-talk").closest(".card").scrollIntoView({behavior:"smooth"}); return; }
+  }
+  const r = t.closest(".rate[data-m6r] button"); if (r){ M.cur ||= {}; M.cur[r.parentNode.dataset.m6r] = +r.dataset.n; save(); renderM6Score(); return; }
+  if (t.id === "m6-savescore"){ if (Object.keys(M.cur||{}).length < M6_SKILLS.length){ toast("Rate all seven first"); return; } M.score.push({ t: Date.now(), r: { ...M.cur } }); M.cur = {}; save(); award(5, "scorecard"); if (!flashReward()) toast("Saved. Rate again next month."); renderM6Score(); return; }
+  if (t.id === "m6s-add"){ const v = k => ($("#m6s-"+k)||{}).value?.trim() || ""; if (!v("title") && !v("sit")){ toast("Give it a title"); return; } M.stories.push({ title:v("title"), type:$("#m6s-type").value, sit:v("sit"), prob:v("prob"), act:v("act"), res:v("res"), les:v("les"), t:Date.now() }); save(); award(3, "story"); renderM6Stories(); renderM6Score(); return; }
+  const tl = t.closest("[data-m6tell]"); if (tl){ const s = M.stories[+tl.dataset.m6tell]; s.told = (s.told||0)+1; save(); startRun(["any","prep","Tell your story: "+(s.title||"")], { cat:"any", dur:90, prep:15, fw:"prep" }); go.keepRun = true; go("drill"); go.keepRun = false; return; }
+  const dl = t.closest("[data-m6del]"); if (dl){ M.stories.splice(+dl.dataset.m6del,1); save(); renderM6Stories(); return; }
+  const ln = t.closest("[data-m6len]"); if (ln){ M.talk.len = +ln.dataset.m6len; save(); renderM6Talk(); return; }
+  if (t.id === "m6-rehearse"){ m6Rehearse(); return; }
+});
+document.addEventListener("change", e => { const t = e.target; if (!t.closest || !t.closest("#v-m6")) return; if (t.dataset.m6t){ const M = m6State(); M.t[t.dataset.m6t] = t.checked; if (t.checked && !M.t["x"+t.dataset.m6t]){ M.t["x"+t.dataset.m6t] = 1; award(3, "mastery task"); } save(); renderM6(); } });
+document.addEventListener("input", e => { const t = e.target; if (!t.closest || !t.closest("#v-m6") || !t.dataset.m6k) return; m6State().talk[t.dataset.m6k] = t.value; save(); });
 /* ---------- six roots of confidence ---------- */
 const RT = [
  {k:"skill",ico:"🛠",t:"Skill",q:"Do I have a skill that produces real results?",
@@ -1688,11 +1822,11 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."], c30:["30-day plan","Calm, clear and ready when put on the spot."], roots:["Confidence roots","Capability builds confidence."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."], presence:["Presence","Body language, voice and tone."], influence:["Influence","Get buy-in and say your value."], fix:["Fix it","Learn, watch, practise, simulate."], c30:["30-day plan","Calm, clear and ready when put on the spot."], roots:["Confidence roots","Capability builds confidence."], m6:["6-month mastery","Articulate, present, speak and tell stories."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix"||v==="c30"||v==="roots") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn"||v==="presence"||v==="influence"||v==="fix"||v==="c30"||v==="roots"||v==="m6") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
@@ -1705,6 +1839,7 @@ function go(v){
   if (v === "fix") renderFix();
   if (v === "c30") renderC30();
   if (v === "roots") renderRoots();
+  if (v === "m6") renderM6();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
@@ -1931,6 +2066,7 @@ function saveRep(toProgress){
     wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep, nk: run.opts?.nk || null };
   if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
   S.sessions.push(rep); save();
+  if (typeof m6Pending !== "undefined" && m6Pending && run.spoken >= 10) m6Mark();
   if (typeof c30Pending !== "undefined" && c30Pending && run.spoken >= 10){ const C = c30State(); (C.st[c30Pending.day] ||= {})[c30Pending.i] = true; const cur = C.cur; C.cur = c30Pending.day; c30Check(); C.cur = cur; c30Pending = null; save(); }
   if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep");
     if (rep.nk && !(S.nk.days[TODAY()])){ S.nk.days[TODAY()] = rep.nk; award(5, "Nikhil-style drill"); } }
